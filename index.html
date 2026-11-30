@@ -388,6 +388,104 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 @media (prefers-reduced-motion:reduce){.an-svg *{animation:none!important}}
 @media(max-width:560px){.an{padding:8px}.an-cap{font-size:1rem}.an-play{min-width:110px}}
 @keyframes anScroll{to{transform:translateX(var(--p))}}
+/* ===== NEU: Prüfungs-Trainer (Deutsch & Mathe) ===== */
+.pf-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.pf-nav button{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:5px 12px;font-family:var(--head);font-weight:700;cursor:pointer;font-size:.92rem}
+.pf-nav button.on{background:var(--ink);color:#fff}
+.pf-nav button.done::after{content:" ✓";color:#1c7a39}.pf-nav button.on.done::after{color:#9be7b0}
+.pf-prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 2px}.pf-prog i{display:block;height:100%;background:#2e9e4f;transition:width .4s}
+.pf-over{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:8px}
+.pf-over button{text-align:left;border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;background:#fff;padding:10px 12px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px}
+.pf-over button:hover{border-color:var(--c)}.pf-over b{font-family:var(--head);font-size:1.05rem}.pf-over .em{font-size:1.6rem}
+.pf-over small{color:var(--muted);line-height:1.3}.pf-over .st{font-size:.8rem;font-weight:700;color:var(--muted)}
+.pf-over button.done{background:#f1faf3;border-color:#9fd9ae;border-left-color:#2e9e4f}.pf-over button.done .st{color:#1c7a39}
+.pf-done{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:28px 0 6px;padding-top:14px;border-top:2px dashed var(--line);font-weight:700;color:#1c7a39}
+.pf-exam{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.pf-exam>div{border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff}
+.pf-exam>div>b:first-child{font-family:var(--head);display:block;font-size:1.05rem}
+.pf-exam ul{margin:.3em 0 0;padding-left:1.1em}
+.pf-card{padding:12px 14px}
+.pf-drill{display:flex;flex-direction:column;gap:6px}
+.pf-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto 30px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.pf-row:last-child{border-bottom:0}
+.pf-nr{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:.85rem}
+.pf-q{font-weight:700;font-size:1.08rem;line-height:1.35}
+.pf-inw{display:flex;align-items:center;gap:6px;justify-self:end}
+.pf-in{border:2px solid var(--ink);border-radius:10px;padding:6px 9px;font:inherit;font-size:1.1rem;font-weight:700;background:#fff;min-width:0;max-width:62vw}
+.pf-in.ok{border-color:#2e9e4f;background:#e3f6e7}.pf-in.no{border-color:#d93a34;background:#fde7e5}
+.pf-u{font-family:var(--head);font-weight:800;font-size:1.1rem}
+.pf-mk{font-size:1.2rem;text-align:center}
+.pf-ex{grid-column:2/-1;font-size:.95rem;color:var(--ink);display:none;background:var(--soft);border-radius:10px;padding:6px 10px}
+.pf-ex.show{display:block}
+.pf-row.wide .pf-inw{grid-column:2/3;grid-row:2;justify-self:stretch}.pf-row.wide .pf-in{width:100%!important;max-width:none}.pf-row.wide .pf-mk{grid-column:3;grid-row:1/3}
+@media(max-width:600px){.pf-row{grid-template-columns:26px minmax(0,1fr) 26px}.pf-inw{grid-column:2/3;justify-self:start}.pf-mk{grid-row:1;grid-column:3}.pf-ex{grid-column:1/-1}}
+.pf-text{font-size:1.1rem;line-height:2.3;background:#fffdf6;border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.pf-text .pf-in{font-size:1rem;padding:1px 6px;border-width:2px;border-radius:8px;margin:0 2px;max-width:none}
+.pf-text select{width:3.6em;text-align:center;font:inherit;font-weight:800;font-size:1.05rem;border:2px dashed #d93a34;border-radius:8px;background:#fff;padding:0 2px;margin:0 1px;color:#c22d27;cursor:pointer}
+.pf-text select.ok{border:2px solid #2e9e4f;background:#e3f6e7;color:#1c7a39}.pf-text select.no{border:2px solid #d93a34;background:#fde7e5}
+.pf-text .pf-hint{color:var(--muted);font-size:.9rem}
+.pf-w{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .15s}
+.pf-w:hover{background:#0000000f}.pf-w.on{background:#ffe066}
+.pf-w.ok{background:#b7ebc3}.pf-w.no{background:#f6b3ae;text-decoration:line-through}.pf-w.miss{outline:2px dashed #2e9e4f;outline-offset:1px}
+.pf-match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.pf-match>div{display:flex;flex-direction:column;gap:6px}
+.pf-match h4{margin:0;font-family:var(--head);font-size:.95rem;color:var(--muted)}
+.pf-p{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;font-weight:700;text-align:left;line-height:1.3}
+.pf-p.sel{background:var(--ink);color:#fff}.pf-p.ok{background:#e3f6e7;border-color:#2e9e4f;color:inherit;cursor:default}.pf-p.no{background:#fde7e5;border-color:#d93a34;animation:pfShake .3s}
+@keyframes pfShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pf-cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.pf-cmp .s{font-family:var(--head);font-weight:800;font-size:1.15rem}.pf-cmp .s:first-child{text-align:right}
+.pf-cmp .b{display:flex;gap:4px}.pf-cmp .b button{width:42px;height:40px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-family:var(--head);font-weight:800;font-size:1.25rem;cursor:pointer}
+.pf-cmp .b button.ok{background:#e3f6e7;border-color:#2e9e4f}.pf-cmp .b button.no{background:#fde7e5;border-color:#d93a34}
+/* Stellenwerttafel */
+.pf-tafel-wrap{overflow-x:auto;padding:4px 0 6px}
+.pf-tafel{position:relative;display:inline-grid;border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums;background:#fff}
+.pf-tafel .h{background:var(--c);color:var(--on);font-family:var(--head);font-weight:800;text-align:center;padding:4px 0;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.pf-tafel .s{font-size:.7rem;font-weight:700;text-align:center;color:var(--muted);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:1px 0;background:var(--soft)}
+.pf-tafel .d{font-family:var(--head);font-weight:800;font-size:1.45rem;text-align:center;border-right:1px solid var(--line);padding:6px 0;transition:background .3s,color .3s}
+.pf-tafel .d.end{border-right:2px solid var(--ink)}.pf-tafel .s.end{border-right:2px solid var(--ink)}
+.pf-tafel .d.z{color:#b9bfcc}.pf-tafel .d.hi{background:#fff5d1}
+.pf-komma{position:absolute;bottom:2px;width:14px;margin-left:-7px;text-align:center;font-family:var(--head);font-weight:900;font-size:2.2rem;line-height:1;color:#d93a34;transition:left .7s cubic-bezier(.45,.05,.3,1);pointer-events:none}
+.pf-units{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pf-units button{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:4px 12px;font-family:var(--head);font-weight:800;cursor:pointer}
+.pf-units button.on{background:var(--ink);color:#fff}
+.pf-big{font-family:var(--head);font-weight:800;font-size:1.5rem;line-height:1.3}
+.pf-big .r{color:#d93a34}
+.pf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.pf-list div{background:var(--soft);border-radius:10px;padding:6px 10px;font-family:var(--head);font-weight:700}
+/* Zeitstrahl */
+.pf-zs svg{width:100%;height:auto;display:block;background:var(--soft);border-radius:12px}
+.pf-zs .arc{stroke-dasharray:600;stroke-dashoffset:600;animation:pfDraw .9s ease forwards}
+.pf-zs .lbl{opacity:0;animation:pfIn .5s ease forwards}
+@keyframes pfDraw{to{stroke-dashoffset:0}}@keyframes pfIn{to{opacity:1}}
+.pf-zs input{border:2px solid var(--ink);border-radius:10px;padding:5px 8px;font:inherit;font-weight:700;font-size:1.05rem;width:7.5em}
+.pf-zs .pf-dur{width:4.2em}
+/* Säulen */
+.pf-sd svg{width:100%;max-width:620px;height:auto;display:block}
+.pf-sd .ctl{display:grid;gap:4px;max-width:620px;margin-top:4px}
+.pf-sd .ctl button{border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:800;cursor:pointer;padding:0;height:30px}
+/* Abstand */
+.pf-ab svg{width:100%;max-width:560px;height:auto;display:block;background:#fff;border:2px solid var(--line);border-radius:12px;touch-action:none}
+.pf-ab input[type=range]{width:min(100%,560px)}
+/* Verbmaschine */
+.pf-vm .lp-chips button{font-size:.92rem;padding:3px 11px}
+.pf-vm table{border-collapse:collapse;width:100%;max-width:560px;margin-top:8px}
+.pf-vm td{border-bottom:1px solid var(--line);padding:6px 8px;font-size:1.2rem}
+.pf-vm td:first-child{color:var(--muted);font-weight:700;width:110px;font-size:1rem}
+.pf-vm .e{color:#d93a34;font-weight:800}.pf-vm .v{color:#e67700;font-weight:800}.pf-vm .hv{color:#1c7a39;font-weight:800}.pf-vm .w{color:#1d4ed8;font-weight:800}.pf-vm .ge{color:#7b3fb3;font-weight:800}
+.pf-tag{display:inline-block;border-radius:99px;padding:1px 10px;font-weight:800;font-size:.85rem;margin-left:6px}
+.pf-tag.r{background:#e3f6e7;color:#1c7a39}.pf-tag.u{background:#ffe8cc;color:#a14a00}
+.pf-ta{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical;background:#fff;line-height:1.6}
+.pf-ta:focus{border-color:var(--c);outline:none}
+.pf-spick{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0}
+.pf-spick>div{border:2px solid var(--line);border-top:8px solid var(--c);border-radius:12px;padding:10px 14px;background:#fff;break-inside:avoid}
+.pf-spick b{font-family:var(--head)}.pf-spick ul,.pf-spick ol{margin:.3em 0 0;padding-left:1.2em}
+.pf-timer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.pf-timer span{font-family:var(--head);font-weight:800;font-size:1.4rem;min-width:90px}
+.pf-banner{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pf-banner a{flex:1 1 230px;text-decoration:none;border:3px solid var(--tc);border-radius:16px;padding:12px 14px;background:#fff;display:flex;gap:12px;align-items:center;transition:transform .15s}
+.pf-banner a:hover{transform:translateY(-3px)}
+.pf-banner .em{font-size:2rem}.pf-banner b{font-family:var(--head);font-size:1.1rem;display:block}
+@media print{.tabs,.crumbs,.pf-nav,.pf-done,header,.row,.pf-prog,.pf-progt{display:none!important}.sheet{box-shadow:none}}
+
 </style>
 </head>
 <body>
@@ -461,6 +559,8 @@ function route(){
 function renderHome(){
   page.innerHTML = `<div class="sheet"><h1>Hallo Lena! 👋</h1>
   <p class="lead">Hier findest du für jedes Fach ein eigenes Heft. Such dir eins aus und leg los.</p>
+  <div class="pf-banner"><a href="#/deutsch/deutsch-fit" style="--tc:#2a6fdb"><span class="em">🎯</span><span><b>Deutscharbeit-Trainer</b>Zeitformen, wörtliche Rede, Märchen fortsetzen</span></a>
+   <a href="#/mathe/mathe-fit" style="--tc:#f7bd00"><span class="em">🎯</span><span><b>Mathearbeit-Trainer</b>Größen, Zeit, Zahlen und Geodreieck</span></a></div>
   <div class="hefte">${SUBJECTS.map(s=>`<a class="heft" style="--tc:${s.c};--to:${s.on}" href="#/${s.id}">
     <span class="etikett">${s.name}<small>${s.topics.length? s.topics.length+(s.topics.length===1?" Thema":" Themen") : "bald mehr"}</small></span>
     <span class="icon">${s.icon}</span></a>`).join("")}</div></div>`;
@@ -6846,6 +6946,1385 @@ function renderMaerchenFit(el){
 (function(){ const s=SUBJECTS.find(x=>x.id==="deutsch"); const i=s.topics.findIndex(t=>t.id==="maerchen-und-fabeln");
   s.topics.splice(i<0?0:i,0,{id:"maerchen-fit", title:"Märchen – fit für die Deutscharbeit", em:"🏰",
     desc:"Alles aus Kapitel 7: Märchen erkennen, Aufbau, alte Wörter, Präteritum, wörtliche Rede – und eine Probe-Klassenarbeit.", render:renderMaerchenFit}); })();
+
+
+/* =====================================================================
+   PRÜFUNGS-TRAINER · Deutsch & Mathe
+   Baukasten: pfTrainer() baut eine Seite mit Kapiteln und Fortschritt.
+   Übungen: pfDrill (Eingabe-Aufgaben), pfCloze (Lückentexte),
+   pfTap (Wörter markieren), pfMatch (Paare), pfCompare (< = >)
+   ===================================================================== */
+const pfGet=(k,d)=>{ try{ const v=localStorage.getItem("pf-"+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } };
+const pfSet=(k,v)=>{ try{ localStorage.setItem("pf-"+k,JSON.stringify(v)); }catch(e){} };
+const pfMix=a=>{ a=[...a]; for(let k=a.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [a[k],a[j]]=[a[j],a[k]]; } return a; };
+const pfRnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pfPick=a=>a[Math.floor(Math.random()*a.length)];
+/* Zahl deutsch schreiben: 12500 -> "12 500", 3.16 -> "3,16" */
+const pfL=n=>{ const s=String(n); return s.length<=4?s:lpNum(s); };
+const pfDe=n=>{ const neg=n<0; n=Math.abs(n); const [i,f]=String(+n.toFixed(6)).split("."); return (neg?"−":"")+pfL(i)+(f?","+f:""); };
+/* Antworten vergleichen */
+const pfN=s=>String(s).replace(/[   ]/g," ").replace(/[„“”"»«‚‘’'`´]/g,'"').replace(/\s+/g," ").trim().toLowerCase();
+const pfNum=s=>{ let t=pfN(s).replace(/\s/g,"").replace(/(\d)\.(?=\d{3}(\D|$))/g,"$1"); if(!/^[−-]?\d+([.,]\d+)?$/.test(t)) return null; return Number(t.replace("−","-").replace(",",".")); };
+const pfTime=s=>{ const t=pfN(s).replace(/uhr/g,"").replace(/\s/g,"").replace(/^(\d{1,2})[.,](\d{2})$/,"$1:$2"); const m=t.match(/^(\d{1,2}):(\d{2})$/); return m? (+m[1]%24)*60+(+m[2]) : null; };
+const pfTxt=s=>pfN(s).replace(/std\.?|stunden?/g,"h").replace(/minuten?/g,"min").replace(/sekunden?/g,"s").replace(/\s*([,.!?:;])\s*/g,"$1").replace(/[.!]$/,"").replace(/\s/g," ");
+function pfEq(want, got, mode, unit){
+  let g=String(got); if(unit){ const u=pfN(unit); const gg=pfN(g); if(gg.endsWith(u)) g=gg.slice(0,-u.length); }
+  if(mode==="t"){ const a=pfTime(want), b=pfTime(g); return a!=null && a===b; }
+  if(mode==="z"){ const k=x=>pfTxt(x).replace(/\s/g,""); return k(want)===k(g); }
+  if(mode==="s") return pfTxt(want)===pfTxt(g);
+  const a=pfNum(want), b=pfNum(g); if(a!=null && b!=null) return Math.abs(a-b)<1e-9;
+  return pfTxt(want).replace(/\s/g,"")===pfTxt(g).replace(/\s/g,"");
+}
+const pfStars=(r,n)=>"★".repeat(r)+"☆".repeat(Math.max(0,n-r));
+const pfPraise=(r,n)=>r===n?"🏆 Alles richtig – super!":r>=n*.75?"🎉 Sehr gut!":r>=n*.5?"💪 Gut! Schau dir die Fehler noch einmal an.":"🌱 Weiter üben – lies die Erklärungen und versuch es nochmal.";
+
+/* ---------- Seite mit Kapiteln ---------- */
+function pfTrainer(o){
+  return el=>{
+    el.innerHTML=`<div class="lp"><h1>${o.title}</h1><p class="lead">${o.lead}</p>
+      <div class="pf-prog" aria-hidden="true"><i></i></div><small class="pf-progt"></small>
+      <div class="pf-nav" role="tablist"></div></div><div class="pf-body"></div>`;
+    const nav=$(".pf-nav",el), body=$(".pf-body",el); let off=null;
+    let cur=pfGet(o.key+"-ch","start"); if(!o.chapters.some(c=>c.id===cur)) cur="start";
+    const list=o.chapters.filter(c=>c.id!=="start");
+    const upd=()=>{ const d=pfGet(o.key+"-done",{}), n=list.filter(c=>d[c.id]).length;
+      nav.innerHTML=o.chapters.map(c=>`<button role="tab" data-pch="${c.id}" class="${c.id===cur?"on":""} ${d[c.id]?"done":""}" aria-selected="${c.id===cur}">${c.em} ${c.t}</button>`).join("");
+      $(".pf-prog i",el).style.width=(n/list.length*100)+"%"; $(".pf-progt",el).textContent=`${n} von ${list.length} Kapiteln geschafft`;
+      body.querySelectorAll("[data-pover]").forEach(ov=>ov.innerHTML=list.map(c=>`<button data-pch="${c.id}" class="${d[c.id]?"done":""}"><span class="em">${c.em}</span><b>${c.t}</b><small>${c.sub||""}</small><span class="st">${d[c.id]?"✓ geschafft":"noch offen"}</span></button>`).join("")); };
+    const show=id=>{ if(off){ try{off()}catch(e){} } cur=id; pfSet(o.key+"-ch",id);
+      const i=o.chapters.findIndex(c=>c.id===id), ch=o.chapters[i], next=o.chapters[i+1];
+      off=lpBuild(body, ch.html()+(id==="start"?"":pfDoneBar(o.key,id,next))); upd(); };
+    el.addEventListener("click",e=>{ const b=e.target.closest("[data-pch]"); if(b){ show(b.dataset.pch); nav.scrollIntoView({block:"start",behavior:"smooth"}); } });
+    el.addEventListener("pf-upd",upd);
+    show(cur);
+    return ()=>{ if(off) try{off()}catch(e){} };
+  };
+}
+function pfDoneBar(key,id,next){
+  return wBox(`<div class="pf-done"><button class="btn primary" data-done>✓ Kapitel geschafft</button>${next?`<button class="btn" data-pch="${next.id}">Weiter: ${next.em} ${next.t} →</button>`:""}<span></span></div>`, box=>{
+    const b=$("[data-done]",box), s=$("span",box);
+    const upd=()=>{ const d=pfGet(key+"-done",{}); b.textContent=d[id]?"✓ Geschafft – nochmal üben?":"✓ Kapitel geschafft"; b.classList.toggle("primary",!d[id]); s.textContent=d[id]?"Super! Abgehakt.":""; };
+    b.onclick=()=>{ const d=pfGet(key+"-done",{}); d[id]=!d[id]; pfSet(key+"-done",d); upd(); box.dispatchEvent(new Event("pf-upd",{bubbles:true})); };
+    upd(); });
+}
+
+/* ---------- Eingabe-Aufgaben ----------
+   o.gen: Funktion -> Aufgabe, o.gens: Liste von Funktionen, o.list: feste Aufgaben
+   Aufgabe: {q:"Frage (HTML)", a:["Antwort", …] oder Funktion, u:"Einheit", e:"Erklärung", m:"n|t|z|s", w:"Breite"} */
+function pfDrill(o){
+  return wBox("", box=>{
+    let tasks=[], tries=[];
+    const uniq=(g,n)=>{ const out=[], seen=new Set(); let guard=0; while(out.length<n && guard++<200){ const t=g(); if(!seen.has(t.q)){ seen.add(t.q); out.push(t); } } return out; };
+    const make=()=>{ tasks = o.list ? (o.keep? o.list.slice(0,o.n||o.list.length) : pfMix(o.list).slice(0,o.n||o.list.length))
+                        : o.gens ? o.gens.map(g=>g()) : uniq(o.gen,o.n||6);
+      tries=tasks.map(()=>0); draw(); };
+    const draw=()=>{ box.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:""}<div class="pf-drill">${tasks.map((t,i)=>`<div class="pf-row${t.wide||o.wide?" wide":""}"><span class="pf-nr">${i+1}</span><span class="pf-q">${t.q}</span>
+        <span class="pf-inw"><input class="pf-in" data-i="${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="${t.im||o.im||"text"}" style="width:${t.w||o.w||"7.5em"}" placeholder="${t.ph||""}" aria-label="Antwort zu Aufgabe ${i+1}">${t.u?`<span class="pf-u">${t.u}</span>`:""}</span>
+        <span class="pf-mk" aria-live="polite"></span><div class="pf-ex"></div></div>`).join("")}</div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" data-chk>Prüfen</button><button class="btn" data-sol>Lösungen zeigen</button><button class="btn" data-new>${o.list&&!o.gens&&!o.gen?"↺ Nochmal":"🎲 Neue Aufgaben"}</button></div><div class="fb" data-sum></div>`; };
+    const right=(t,v)=> v.trim()!=="" && (typeof t.a==="function" ? t.a(v) : t.a.some(x=>pfEq(x,v,t.m||o.m,t.u)));
+    const sol=t=> typeof t.a==="function" ? (t.s||"") : ((t.m||o.m)!=="s"&&(t.m||o.m)!=="z"&&(t.m||o.m)!=="t"&&pfNum(t.a[0])!=null ? pfDe(pfNum(t.a[0])) : t.a[0])+(t.u?" "+t.u:"");
+    function check(){ let r=0;
+      tasks.forEach((t,i)=>{ const inp=box.querySelector(`.pf-in[data-i="${i}"]`), row=inp.closest(".pf-row"), mk=$(".pf-mk",row), ex=$(".pf-ex",row);
+        if(inp.value.trim()===""){ inp.classList.remove("ok","no"); mk.textContent=""; return; }
+        const ok=right(t,inp.value); if(ok) r++; else tries[i]++;
+        inp.classList.toggle("ok",ok); inp.classList.toggle("no",!ok); mk.textContent=ok?"✅":"❌";
+        if(ok){ ex.innerHTML=t.e?`👍 ${t.e}`:""; ex.classList.toggle("show",!!t.e && tries[i]>0); }
+        else if(tries[i]>=2){ ex.innerHTML=`<b>Lösung:</b> ${sol(t)}${t.e?` · ${t.e}`:""}`; ex.classList.add("show"); }
+        else { ex.innerHTML=t.h?`💡 ${t.h}`:"💡 Noch nicht – versuch es noch einmal!"; ex.classList.add("show"); } });
+      const s=$("[data-sum]",box); s.className="fb "+(r===tasks.length?"ok":"no");
+      s.innerHTML=`<span class="stars">${pfStars(r,tasks.length)}</span> ${r} von ${tasks.length} richtig. ${pfPraise(r,tasks.length)}`;
+      if(o.onScore) o.onScore(r,tasks.length);
+    }
+    box.addEventListener("click",e=>{
+      if(e.target.closest("[data-chk]")) return check();
+      if(e.target.closest("[data-new]")) return make();
+      if(e.target.closest("[data-sol]")) tasks.forEach((t,i)=>{ const row=box.querySelectorAll(".pf-row")[i], ex=$(".pf-ex",row); ex.innerHTML=`<b>Lösung:</b> ${sol(t)}${t.e?` · ${t.e}`:""}`; ex.classList.add("show"); });
+    });
+    box.addEventListener("keydown",e=>{ if(e.key!=="Enter") return; const inp=e.target.closest(".pf-in"); if(!inp) return; e.preventDefault();
+      const all=[...box.querySelectorAll(".pf-in")], i=all.indexOf(inp); if(i<all.length-1) all[i+1].focus(); else check(); });
+    make();
+  }, "card pf-card");
+}
+
+/* ---------- Lückentexte ----------
+   mode "gap":   {fand|fanden} = leere Lücke
+   mode "fix":   {findet>fand} = vorausgefüllt, muss verbessert werden; {=ist} = bleibt so
+   mode "punct": {“,} = Auswahl von Satzzeichen (Alternativen mit |) */
+const PF_PUNCT=["","„","“","“,",",",":",": „",", „","!“","?“","!“,","?“,",".“","."];
+function pfCloze(text, mode, o={}){
+  return wBox("", box=>{
+    const gaps=[]; let html=text.replace(/\{([^}]*)\}/g,(m,inner)=>{ const i=gaps.length;
+      if(mode==="punct"){ const ans=inner.split("|"); const opts=pfMix([...new Set([ans[0],...pfMix(PF_PUNCT.filter(p=>!ans.includes(p))).slice(0,4)])]);
+        gaps.push({ans,shown:""}); return `<select data-g="${i}" aria-label="Satzzeichen ${i+1}"><option value="__">▢</option>${opts.map(p=>`<option value="${esc(p)}">${p===""?"(nichts)":esc(p)}</option>`).join("")}</select>`; }
+      if(mode==="fix"){ let shown, ans; if(inner[0]==="="){ shown=inner.slice(1); ans=[shown]; } else { const [a,b]=inner.split(">"); shown=a; ans=b.split("|"); }
+        gaps.push({ans,shown,keep:inner[0]==="="}); return `<input class="pf-in" data-g="${i}" value="${esc(shown)}" style="width:${Math.max(shown.length,...ans.map(x=>x.length))*0.62+2}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Verb ${i+1}">`; }
+      const ans=inner.split("|"); gaps.push({ans});
+      return `<input class="pf-in" data-g="${i}" style="width:${Math.max(...ans.map(x=>x.length))*0.62+2}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${i+1}">`; });
+    box.innerHTML=`<div class="pf-text">${html}</div><div class="row" style="margin-top:10px"><button class="btn primary" data-chk>Prüfen</button><button class="btn" data-sol>Lösung zeigen</button><button class="btn" data-rst>↺ Von vorn</button></div><div class="fb" data-sum></div>`;
+    const els=[...box.querySelectorAll("[data-g]")];
+    const val=el=> mode==="punct" ? (el.value==="__"?null:el.value) : el.value;
+    const eq=(g,v)=> v!=null && g.ans.some(a=> mode==="punct" ? a===v : pfTxt(a)===pfTxt(v));
+    box.addEventListener("click",e=>{
+      if(e.target.closest("[data-chk]")){ let r=0, keepWrong=0;
+        els.forEach((el,i)=>{ const g=gaps[i], ok=eq(g,val(el)); if(ok) r++; else if(g.keep) keepWrong++; el.classList.toggle("ok",ok); el.classList.toggle("no",!ok); });
+        const s=$("[data-sum]",box); s.className="fb "+(r===gaps.length?"ok":"no");
+        s.innerHTML=`<span class="stars">${pfStars(Math.round(r/gaps.length*5),5)}</span> ${r} von ${gaps.length} richtig. ${r===gaps.length?(o.win||"🏆 Perfekt!"):(keepWrong&&o.keepTip? o.keepTip : (o.tip||"Die roten Stellen stimmen noch nicht."))}`; }
+      if(e.target.closest("[data-sol]")) els.forEach((el,i)=>{ const g=gaps[i]; el.value= mode==="punct"? g.ans[0] : g.ans[0]; el.classList.remove("no"); el.classList.add("ok"); });
+      if(e.target.closest("[data-rst]")) els.forEach((el,i)=>{ el.value= mode==="punct"?"__": (gaps[i].shown||""); el.classList.remove("ok","no"); });
+    });
+  }, "card pf-card");
+}
+
+/* ---------- Wörter antippen: *richtig* markierte Wörter finden ---------- */
+function pfTap(text, o={}){
+  return wBox("", box=>{
+    const toks=[]; const html=text.split(/(\s+)/).map(t=>{ if(/^\s+$/.test(t)||t==="") return t;
+      const m=t.match(/^([„"(«]*)(\*?)([^*„“"()«»]+?)(\*?)([.,!?;:“")»]*)$/); if(!m) return esc(t);
+      const i=toks.length; toks.push({w:m[3],ok:m[2]==="*"}); return `${m[1]}<span class="pf-w" data-w="${i}" role="button" tabindex="0">${m[3]}</span>${m[5]}`; }).join("");
+    const need=toks.filter(t=>t.ok).length;
+    box.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:""}<div class="pf-text" style="line-height:2">${html}</div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" data-chk>Prüfen</button><button class="btn" data-sol>Lösung zeigen</button><button class="btn" data-rst>↺ Von vorn</button><span data-cnt style="font-weight:700;color:var(--muted)"></span></div><div class="fb" data-sum></div>`;
+    const ws=[...box.querySelectorAll(".pf-w")]; const cnt=()=>{ $("[data-cnt]",box).textContent=`${ws.filter(w=>w.classList.contains("on")).length} Wörter markiert`; };
+    const clear=()=>ws.forEach(w=>w.classList.remove("ok","no","miss"));
+    box.addEventListener("click",e=>{ const w=e.target.closest(".pf-w"); if(w){ clear(); w.classList.toggle("on"); cnt(); return; }
+      if(e.target.closest("[data-chk]")){ let hit=0, wrong=0; ws.forEach((w,i)=>{ const on=w.classList.contains("on"), ok=toks[i].ok;
+          w.classList.toggle("ok",on&&ok); w.classList.toggle("no",on&&!ok); w.classList.toggle("miss",!on&&ok); if(on&&ok) hit++; if(on&&!ok) wrong++; });
+        const s=$("[data-sum]",box); const all=hit===need&&!wrong; s.className="fb "+(all?"ok":"no");
+        s.innerHTML=all?(o.win||`🏆 Alle ${need} gefunden!`):`${hit} von ${need} richtig gefunden${wrong?`, ${wrong} zu viel markiert (rot)`:""}. Grün gestrichelt = noch nicht gefunden.${o.tip?" "+o.tip:""}`; }
+      if(e.target.closest("[data-sol]")){ ws.forEach((w,i)=>{ w.classList.toggle("on",toks[i].ok); }); clear(); ws.forEach((w,i)=>w.classList.toggle("ok",toks[i].ok)); cnt(); }
+      if(e.target.closest("[data-rst]")){ ws.forEach(w=>w.classList.remove("on")); clear(); cnt(); $("[data-sum]",box).textContent=""; }
+    });
+    box.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.closest(".pf-w")){ e.preventDefault(); e.target.click(); } });
+    cnt();
+  }, "card pf-card");
+}
+
+/* ---------- Paare finden ---------- */
+function pfMatch(pairs, o={}){
+  return wBox("", box=>{
+    let sel=null, done=0;
+    const start=()=>{ sel=null; done=0; const L=pfMix(pairs.map((p,i)=>[p[0],i])), R=pfMix(pairs.map((p,i)=>[p[1],i]));
+      box.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:""}<div class="pf-match"><div><h4>${o.l||""}</h4>${L.map(x=>`<button class="pf-p" data-s="L" data-i="${x[1]}">${x[0]}</button>`).join("")}</div>
+        <div><h4>${o.r||""}</h4>${R.map(x=>`<button class="pf-p" data-s="R" data-i="${x[1]}">${x[0]}</button>`).join("")}</div></div><div class="fb" data-sum></div>`; };
+    box.addEventListener("click",e=>{
+      if(e.target.closest("[data-again]")) return start();
+      const b=e.target.closest(".pf-p"); if(!b||b.classList.contains("ok")) return;
+      if(!sel||sel.dataset.s===b.dataset.s){ if(sel) sel.classList.remove("sel"); sel=b; b.classList.add("sel"); return; }
+      const a=sel; sel=null; a.classList.remove("sel");
+      if(a.dataset.i===b.dataset.i){ a.classList.add("ok"); b.classList.add("ok"); done++;
+        const s=$("[data-sum]",box); s.className="fb ok"; s.innerHTML = done===pairs.length ? `🏆 Alle ${pairs.length} Paare gefunden! <button class="btn" data-again>Nochmal</button>` : (pairs[+a.dataset.i][2]||"Richtig! ⭐"); }
+      else { [a,b].forEach(x=>{ x.classList.add("no"); setTimeout(()=>x.classList.remove("no"),600); }); const s=$("[data-sum]",box); s.className="fb no"; s.textContent="Das passt nicht zusammen – versuch es noch einmal."; }
+    });
+    start();
+  }, "card pf-card");
+}
+
+/* ---------- Vergleichen: < = > ---------- */
+function pfCompare(gen, n){
+  return wBox("", box=>{
+    const start=()=>{ const items=[]; const seen=new Set(); let g=0; while(items.length<n && g++<100){ const t=gen(); if(!seen.has(t.l+t.r)){ seen.add(t.l+t.r); items.push(t); } }
+      box.innerHTML=items.map((t,i)=>`<div class="pf-cmp" data-i="${i}"><span class="s">${t.l}</span><span class="b">${["<","=",">"].map(z=>`<button data-z="${z}" aria-label="${z==="<"?"kleiner":z===">"?"größer":"gleich"}">${z}</button>`).join("")}</span><span class="s">${t.r}</span><div class="pf-ex" style="grid-column:1/-1"></div></div>`).join("")
+        +`<div class="row" style="margin-top:10px"><button class="btn" data-new>🎲 Neue Aufgaben</button><span data-sc style="font-weight:700"></span></div>`;
+      box._items=items; box._r=0; box._d=0; };
+    box.addEventListener("click",e=>{ if(e.target.closest("[data-new]")) return start();
+      const b=e.target.closest("[data-z]"); if(!b) return; const row=b.closest(".pf-cmp"); if(row.dataset.done) return; row.dataset.done=1;
+      const t=box._items[+row.dataset.i], ok=b.dataset.z===t.z; b.classList.add(ok?"ok":"no"); if(!ok) row.querySelector(`[data-z="${t.z}"]`).classList.add("ok");
+      box._d++; if(ok) box._r++; const ex=$(".pf-ex",row); ex.innerHTML=(ok?"✅ ":"❌ ")+t.e; ex.classList.add("show");
+      $("[data-sc]",box).textContent=`${box._r} von ${box._d} richtig`; });
+    start();
+  }, "card pf-card");
+}
+
+/* ---------- Schreibfeld mit Speichern ---------- */
+function pfWrite(key, ph, muster, rows){
+  return wBox(`<textarea class="pf-ta" rows="${rows||5}" placeholder="${esc(ph)}"></textarea>
+    <div class="row" style="margin-top:6px;justify-content:space-between"><small style="color:var(--muted)" data-wc></small>${muster?`<button class="btn" data-mus>Beispiel ansehen</button>`:""}</div><div data-out></div>`, box=>{
+    const ta=$("textarea",box); ta.value=pfGet("w-"+key,""); const wc=()=>{ const n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0; $("[data-wc]",box).textContent=`${n} Wörter · wird auf diesem Gerät gespeichert`; }; wc();
+    ta.addEventListener("input",()=>{ pfSet("w-"+key,ta.value); wc(); });
+    box.addEventListener("click",e=>{ if(e.target.closest("[data-mus]")){ const o=$("[data-out]",box); o.innerHTML=o.innerHTML?"":`<div class="note">${muster}</div>`; } });
+  });
+}
+
+/* =====================================================================
+   MATHE-TRAINER · Aufgaben-Generatoren
+   ===================================================================== */
+const PF_L=[["km",1e6],["m",1e3],["dm",100],["cm",10],["mm",1]];
+const PF_G=[["t",1e9],["kg",1e6],["g",1e3],["mg",1]];
+const PF_Z=[["d",86400],["h",3600],["min",60],["s",1]];
+const pfFac=(U,u)=>U.find(x=>x[0]===u)[1];
+/* gemischte Schreibweise: 5700 m -> "5 km 700 m" (nur mit den angegebenen Einheiten) */
+function pfMixed(base, U, units){ let r=base; const out=[];
+  units.forEach(u=>{ const f=pfFac(U,u); const v=Math.floor(r/f+1e-9); r=Math.round(r-v*f); if(v) out.push(`${pfL(v)} ${u}`); });
+  return out.join(" ")||("0 "+units[units.length-1]); }
+const pfZeitStr=(sec)=>{ const d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60), s=sec%60;
+  return [[d,"d"],[h,"h"],[m,"min"],[s,"s"]].filter(x=>x[0]).map(x=>x[0]+" "+x[1]).join(" ")||"0 min"; };
+const pfHM=min=>{ min=((min%1440)+1440)%1440; return `${Math.floor(min/60)}:${String(min%60).padStart(2,"0")}`; };
+const pfDur=min=>{ const h=Math.floor(min/60), m=min%60; return [h?h+" h":"", m?m+" min":""].filter(Boolean).join(" ")||"0 min"; };
+
+/* Umrechnen in eine andere Einheit */
+const pfOkPair=(U,i,j)=>i!==j && Math.max(U[i][1],U[j][1])/Math.min(U[i][1],U[j][1])<=1000;
+const pfGenUm=(U,name)=>()=>{
+  let i,j; do{ i=pfRnd(0,U.length-1); j=pfRnd(0,U.length-1); }while(!pfOkPair(U,i,j));
+  const [fu,ff]=U[i], [tu,tf]=U[j]; let v, ans;
+  if(ff>tf){ const r=ff/tf; if(r<=1000 && pfRnd(0,3)===0){ v=pfRnd(11,99)/10; } else v=pfRnd(2,95); ans=Math.round(v*r*1e6)/1e6; }
+  else { const r=tf/ff; ans=pfRnd(2,95); v=ans*r; }
+  const r=ff>tf?ff/tf:tf/ff;
+  return {q:`${pfDe(v)} ${fu} =`, u:tu, a:[String(ans)], im:"decimal", e:`${fu} → ${tu}: ${ff>tf?"kleinere Einheit, also · "+pfL(r):"größere Einheit, also : "+pfL(r)}`};
+};
+/* Fehlende Einheit ergänzen */
+const pfGenEinheit=U=>()=>{
+  let i,j; do{ i=pfRnd(0,U.length-1); j=pfRnd(0,U.length-1); }while(!pfOkPair(U,i,j));
+  const [fu,ff]=U[i], [tu,tf]=U[j]; const v=ff>tf?pfRnd(2,60):pfRnd(2,60)*tf/ff; const ans=v*ff/tf;
+  return {q:`${pfL(v)} ${fu} = ${pfDe(ans)}`, a:[tu], m:"s", w:"4em", e:`${ff>tf?"Die Zahl wird größer, also ist die Einheit kleiner":"Die Zahl wird kleiner, also ist die Einheit größer"}: ${pfL(v)} ${fu} = ${pfDe(ans)} ${tu}`};
+};
+/* gemischte Schreibweise -> eine Einheit */
+const PF_MIX_L=[["km","m"],["m","dm"],["m","cm"],["cm","mm"],["dm","cm"],["m","mm"]];
+const PF_MIX_G=[["t","kg"],["kg","g"],["g","mg"]];
+const pfGenGemischt=(U,P)=>()=>{
+  const [b,s]=pfPick(P), r=pfFac(U,b)/pfFac(U,s); const a=pfRnd(1,12), c=pfRnd(1,r-1);
+  return {q:`${a} ${b} ${pfL(c)} ${s} =`, u:s, a:[String(a*r+c)], im:"numeric", e:`${a} ${b} = ${pfL(a*r)} ${s}, dazu ${pfL(c)} ${s} → ${pfL(a*r+c)} ${s}`};
+};
+/* Rechnen mit Größen: erst gleiche Einheit */
+const pfGenRechnen=(U,P)=>()=>{
+  const [b,s]=pfPick(P), r=pfFac(U,b)/pfFac(U,s); const plus=pfRnd(0,1);
+  const A=pfRnd(2,9), B=pfRnd(Math.ceil(r/10),r*2-1); const baseA=A*r;
+  if(plus){ const res=baseA+B; return {q:`${A} ${b} + ${pfL(B)} ${s} =`, u:s, a:[String(res)], im:"numeric", e:`${A} ${b} = ${pfL(baseA)} ${s}; ${pfL(baseA)} ${s} + ${pfL(B)} ${s} = ${pfL(res)} ${s} = ${pfMixed(res*pfFac(U,s),U,[b,s])}`}; }
+  const Bm=Math.min(B,baseA-1), res=baseA-Bm;
+  return {q:`${A} ${b} − ${pfL(Bm)} ${s} =`, u:s, a:[String(res)], im:"numeric", e:`${A} ${b} = ${pfL(baseA)} ${s}; ${pfL(baseA)} ${s} − ${pfL(Bm)} ${s} = ${pfL(res)} ${s} = ${pfMixed(res*pfFac(U,s),U,[b,s])}`};
+};
+/* Rechnen in Kommaschreibweise: Ergebnis in der größeren Einheit */
+const pfGenKomma=(U,P)=>()=>{
+  const [b,s]=pfPick(P.filter(p=>pfFac(U,p[0])/pfFac(U,p[1])<=1000)), r=pfFac(U,b)/pfFac(U,s);
+  const dig=String(r).length-1; const A=pfRnd(11,99)/10, B=pfRnd(Math.ceil(r/20),Math.floor(r*0.9));
+  const plus=pfRnd(0,1); const As=Math.round(A*r); const res=plus?As+B:As-B;
+  return {q:`${pfDe(A)} ${b} ${plus?"+":"−"} ${pfL(B)} ${s} =`, u:b, a:[String(res/r)], im:"decimal", e:`${pfDe(A)} ${b} = ${pfL(As)} ${s}; ${pfL(As)} ${s} ${plus?"+":"−"} ${pfL(B)} ${s} = ${pfL(res)} ${s} = ${pfDe(res/r)} ${b}`};
+};
+/* Zeit umrechnen */
+const PF_ZWORT=[["eine Viertelstunde","min",15],["eine halbe Stunde","min",30],["eine Dreiviertelstunde","min",45],["eineinviertel Stunden","min",75],["eineinhalb Stunden","min",90],["zweieinhalb Stunden","min",150],["sechseinhalb Minuten","s",390],["eineinhalb Minuten","s",90],["dreieinhalb Tage","h",84],["ein halber Tag","h",12],["zwei Tage","h",48],["eine Woche","d",7]];
+const pfGenZeitUm=()=>{
+  const t=pfRnd(0,6);
+  if(t===0){ const a=pfRnd(2,15); return {q:`${a} min =`,u:"s",a:[String(a*60)],im:"numeric",e:`1 min = 60 s, also ${a} · 60 s = ${a*60} s`}; }
+  if(t===1){ const a=pfRnd(2,15); return {q:`${a*60} s =`,u:"min",a:[String(a)],im:"numeric",e:`${a*60} : 60 = ${a}`}; }
+  if(t===2){ const a=pfRnd(2,9); return {q:`${a*60} min =`,u:"h",a:[String(a)],im:"numeric",e:`60 min = 1 h, also ${a*60} : 60 = ${a}`}; }
+  if(t===3){ const a=pfRnd(2,7); return {q:`${a} d =`,u:"h",a:[String(a*24)],im:"numeric",e:`1 d = 24 h, also ${a} · 24 h = ${a*24} h`}; }
+  if(t===4){ const a=pfRnd(2,9), b=pfRnd(1,59); return {q:`${a} h ${b} min =`,u:"min",a:[String(a*60+b)],im:"numeric",e:`${a} h = ${a*60} min, + ${b} min = ${a*60+b} min`}; }
+  if(t===5){ const a=pfRnd(2,9), b=pfRnd(1,59); return {q:`${a} min ${b} s =`,u:"s",a:[String(a*60+b)],im:"numeric",e:`${a} min = ${a*60} s, + ${b} s = ${a*60+b} s`}; }
+  const w=pfPick(PF_ZWORT); return {q:`${w[0]} =`,u:w[1],a:[String(w[2])],im:"numeric",e:w[1]==="min"?"1 h = 60 min · ½ h = 30 min · ¼ h = 15 min":w[1]==="s"?"1 min = 60 s · ½ min = 30 s":w[1]==="h"?"1 d = 24 h · ½ d = 12 h":"1 Woche = 7 Tage"};
+};
+/* Zeitdauern addieren / subtrahieren (gemischte Schreibweise) */
+const pfGenZeitRechnen=()=>{
+  const sec=pfRnd(0,1); const plus=pfRnd(0,2)>0;
+  if(sec){ const a=pfRnd(10,55)*60+pfRnd(5,59), b=pfRnd(5,45)*60+pfRnd(5,59); const [x,y]=plus?[a,b]:[Math.max(a,b),Math.min(a,b)]; const r=plus?x+y:x-y;
+    return {q:`${pfZeitStr(x)} ${plus?"+":"−"} ${pfZeitStr(y)} =`, a:[pfZeitStr(r)], m:"z", w:"10em", ph:"z. B. 1 h 5 min 3 s",
+      e:plus?`Erst Minuten, dann Sekunden addieren. Was über 60 geht, wird umgewandelt: 60 s = 1 min, 60 min = 1 h.`:`Schrittweise abziehen. Wenn die Sekunden nicht reichen, 1 min in 60 s umwandeln.`}; }
+  const a=pfRnd(1,6)*60+pfRnd(5,55), b=pfRnd(0,4)*60+pfRnd(5,55); const [x,y]=plus?[a,b]:[Math.max(a,b),Math.min(a,b)]; const r=plus?x+y:x-y;
+  return {q:`${pfDur(x)} ${plus?"+":"−"} ${pfDur(y)} =`, a:[pfDur(r)], m:"z", w:"9em", ph:"z. B. 2 h 5 min", e:plus?"Stunden und Minuten getrennt addieren; 60 min = 1 h.":"Schrittweise abziehen: erst die Stunden, dann die Minuten (Zeitstrahl hilft!)."};
+};
+/* Uhrzeiten: Dauer, Ende oder Beginn */
+const pfGenUhr=()=>{
+  const t=pfRnd(0,2), start=pfRnd(5*60,22*60)+pfPick([0,0,5,7,13,22]), dur=pfRnd(25,14*60);
+  const s=start-start%1, e=s+dur;
+  if(t===0) return {q:`Beginn ${pfHM(s)} Uhr · Ende ${pfHM(e)} Uhr · Dauer?`, a:[pfDur(dur)], m:"z", w:"8em", ph:"z. B. 2 h 9 min", e:`Mit dem Zeitstrahl: erst bis zur vollen Stunde, dann ganze Stunden, dann die restlichen Minuten. Dauer: ${pfDur(dur)}`};
+  if(t===1) return {q:`Beginn ${pfHM(s)} Uhr · Dauer ${pfDur(dur)} · Ende?`, a:[pfHM(e)], m:"t", w:"6em", u:"Uhr", ph:"hh:mm", e:`${pfHM(s)} Uhr + ${pfDur(dur)} = ${pfHM(e)} Uhr`};
+  return {q:`Ende ${pfHM(e)} Uhr · Dauer ${pfDur(dur)} · Beginn?`, a:[pfHM(s)], m:"t", w:"6em", u:"Uhr", ph:"hh:mm", e:`${pfHM(e)} Uhr − ${pfDur(dur)} = ${pfHM(s)} Uhr`};
+};
+/* Runden */
+const pfEuro=c=>pfL(Math.floor(c/100))+","+String(c%100).padStart(2,"0");
+const PF_STELLEN=[[10,"Zehner"],[100,"Hunderter"],[1000,"Tausender"],[10000,"Zehntausender"],[100000,"Hunderttausender"]];
+const pfGenRunden=()=>{
+  if(pfRnd(0,3)===0){ const c=pfRnd(105,99999), p=pfPick([[100,"1 €"],[1000,"10 €"],[10000,"100 €"]]); if(c<p[0]) return pfGenRunden(); const r=Math.round(c/p[0])*p[0]/100;
+    return {q:`${pfEuro(c)} € auf ${p[1]} runden ≈`, u:"€", a:[String(r)], im:"decimal", e:`Schau auf die Ziffer rechts von der Rundungsstelle: 0–4 abrunden, 5–9 aufrunden.`}; }
+  const [p,name]=pfPick(PF_STELLEN); const n=pfRnd(p*10, p*1000-1); const r=Math.round(n/p)*p; const dig=Math.floor(n/(p/10))%10;
+  return {q:`${pfL(n)} auf ${name} ≈`, a:[String(r)], im:"numeric", w:"9em", e:`Rechts von der ${name}stelle steht eine ${dig} → ${dig<5?"abrunden":"aufrunden"}: ${pfL(r)}`};
+};
+/* Zahlwörter */
+const PF_E=["null","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
+const PF_T=["","","zwanzig","dreißig","vierzig","fünfzig","sechzig","siebzig","achtzig","neunzig"];
+const pfW100=n=>n<20?PF_E[n]:(n%10?(n%10===1?"ein":PF_E[n%10])+"und":"")+PF_T[Math.floor(n/10)];
+const pfW1000=n=>{ const h=Math.floor(n/100), r=n%100; return (h?(h===1?"ein":PF_E[h])+"hundert":"")+(r?pfW100(r):""); };
+function pfWort(n){ if(n===0) return "null"; const m=Math.floor(n/1e6), t=Math.floor(n%1e6/1000), r=n%1000; const out=[];
+  if(m) out.push(m===1?"eine Million":pfW1000(m).replace(/eins$/,"eine")+" Millionen");
+  const rest=(t?pfW1000(t).replace(/eins$/,"ein")+"tausend":"")+(r?pfW1000(r):""); if(rest) out.push(rest); return out.join(" "); }
+const pfGenWort=()=>{ const n=pfRnd(1,9)*1e6+pfRnd(0,999)*1000*(pfRnd(0,4)?1:0)+pfRnd(0,999); const t=pfRnd(0,2);
+  if(t===0) return {q:`<i>${pfWort(n)}</i> in Ziffern:`, a:[String(n)], im:"numeric", w:"9em", e:`${pfL(n)} – Millionen, Tausender und der Rest in Dreiergruppen.`};
+  if(t===1) return {q:`Vorgänger von ${pfL(n)}:`, a:[String(n-1)], im:"numeric", w:"9em", e:"Der Vorgänger ist um 1 kleiner."};
+  return {q:`Nachfolger von ${pfL(n)}:`, a:[String(n+1)], im:"numeric", w:"9em", e:"Der Nachfolger ist um 1 größer."};
+};
+/* Rechenbegriffe */
+const pfGenBegriff=()=>{ const t=pfRnd(0,3);
+  if(t===0){ const a=pfRnd(12,99), b=pfRnd(12,99); return {q:`Bilde die <b>Summe</b> aus ${a} und ${b}.`, a:[String(a+b)], im:"numeric", w:"5em", e:`Summe = Plus-Aufgabe: ${a} + ${b} = ${a+b}`}; }
+  if(t===1){ const a=pfRnd(50,150), b=pfRnd(11,49); return {q:`Bilde die <b>Differenz</b> aus ${a} und ${b}.`, a:[String(a-b)], im:"numeric", w:"5em", e:`Differenz = Minus-Aufgabe: ${a} − ${b} = ${a-b}`}; }
+  if(t===2){ const a=pfRnd(3,15), b=pfRnd(3,12); return {q:`Bilde das <b>Produkt</b> aus ${a} und ${b}.`, a:[String(a*b)], im:"numeric", w:"5em", e:`Produkt = Mal-Aufgabe: ${a} · ${b} = ${a*b}`}; }
+  const b=pfRnd(3,12), c=pfRnd(3,15); return {q:`Bilde den <b>Quotienten</b> aus ${b*c} und ${b}.`, a:[String(c)], im:"numeric", w:"5em", e:`Quotient = Geteilt-Aufgabe: ${b*c} : ${b} = ${c}`};
+};
+/* Vergleichen */
+const pfGenCmp=()=>{ const U=pfPick([PF_L,PF_G,PF_Z]); let i,j; do{ i=pfRnd(0,U.length-1); j=pfRnd(0,U.length-1); }while(i>=j||j-i>2);
+  const [bu,bf]=U[i], [su,sf]=U[j]; const v1=pfRnd(2,30); const base1=v1*bf; const k=pfPick([1,1,0.5,0.9,1.1,2,0.1,10]);
+  const v2=Math.max(1,Math.round(base1/sf*k)); const base2=v2*sf; const z=base1<base2?"<":base1>base2?">":"=";
+  const L=`${pfL(v1)} ${bu}`, R=`${pfL(v2)} ${su}`, swap=pfRnd(0,1);
+  return swap?{l:R,r:L,z:z==="<"?">":z===">"?"<":"=",e:`${L} = ${pfL(base1/sf)} ${su}`}:{l:L,r:R,z,e:`${L} = ${pfL(base1/sf)} ${su}`};
+};
+/* Sachaufgaben */
+const PF_NAMEN=["Lena","Mia","Ben","Jonas","Emma","Paul","Lina","Noah"];
+const pfGenSach=()=>{ const N=pfPick(PF_NAMEN); const t=pfRnd(0,7);
+  if(t===0){ const n=pfRnd(3,8), k=pfRnd(1,2), m=pfPick([40,50,120,250,300,500]); const r=n*(k*1000+m);
+    return {q:`${N} läuft ${n}-mal eine Runde von ${k} km ${m} m. Wie viele Meter sind das?`, u:"m", a:[String(r)], im:"numeric", e:`① gesucht: Meter insgesamt · gegeben: ${n} Runden à ${k} km ${m} m ② ${k} km ${m} m = ${pfL(k*1000+m)} m; ${n} · ${pfL(k*1000+m)} m = ${pfL(r)} m ③ ${N} läuft ${pfL(r)} m.`}; }
+  if(t===1){ const x=pfPick([5,6,7,8]), c=pfRnd(15,40), L=x*c; return {q:`Wie viele ${x} cm lange Streichhölzer braucht man für eine Strecke von ${pfDe(L/100)} m?`, u:"Stück", a:[String(c)], im:"numeric", w:"5em", e:`① ${pfDe(L/100)} m in cm umrechnen: ${L} cm ② ${L} cm : ${x} cm = ${c} ③ Man braucht ${c} Streichhölzer.`}; }
+  if(t===2){ const w=pfPick([20,25,40,50]), c=pfRnd(10,90), L=w*c; return {q:`Wie viele Wollknäuel à ${w} m braucht man für eine Strecke von ${pfDe(L/1000)} km?`, u:"Knäuel", a:[String(c)], im:"numeric", w:"5em", e:`① ${pfDe(L/1000)} km = ${pfL(L)} m ② ${pfL(L)} m : ${w} m = ${c} ③ Man braucht ${c} Knäuel.`}; }
+  if(t===3){ const g=pfPick([125,250,500]), n=pfRnd(2,9); return {q:`${N} kauft ${n} Packungen Nudeln zu je ${g} g. Wie viel Gramm sind das?`, u:"g", a:[String(g*n)], im:"numeric", e:`② ${n} · ${g} g = ${pfL(g*n)} g = ${pfDe(g*n/1000)} kg`}; }
+  if(t===4){ const kg=pfRnd(3,6), g=pfRnd(1,9)*100, f=pfPick([450,600,750,850]); const r=kg*1000+g-f; return {q:`${N}s Rucksack wiegt ${kg} kg ${g} g. ${N} nimmt die Trinkflasche (${f} g) heraus. Wie viel Gramm wiegt er jetzt?`, u:"g", a:[String(r)], im:"numeric", e:`① gleiche Einheit: ${kg} kg ${g} g = ${pfL(kg*1000+g)} g ② ${pfL(kg*1000+g)} g − ${f} g = ${pfL(r)} g ③ Er wiegt noch ${pfL(r)} g = ${pfDe(r/1000)} kg.`}; }
+  if(t===5){ const d=pfPick([35,40,45,48,55]), n=pfRnd(2,4), r=d*n; return {q:`Ein Hörspiel dauert ${d} min. ${N} hört es ${n}-mal hintereinander. Wie lange ist das?`, a:[pfDur(r)], m:"z", w:"8em", ph:"z. B. 1 h 5 min", e:`② ${n} · ${d} min = ${r} min = ${pfDur(r)} ③ Das dauert ${pfDur(r)}.`}; }
+  if(t===6){ const s=pfRnd(7*60,16*60), d=pfRnd(40,230); return {q:`Ein Zug fährt um ${pfHM(s)} Uhr ab und ist ${pfDur(d)} unterwegs. Wann kommt er an?`, u:"Uhr", a:[pfHM(s+d)], m:"t", w:"6em", ph:"hh:mm", e:`${pfHM(s)} Uhr + ${pfDur(d)} = ${pfHM(s+d)} Uhr`}; }
+  const p=pfPick([400,200,250]), k=pfRnd(2,6), m=pfPick([0,200,400,600,800]); const L=k*1000+m; if(L%p) return pfGenSach();
+  return {q:`Wie viele Sportplatzrunden (${p} m) muss ${N} für ${k} km${m?" "+m+" m":""} laufen?`, u:"Runden", a:[String(L/p)], im:"numeric", w:"5em", e:`① ${k} km${m?" "+m+" m":""} = ${pfL(L)} m ② ${pfL(L)} m : ${p} m = ${L/p} ③ ${N} muss ${L/p} Runden laufen.`};
+};
+
+/* =====================================================================
+   MATHE-TRAINER · Werkzeuge zum Ausprobieren
+   ===================================================================== */
+/* Stellenwerttafel mit wanderndem Komma (Längen "L" oder Gewichte "G") */
+function pfTafel(kind){
+  const L=kind==="L", U=L?PF_L:PF_G;
+  const cols=L?[["km","H",8],["km","Z",7],["km","E",6],["m","H",5],["m","Z",4],["m","E",3],["dm","",2],["cm","",1],["mm","",0]]
+              :[["t","H",11],["t","Z",10],["t","E",9],["kg","H",8],["kg","Z",7],["kg","E",6],["g","H",5],["g","Z",4],["g","E",3],["mg","H",2],["mg","Z",1],["mg","E",0]];
+  const exp=u=>Math.round(Math.log10(pfFac(U,u))), W=44;
+  const groups=[]; cols.forEach((c,i)=>{ const g=groups[groups.length-1]; if(g&&g.u===c[0]) g.n++; else groups.push({u:c[0],n:1}); });
+  const isEnd=i=>i===cols.length-1||cols[i+1][0]!==cols[i][0];
+  const def=L?["75","m"]:["13","kg"];
+  return wBox(`<div class="row"><label style="font-weight:700">Zahl <input class="pf-in" data-v value="${def[0]}" inputmode="decimal" style="width:7em"></label>
+     <label style="font-weight:700">Einheit <select class="lp-sel" data-u>${U.map(u=>`<option ${u[0]===def[1]?"selected":""}>${u[0]}</option>`).join("")}</select></label></div>
+    <div class="pf-tafel-wrap"><div class="pf-tafel" style="grid-template-columns:repeat(${cols.length},${W}px)">
+      ${groups.map(g=>`<div class="h" style="grid-column:span ${g.n}">${g.u}</div>`).join("")}
+      ${cols.map((c,i)=>`<div class="s ${isEnd(i)?"end":""}">${c[1]||"&nbsp;"}</div>`).join("")}
+      ${cols.map((c,i)=>`<div class="d ${isEnd(i)?"end":""}" data-d="${i}"></div>`).join("")}
+      <div class="pf-komma" aria-hidden="true">,</div></div></div>
+    <p style="margin:.2em 0 0;font-weight:700">Komma setzen hinter die Einer von:</p>
+    <div class="pf-units">${U.map(u=>`<button type="button" data-show="${u[0]}">${u[0]}</button>`).join("")}</div>
+    <div class="pf-big" data-out aria-live="polite"></div><div data-mix style="margin-top:4px;font-weight:700"></div>
+    <div class="pf-list" data-all></div>`, box=>{
+    let base=null, show=def[1];
+    const fmt=(b,e)=>{ const s=String(b).padStart(e+1,"0"); const i=s.slice(0,s.length-e), f=e?s.slice(s.length-e).replace(/0+$/,""):""; return {i:pfL(i),f}; };
+    function draw(){ const v=$("[data-v]",box).value.trim().replace(/\s/g,"").replace(".",","), u=$("[data-u]",box).value;
+      const out=$("[data-out]",box);
+      if(!/^\d+(,\d+)?$/.test(v)){ out.textContent="Bitte eine Zahl eingeben, z. B. 2,5"; return; }
+      const e=exp(u), [a,b=""]=v.split(","); if(b.length>e){ out.textContent=`In ${u} geht das nur mit ${e} Stelle${e===1?"":"n"} nach dem Komma.`; return; }
+      base=Number(a+b.padEnd(e,"0")); const maxE=cols[0][2]; if(String(base).length>maxE+1){ out.textContent="Die Zahl ist zu groß für die Tafel."; return; }
+      const s=String(base), se=exp(show);
+      box.querySelectorAll("[data-d]").forEach(c=>{ const k=cols[+c.dataset.d][2]; const d=k<s.length?s[s.length-1-k]:""; c.textContent=d;
+        const rightZeros=s.slice(s.length-se).replace(/0/g,"")===""; c.classList.toggle("z", d==="0" && k<se && Number(s.slice(Math.max(0,s.length-k-1)))===0);
+        c.classList.toggle("hi", cols[+c.dataset.d][0]===show); });
+      const idx=cols.findIndex(c=>c[0]===show&&isEnd(cols.indexOf(c))); $(".pf-komma",box).style.left=((idx+1)*W)+"px";
+      const f=fmt(base,se); out.innerHTML=`${esc(v)} ${u} = ${f.i}${f.f?`<span class="r">,</span>${f.f}`:""} ${show}`;
+      const mixU=L?["km","m","cm","mm"]:["t","kg","g","mg"]; $("[data-mix]",box).textContent=`gemischt: ${pfMixed(base,U,mixU)}`;
+      $("[data-all]",box).innerHTML=U.map(x=>{ const g=fmt(base,exp(x[0])); return `<div>${g.i}${g.f?","+g.f:""} ${x[0]}</div>`; }).join("");
+      box.querySelectorAll("[data-show]").forEach(b=>b.classList.toggle("on",b.dataset.show===show)); }
+    box.addEventListener("input",draw); box.addEventListener("change",draw);
+    box.addEventListener("click",e=>{ const b=e.target.closest("[data-show]"); if(b){ show=b.dataset.show; draw(); } });
+    draw();
+  }, "card pf-card");
+}
+
+/* Zeitstrahl-Rechner: Dauer oder Ende berechnen – mit animierten Sprüngen */
+function pfZeitstrahl(){
+  return wBox(`<div class="lp-chips" data-mode><button type="button" data-m="d" class="on">⏱️ Dauer berechnen</button><button type="button" data-m="e">🏁 Ende berechnen</button></div>
+    <div class="row" data-in></div><div class="row" style="margin-top:8px"><button class="btn primary" data-go>▶ Am Zeitstrahl zeigen</button></div>
+    <div data-svg style="margin-top:10px"></div><div class="pf-big" data-res style="font-size:1.2rem;margin-top:6px"></div>`, box=>{
+    let mode="d";
+    const inputs=()=>{ $("[data-in]",box).innerHTML= mode==="d"
+      ? `<label style="font-weight:700">Beginn <input type="time" data-s value="17:40"></label><label style="font-weight:700">Ende <input type="time" data-e value="20:16"></label>`
+      : `<label style="font-weight:700">Beginn <input type="time" data-s value="12:48"></label><label style="font-weight:700">Dauer <input type="number" class="pf-dur" data-h value="7" min="0" max="48"> h <input type="number" class="pf-dur" data-mi value="26" min="0" max="59"> min</label>`; };
+    const tm=v=>{ const [h,m]=String(v||"0:0").split(":").map(Number); return (h||0)*60+(m||0); };
+    function go(){ const s=tm($("[data-s]",box).value); let e, jumps=[];
+      if(mode==="d"){ e=tm($("[data-e]",box).value); if(e<=s) e+=1440; let c=s;
+        if(c%60){ const n=Math.min(Math.ceil(c/60)*60,e); jumps.push([c,n]); c=n; }
+        const fh=Math.floor(e/60)*60; if(fh>c){ jumps.push([c,fh]); c=fh; } if(e>c) jumps.push([c,e]); }
+      else { const h=Math.max(0,+$("[data-h]",box).value||0), mi=Math.max(0,Math.min(59,+$("[data-mi]",box).value||0)); let c=s;
+        if(h){ jumps.push([c,c+h*60]); c+=h*60; } e=s+h*60+mi; if(mi){ const n=Math.ceil(c/60)*60; if(c%60 && n<e){ jumps.push([c,n]); c=n; } jumps.push([c,e]); } }
+      if(!jumps.length){ $("[data-svg]",box).innerHTML=""; $("[data-res]",box).textContent="Beginn und Ende sind gleich."; return; }
+      const t0=Math.floor(s/60)*60, t1=Math.max(Math.ceil(e/60)*60,t0+60), X=t=>40+(t-t0)*640/(t1-t0);
+      const hours=(t1-t0)/60, every=hours>12?3:hours>7?2:1; let ticks="";
+      for(let t=t0;t<=t1;t+=60){ const lab=((t/60)%24)===0?"0 Uhr":(t/60%24)+""; ticks+=`<line x1="${X(t)}" y1="122" x2="${X(t)}" y2="138" stroke="#1f2433" stroke-width="2"/>${((t-t0)/60)%every===0?`<text x="${X(t)}" y="158" text-anchor="middle" font-weight="800" font-size="15">${lab}</text>`:""}`; }
+      const lbl=d=>d%60===0?`+${d/60} h`:d>60?`+${pfDur(d)}`:`+${d} min`;
+      const arcs=jumps.map((j,i)=>{ const x1=X(j[0]), x2=X(j[1]), hgt=Math.min(70,Math.max(24,(x2-x1)*.35)); const del=i*0.9;
+        const an=Math.atan2(hgt*2,(x2-x1)/2)*180/Math.PI;
+        return `<path class="arc" style="animation-delay:${del}s" d="M${x1} 120 Q${(x1+x2)/2} ${120-hgt*2} ${x2} 120" fill="none" stroke="#d93a34" stroke-width="3.5"/>
+          <path class="lbl" style="animation-delay:${del+.75}s" d="M-11 -6L0 0L-11 6z" fill="#d93a34" transform="translate(${x2} 120) rotate(${an})"/>
+          <text class="lbl" style="animation-delay:${del+.5}s" x="${(x1+x2)/2}" y="${120-hgt-12-(i%2)*14}" text-anchor="middle" font-weight="800" font-size="16" fill="#c22d27">${lbl(j[1]-j[0])}</text>`; }).join("");
+      $("[data-svg]",box).innerHTML=`<div class="pf-zs"><svg viewBox="0 0 720 210" role="img" aria-label="Zeitstrahl mit Sprüngen von ${pfHM(s)} bis ${pfHM(e)}">
+        <line x1="30" y1="130" x2="700" y2="130" stroke="#1f2433" stroke-width="3"/><path d="M700 122l14 8l-14 8z" fill="#1f2433"/>${ticks}
+        <line x1="${X(s)}" y1="112" x2="${X(s)}" y2="148" stroke="#2a6fdb" stroke-width="4"/><text x="${X(s)}" y="186" text-anchor="middle" font-weight="800" font-size="15" fill="#2a6fdb">${pfHM(s)} Uhr</text>
+        <line x1="${X(e)}" y1="112" x2="${X(e)}" y2="148" stroke="#2e9e4f" stroke-width="4"/><text x="${X(e)}" y="204" text-anchor="middle" font-weight="800" font-size="15" fill="#1c7a39">${pfHM(e)} Uhr</text>${arcs}</svg></div>`;
+      const sum=jumps.map(j=>lbl(j[1]-j[0]).slice(1)).join(" + ");
+      $("[data-res]",box).innerHTML= mode==="d" ? `${sum} = <span style="color:#c22d27">${pfDur(e-s)}</span>${e-s>=1440?" (über Mitternacht!)":""}` : `${pfHM(s)} Uhr ${jumps.map(j=>lbl(j[1]-j[0])).join(" ")} → <span style="color:#1c7a39">${pfHM(e)} Uhr</span>`;
+      if(q_user) lpTone(660,.12,.05); }
+    let q_user=false;
+    box.addEventListener("click",e=>{ const m=e.target.closest("[data-m]"); if(m){ mode=m.dataset.m; box.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b===m)); inputs(); go(); return; }
+      if(e.target.closest("[data-go]")){ q_user=true; go(); } });
+    inputs(); go();
+  }, "card pf-card pf-zs");
+}
+
+/* Säulendiagramm selbst zeichnen */
+function pfSaeulen(o){
+  const n=o.labels.length, max=o.max, st=o.step, H=220, top=20, bw=Math.min(56,520/n-10), gap=(540-n*bw)/n, X=i=>60+i*(bw+gap)+gap/2, Y=v=>top+H-v*H/max;
+  return wBox(`<div class="pf-sd"><svg viewBox="0 0 620 300" role="img" aria-label="Säulendiagramm zum Selbstzeichnen"></svg></div>
+    <div class="row" style="margin-top:8px"><button class="btn primary" data-chk>Prüfen</button><button class="btn" data-sol>Lösung</button><button class="btn" data-rst>↺ Leeren</button></div><div class="fb" data-fb></div>`, box=>{
+    const svg=$("svg",box); let vals=o.labels.map(()=>0), checked=false;
+    function draw(){ let s=`<rect x="60" y="${top}" width="540" height="${H}" fill="#fff"/>`;
+      for(let v=0; v<=max; v+=st){ s+=`<line x1="56" y1="${Y(v)}" x2="600" y2="${Y(v)}" stroke="${v%(st*2)?"#eef1f6":"#dfe5f0"}" stroke-width="1.5"/><text x="50" y="${Y(v)+5}" text-anchor="end" font-size="13" font-weight="700" fill="#5d6475">${v}</text>`; }
+      s+=`<line x1="60" y1="${top-8}" x2="60" y2="${top+H}" stroke="#1f2433" stroke-width="2.5"/><line x1="60" y1="${top+H}" x2="604" y2="${top+H}" stroke="#1f2433" stroke-width="2.5"/>
+        <text x="64" y="${top-6}" font-size="13" font-weight="800">${o.yl}</text>`;
+      vals.forEach((v,i)=>{ const ok=v===o.values[i];
+        s+=`<rect data-col="${i}" x="${X(i)-gap/2}" y="${top}" width="${bw+gap}" height="${H}" fill="transparent" style="cursor:pointer"/>
+          <rect x="${X(i)}" y="${Y(v)}" width="${bw}" height="${Math.max(0,top+H-Y(v))}" rx="4" fill="${o.color||"#f7bd00"}" stroke="${checked?(ok?"#2e9e4f":"#d93a34"):"#1f2433"}" stroke-width="${checked?4:2}" style="transition:y .25s,height .25s;pointer-events:none"/>
+          ${v?`<text x="${X(i)+bw/2}" y="${Y(v)-6}" text-anchor="middle" font-size="13" font-weight="800" style="pointer-events:none">${v}</text>`:""}
+          <text x="${X(i)+bw/2}" y="${top+H+20}" text-anchor="middle" font-size="15" font-weight="800">${o.labels[i]}</text>
+          <g data-up="${i}" style="cursor:pointer"><rect x="${X(i)+bw/2-26}" y="${top+H+30}" width="24" height="24" rx="6" fill="#fff" stroke="#1f2433" stroke-width="2"/><text x="${X(i)+bw/2-14}" y="${top+H+47}" text-anchor="middle" font-size="13" font-weight="800">▲</text></g>
+          <g data-dn="${i}" style="cursor:pointer"><rect x="${X(i)+bw/2+2}" y="${top+H+30}" width="24" height="24" rx="6" fill="#fff" stroke="#1f2433" stroke-width="2"/><text x="${X(i)+bw/2+14}" y="${top+H+47}" text-anchor="middle" font-size="13" font-weight="800">▼</text></g>`; });
+      svg.innerHTML=s; }
+    const pt=e=>{ const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+    svg.addEventListener("click",e=>{ checked=false; const u=e.target.closest("[data-up]"), d=e.target.closest("[data-dn]"), c=e.target.closest("[data-col]");
+      if(u){ const i=+u.dataset.up; vals[i]=Math.min(max,vals[i]+st); }
+      else if(d){ const i=+d.dataset.dn; vals[i]=Math.max(0,vals[i]-st); }
+      else if(c){ const i=+c.dataset.col, y=pt(e).y; vals[i]=Math.max(0,Math.min(max,Math.round((top+H-y)/H*max/st)*st)); }
+      else return; draw(); });
+    box.addEventListener("click",e=>{
+      if(e.target.closest("[data-chk]")){ checked=true; draw(); const r=vals.filter((v,i)=>v===o.values[i]).length; const fb=$("[data-fb]",box); fb.className="fb "+(r===n?"ok":"no"); fb.innerHTML=r===n?"🏆 Perfekt gezeichnet!":`${r} von ${n} Säulen stimmen. Rot umrandete Säulen noch einmal mit der Tabelle vergleichen.`; }
+      if(e.target.closest("[data-sol]")){ vals=[...o.values]; checked=true; draw(); }
+      if(e.target.closest("[data-rst]")){ vals=vals.map(()=>0); checked=false; draw(); $("[data-fb]",box).textContent=""; } });
+    draw();
+  }, "card pf-card");
+}
+
+/* Geodreieck (lokale Koordinaten): Grundlinie auf der y-Achse von -160 bis 160, Spitze bei (160|0).
+   Ein Kästchen = 20 px = 0,5 cm, also 1 cm = 40 px. */
+function pfGeo(){
+  let s=`<path d="M0 -160L0 160L160 0Z" fill="#cfe8ff" fill-opacity=".72" stroke="#1f4e8c" stroke-width="2.5" stroke-linejoin="round"/>`;
+  for(let x=20;x<160;x+=20) s+=`<line x1="${x}" y1="${-(160-x)}" x2="${x}" y2="${160-x}" stroke="#6b9bd1" stroke-width="${x%40?0.8:1.2}"/>`;
+  s+=`<path d="M0 -104A104 104 0 0 1 0 104" fill="none" stroke="#f7bd00" stroke-width="10" stroke-opacity=".55"/>`;
+  s+=`<line x1="0" y1="0" x2="160" y2="0" stroke="#1f4e8c" stroke-width="2.2"/>`;
+  for(let k=-38;k<=38;k++){ const y=k*4, l=k%10===0?14:k%5===0?9:5; s+=`<line x1="0" y1="${y}" x2="${l}" y2="${y}" stroke="#1f2433" stroke-width="${k%10?1:1.6}"/>`;
+    if(k%10===0) s+=`<text x="${k===0?22:20}" y="${y+4}" font-size="11" font-weight="800" fill="#1f2433">${Math.abs(k/10)}</text>`; }
+  s+=`<text x="92" y="-8" font-size="10" font-weight="800" fill="#1f4e8c">Mittellinie</text>`;
+  return s;
+}
+
+/* Abstand eines Punktes von einer Geraden erforschen */
+function pfAbstand(){
+  const A=[20,240], B=[340,0], P=[252,216], F=t=>[A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t];
+  const ang=Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI;
+  let grid=""; for(let x=0;x<=480;x+=20) grid+=`<line x1="${x}" y1="0" x2="${x}" y2="300" stroke="#e6ecf7"/>`; for(let y=0;y<=300;y+=20) grid+=`<line x1="0" y1="${y}" x2="480" y2="${y}" stroke="#e6ecf7"/>`;
+  return wBox(`<div class="pf-ab"><svg viewBox="0 0 480 300" role="img" aria-label="Punkt P und Gerade g; eine Verbindungsstrecke kann verschoben werden">${grid}
+     <line x1="${A[0]-60}" y1="${A[1]+45}" x2="${B[0]+60}" y2="${B[1]-45}" stroke="#1f2433" stroke-width="3"/><text x="${B[0]+18}" y="${B[1]+28}" font-size="20" font-weight="800">g</text>
+     <g data-geo style="opacity:0;transition:opacity .5s" transform="translate(${F(.5)[0]} ${F(.5)[1]}) rotate(${ang})">${pfGeo()}</g>
+     <line data-seg stroke="#e67700" stroke-width="4" stroke-linecap="round"/><path data-ra fill="none" stroke="#2e9e4f" stroke-width="2.5"/>
+     <circle data-f r="7" fill="#fff" stroke="#e67700" stroke-width="3"/>
+     <g><circle cx="${P[0]}" cy="${P[1]}" r="6" fill="#d93a34"/><text x="${P[0]+10}" y="${P[1]+22}" font-size="20" font-weight="800" fill="#c22d27">P</text></g>
+     <text data-len x="12" y="290" font-size="17" font-weight="800"></text></svg></div>
+    <label style="display:block;font-weight:700;margin-top:6px">Verbindung entlang g verschieben:<br><input type="range" min="0" max="1000" value="150" data-t style="width:100%;max-width:560px"></label>
+    <div class="row"><button class="btn" data-snap>📐 Mit dem Geodreieck senkrecht anlegen</button></div>
+    <div class="fb" data-fb aria-live="polite"></div>`, box=>{
+    const svg=$("svg",box), rng=$("[data-t]",box);
+    function draw(){ let t=+rng.value/1000; const near=Math.abs(t-.5)<.012; if(near) t=.5; const f=F(t);
+      const seg=$("[data-seg]",svg); seg.setAttribute("x1",P[0]); seg.setAttribute("y1",P[1]); seg.setAttribute("x2",f[0]); seg.setAttribute("y2",f[1]); seg.setAttribute("stroke",near?"#2e9e4f":"#e67700");
+      const c=$("[data-f]",svg); c.setAttribute("cx",f[0]); c.setAttribute("cy",f[1]); c.setAttribute("stroke",near?"#2e9e4f":"#e67700");
+      const d=Math.hypot(P[0]-f[0],P[1]-f[1])/40; $("[data-len]",svg).textContent=`Länge: ${d.toFixed(1).replace(".",",")} cm`;
+      const ra=$("[data-ra]",svg); if(near){ const u=[(B[0]-A[0])/400,(B[1]-A[1])/400], v=[(P[0]-f[0])/120,(P[1]-f[1])/120], k=14;
+        ra.setAttribute("d",`M${f[0]+u[0]*k} ${f[1]+u[1]*k}L${f[0]+u[0]*k+v[0]*k} ${f[1]+u[1]*k+v[1]*k}L${f[0]+v[0]*k} ${f[1]+v[1]*k}`); } else ra.setAttribute("d","");
+      $("[data-geo]",svg).style.opacity=near?".95":"0";
+      const fb=$("[data-fb]",box); fb.className="fb "+(near?"ok":"");
+      fb.innerHTML=near?"✅ Senkrecht! Das ist die <b>kürzeste</b> Verbindung – ihre Länge ist der <b>Abstand</b> von P zu g: <b>3,0 cm</b>.":"Schräge Verbindungen sind immer länger. Finde die kürzeste!"; }
+    rng.addEventListener("input",draw);
+    box.addEventListener("click",e=>{ if(e.target.closest("[data-snap]")){ const from=+rng.value, t0=performance.now(); const step=now=>{ const p=Math.min(1,(now-t0)/700); rng.value=Math.round(from+(500-from)*(1-Math.pow(1-p,3))); draw(); if(p<1) requestAnimationFrame(step); }; requestAnimationFrame(step); } });
+    draw();
+  }, "card pf-card");
+}
+
+/* Figur mit Geraden für das Lage-Quiz */
+function pfLinien(){
+  /* [Name, Winkel, Punkt x, Punkt y, Seite des Etiketts (+1/-1)] */
+  const L=[["a",12,210,58,1],["b",12,210,150,-1],["c",-14,210,226,1],["d",102,92,130,-1],["e",102,318,130,1],["f",76,196,130,-1]];
+  const col={a:"#1d4ed8",b:"#1d4ed8",c:"#7b3fb3",d:"#c22d27",e:"#c22d27",f:"#1c7a39"};
+  const s=L.map(([n,deg,cx,cy,sg])=>{ const r=deg*Math.PI/180, dx=Math.cos(r)*sg, dy=Math.sin(r)*sg;
+    let t=999; [[dx,cx,420],[dy,cy,260]].forEach(([dd,cc,mx])=>{ if(Math.abs(dd)>1e-6){ const a=(16-cc)/dd, b=(mx-16-cc)/dd; t=Math.min(t,Math.max(a,b)); } });
+    const lx=cx+dx*(t-4), ly=cy+dy*(t-4);
+    return `<line x1="${cx-dx*700}" y1="${cy-dy*700}" x2="${cx+dx*700}" y2="${cy+dy*700}" stroke="#1f2433" stroke-width="2.5"/>
+      <circle cx="${lx}" cy="${ly}" r="12" fill="#fff" stroke="${col[n]}" stroke-width="2.5"/><text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="15" font-weight="800" fill="${col[n]}">${n}</text>`; }).join("");
+  return `<svg viewBox="0 0 420 260" style="width:100%;max-width:520px;display:block;background:#fff;border:2px solid var(--line);border-radius:12px" role="img" aria-label="Sechs Geraden a bis f">${s}</svg>`;
+}
+
+/* =====================================================================
+   MATHE-TRAINER · Erklärfilme
+   ===================================================================== */
+const pfAT=(x,y,t,sz,fill,anchor,extra)=>`<text x="${x}" y="${y}" text-anchor="${anchor||"middle"}" font-weight="800" font-size="${sz||18}"${fill?` fill="${fill}"`:""}${extra?" "+extra:""}>${t}</text>`;
+
+/* Sachaufgabe in drei Schritten */
+AN.pfSach = (()=>{
+  const card=(x,n,t,c)=>`<rect x="${x}" y="12" width="230" height="58" rx="12" fill="#fff" stroke="#dfe5f0" stroke-width="3"/>
+    <g data-o="${c}"><rect x="${x}" y="12" width="230" height="58" rx="12" fill="#fff5d1" stroke="#f7bd00" stroke-width="4"/></g>
+    <circle cx="${x+28}" cy="41" r="16" fill="#1f2433"/>${pfAT(x+28,47,n,17,"#fff")}${pfAT(x+52,47,t,17,"","start")}`;
+  const track="M90 150 H250 A60 60 0 0 1 250 270 H90 A60 60 0 0 1 90 150 Z";
+  const s=`${card(20,"1","Verstehen","1")}${card(265,"2","Rechnen","2")}${card(510,"3","Antwort","3-4")}
+   <path d="${track}" fill="#e3f6e7" stroke="#2e9e4f" stroke-width="16" stroke-opacity=".35"/><path d="${track}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/>
+   ${pfAT(170,205,"1 Runde",15,"#1c7a39")}${pfAT(170,226,"1 km 40 m",18)}
+   <circle r="10" fill="#f58220" stroke="#1f2433" stroke-width="2"><animateMotion dur="2.6s" repeatCount="indefinite" path="${track}"/></circle>
+   ${pfAT(170,312,"Runden: <tspan data-lap>0</tspan>",17)}
+   <g data-o="0" data-fx="up">${pfAT(340,140,"Christoph läuft 5-mal die Runde",20,"","start")}${pfAT(340,170,"von 1 km 40 m.",20,"","start")}${pfAT(340,212,"a) Wie viele Meter läuft er?",18,"#5d6475","start")}${pfAT(340,240,"b) Wie viele 400-m-Runden wären das?",18,"#5d6475","start")}</g>
+   <g data-s="1" data-fx="left">${pfAT(340,128,"gesucht: Strecke in Metern",18,"#1d4ed8","start")}${pfAT(340,156,"gegeben: 5 Runden à 1 km 40 m",18,"#1d4ed8","start")}</g>
+   <g data-s="2" data-fx="left">${pfAT(340,200,"1 km 40 m = 1040 m",19,"","start")}${pfAT(340,228,"5 · 1040 m = <tspan data-sum>5200</tspan> m",19,"","start")}</g>
+   <g data-o="3" data-fx="up">${pfAT(340,272,"Überschlag: 5 · 1000 m = 5000 m ✓",17,"#5d6475","start")}${pfAT(340,304,"Christoph läuft 5200 m.",20,"#1c7a39","start")}</g>
+   <g data-o="4" data-fx="up">${pfAT(340,272,"b) 5200 m : 400 m = 13",19,"","start")}${pfAT(340,304,"Das wären 13 Sportplatzrunden.",20,"#1c7a39","start")}</g>`;
+  return {title:"Sachaufgaben in drei Schritten", vb:"0 0 760 325", label:"Erklärfilm: Eine Sachaufgabe zum Crosslauf wird in drei Schritten gelöst", svg:s, steps:[
+   {c:"Eine <b>Sachaufgabe</b> ist eine kleine Geschichte mit Zahlen. Lies sie genau – am besten zweimal.",d:3600,go:q=>q.set("[data-lap]","text","0")},
+   {c:"<b>Schritt 1 – Verstehen:</b> Was ist <b>gesucht</b>? Was ist <b>gegeben</b>? Was ist wichtig? Unterstreiche die Zahlen mit Einheit.",d:4400},
+   {c:"<b>Schritt 2 – Rechnen:</b> Erst in die <b>gleiche Einheit</b> umrechnen: 1 km 40 m = 1040 m. Dann mal 5.",d:4600,go:(q,l)=>{ if(l){ q.count("[data-lap]",0,5,2400); q.count("[data-sum]",0,5200,2400); } else { q.set("[data-lap]","text","5"); q.set("[data-sum]","text","5200"); } }},
+   {c:"<b>Schritt 3 – Rückschau:</b> Mit einem Überschlag prüfen: 5 · 1000 m = 5000 m. 5200 m passt! Dann einen <b>Antwortsatz</b> schreiben.",d:4800},
+   {c:"Teil b): Wie oft passen 400 m in 5200 m? <b>5200 m : 400 m = 13</b>. Antwortsatz nicht vergessen!",d:4400}]};
+})();
+
+/* Mit Uhrzeiten rechnen: Sprünge am Zeitstrahl + Uhr */
+AN.pfUhr = (()=>{
+  const X=t=>250+(t-17*60)*120/60; const tick=h=>`<line x1="${X(h*60)}" y1="142" x2="${X(h*60)}" y2="158" stroke="#1f2433" stroke-width="2.5"/>${pfAT(X(h*60),180,h+" Uhr",15)}`;
+  const arc=(a,b,step,lab,hh)=>{ const x2=X(b), cx=(X(a)+X(b))/2, cy=146-hh*2, an=Math.atan2(146-cy,x2-cx)*180/Math.PI;
+    return `<path data-s="${step}" data-fx="draw" pathLength="1" d="M${X(a)} 146 Q${cx} ${cy} ${x2} 146" fill="none" stroke="#d93a34" stroke-width="4"/>
+     <g data-s="${step}" style="transition-delay:1s"><path d="M-12 -7L0 0L-12 7z" fill="#d93a34" transform="translate(${x2} 146) rotate(${an})"/></g>
+     <g data-s="${step}" data-fx="pop">${pfAT((X(a)+X(b))/2,146-hh-10,lab,18,"#c22d27")}</g>`; };
+  let marks=""; for(let i=0;i<12;i++){ const r=i*30*Math.PI/180; marks+=`<line x1="${100+Math.sin(r)*48}" y1="${110-Math.cos(r)*48}" x2="${100+Math.sin(r)*56}" y2="${110-Math.cos(r)*56}" stroke="#1f2433" stroke-width="${i%3?2:4}"/>`; }
+  const s=`<defs><marker id="pfUA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d93a34"/></marker></defs>
+   <circle cx="100" cy="110" r="62" fill="#fff" stroke="#1f2433" stroke-width="4"/>${marks}
+   <line data-hh class="mv" x1="100" y1="110" x2="100" y2="80" stroke="#1f2433" stroke-width="6" stroke-linecap="round" style="transform-box:view-box;transform-origin:100px 110px"/>
+   <line data-mh class="mv" x1="100" y1="110" x2="100" y2="62" stroke="#d93a34" stroke-width="4" stroke-linecap="round" style="transform-box:view-box;transform-origin:100px 110px"/>
+   <circle cx="100" cy="110" r="5" fill="#1f2433"/>${pfAT(100,200,"<tspan data-clk>17:40</tspan> Uhr",20)}
+   <line x1="225" y1="150" x2="740" y2="150" stroke="#1f2433" stroke-width="3"/><path d="M740 142l14 8l-14 8z" fill="#1f2433"/>
+   ${[17,18,19,20,21].map(tick).join("")}
+   <line x1="${X(17*60+40)}" y1="128" x2="${X(17*60+40)}" y2="168" stroke="#2a6fdb" stroke-width="4"/>${pfAT(X(17*60+40),214,"jetzt",15,"#2a6fdb")}
+   <line x1="${X(20*60+16)}" y1="128" x2="${X(20*60+16)}" y2="168" stroke="#2e9e4f" stroke-width="4"/>${pfAT(X(20*60+16)+26,214,"🚆 Zug",15,"#1c7a39")}
+   ${arc(17*60+40,18*60,1,"+20 min",28)}${arc(18*60,20*60,2,"+2 h",46)}${arc(20*60,20*60+16,3,"+16 min",26)}
+   <g data-s="4" data-fx="up"><rect x="260" y="226" width="470" height="44" rx="12" fill="#fff5d1" stroke="#f7bd00" stroke-width="3"/>${pfAT(495,256,"20 min + 2 h + 16 min = 2 h 36 min",20)}</g>`;
+  const clock=(min)=>(q,l)=>{ const tot=min; q("[data-mh]").style.transform=`rotate(${tot*6}deg)`; q("[data-hh]").style.transform=`rotate(${tot*0.5}deg)`; q.set("[data-clk]","text",pfHM(min)); };
+  return {title:"Wie viel Zeit bleibt noch?", vb:"0 0 760 280", label:"Erklärfilm: von 17:40 Uhr bis 20:16 Uhr in drei Sprüngen am Zeitstrahl", svg:s, steps:[
+   {c:"Verenas Zug fährt um <b>20:16 Uhr</b>. Jetzt ist es <b>17:40 Uhr</b>. Wie viel Zeit hat sie noch?",d:3800,go:clock(17*60+40)},
+   {c:"Erster Sprung: bis zur <b>vollen Stunde</b>. Von 17:40 bis 18:00 Uhr sind es <b>20 min</b>.",d:3800,go:clock(18*60)},
+   {c:"Zweiter Sprung: ganze Stunden. Von 18 bis 20 Uhr sind es <b>2 h</b>.",d:3600,go:clock(20*60)},
+   {c:"Dritter Sprung: die restlichen Minuten. Von 20:00 bis 20:16 Uhr sind es <b>16 min</b>.",d:3600,go:clock(20*60+16)},
+   {c:"Alle Sprünge zusammen: 20 min + 2 h + 16 min = <b>2 h 36 min</b>. Verena hat noch 2 h 36 min Zeit.",d:4600,go:clock(20*60+16)}]};
+})();
+
+/* Zeitdauern addieren: Überlauf bei 60 */
+AN.pfSek = (()=>{
+  const C={h:250,min:420,s:590};
+  const head=(k,t)=>`<rect x="${C[k]-60}" y="18" width="120" height="40" rx="10" fill="${k==="s"?"#ffe8cc":k==="min"?"#fff5d1":"#e8f0fd"}" stroke="#1f2433" stroke-width="2"/>${pfAT(C[k],45,t,19)}`;
+  const s=`${head("h","h")}${head("min","min")}${head("s","s")}
+   ${pfAT(C.min,100,"47",30)}${pfAT(C.s,100,"50",30)}${pfAT(150,146,"+",30)}${pfAT(C.min,146,"38",30)}${pfAT(C.s,146,"42",30)}
+   <line x1="170" y1="164" x2="660" y2="164" stroke="#1f2433" stroke-width="3"/>
+   <g data-s="3" data-fx="pop">${pfAT(C.min-34,190,"+1",17,"#d93a34")}</g><g data-s="5" data-fx="pop">${pfAT(C.h-34,190,"+1",17,"#d93a34")}</g>
+   ${pfAT(C.h,215,"<tspan data-rh></tspan>",32,"#1c7a39")}${pfAT(C.min,215,"<tspan data-rm></tspan>",32,"#1c7a39")}${pfAT(C.s,215,"<tspan data-rs></tspan>",32,"#1c7a39")}
+   <g data-o="2"><g data-t1 class="mv"><rect x="${C.s-58}" y="232" width="116" height="34" rx="17" fill="#d93a34"/>${pfAT(C.s,255,"60 s = 1 min",15,"#fff")}</g></g>
+   <g data-o="4"><g data-t2 class="mv"><rect x="${C.min-62}" y="232" width="124" height="34" rx="17" fill="#d93a34"/>${pfAT(C.min,255,"60 min = 1 h",15,"#fff")}</g></g>
+`;
+  const mv=(sel,dx)=>(q,l)=>{ const g=q(sel); if(l){ g.style.transition="none"; g.style.transform="translateX(0)"; g.getBoundingClientRect(); g.style.transition=""; setTimeout(()=>{ g.style.transform=`translateX(${dx}px)`; },350); } else g.style.transform=`translateX(${dx}px)`; };
+  const R=(h,m,s)=>q=>{ q.set("[data-rh]","text",h); q.set("[data-rm]","text",m); q.set("[data-rs]","text",s); };
+  return {title:"Wenn es über 60 geht", vb:"0 0 760 280", label:"Erklärfilm: 47 min 50 s plus 38 min 42 s mit Umwandeln von 60 s und 60 min", svg:s, steps:[
+   {c:"Wir rechnen <b>47 min 50 s + 38 min 42 s</b>. Schreib Minuten und Sekunden schön untereinander.",d:3600,go:R("","","")},
+   {c:"Zuerst die <b>Sekunden</b>: 50 s + 42 s = <b>92 s</b>. Aber eine Minute hat nur 60 s …",d:3800,go:R("","","92")},
+   {c:"… also wandeln wir um: 92 s = <b>60 s + 32 s</b>. Die 60 s werden zu <b>1 min</b> und wandern nach links.",d:4200,go:(q,l)=>{ R("","","32")(q); mv("[data-t1]",-170)(q,l); }},
+   {c:"Jetzt die <b>Minuten</b>: 47 min + 38 min + 1 min = <b>86 min</b>.",d:3800,go:R("","86","32")},
+   {c:"Eine Stunde hat 60 min: 86 min = <b>60 min + 26 min</b>. Die 60 min werden zu <b>1 h</b>.",d:4200,go:(q,l)=>{ R("","26","32")(q); mv("[data-t2]",-170)(q,l); }},
+   {c:"Ergebnis: <b>1 h 26 min 32 s</b>. Merke: bei Zeit wird mit <b>60</b> (und bei Tagen mit <b>24</b>) umgerechnet – nicht mit 10 oder 100!",d:5000,go:R("1","26","32")}]};
+})();
+
+/* Abstand messen mit dem Geodreieck */
+AN.pfLot = (()=>{
+  let grid=""; for(let x=0;x<=760;x+=20) grid+=`<line x1="${x}" y1="0" x2="${x}" y2="370" stroke="#e6ecf7"/>`; for(let y=0;y<=370;y+=20) grid+=`<line x1="0" y1="${y}" x2="760" y2="${y}" stroke="#e6ecf7"/>`;
+  const s=`<rect width="760" height="370" fill="#fff"/>${grid}
+   <line x1="20" y1="200" x2="740" y2="200" stroke="#1f2433" stroke-width="3.5"/>${pfAT(730,190,"g",22)}
+   <g data-o="1"><line x1="420" y1="80" x2="280" y2="200" stroke="#e67700" stroke-width="3" stroke-dasharray="7 6"/><line x1="420" y1="80" x2="600" y2="200" stroke="#e67700" stroke-width="3" stroke-dasharray="7 6"/>
+     ${pfAT(300,140,"zu lang",15,"#e67700")}${pfAT(560,140,"zu lang",15,"#e67700")}<line x1="420" y1="80" x2="420" y2="200" stroke="#2e9e4f" stroke-width="4"/>${pfAT(470,150,"kürzester",15,"#1c7a39")}${pfAT(470,168,"Weg",15,"#1c7a39")}</g>
+   <g data-o="2-5" data-fx="left"><g data-geo class="mv" style="transform:translate(240px,200px)">${pfGeo()}<line x1="0" y1="0" x2="160" y2="0" stroke="#d93a34" stroke-width="4" data-o="2-3"/></g></g>
+   <path data-s="4" data-fx="draw" pathLength="1" d="M420 80 V200" stroke="#1f2433" stroke-width="4" fill="none"/>
+   <g data-s="4" data-fx="pop"><path d="M420 184 h16 v16" fill="none" stroke="#2e9e4f" stroke-width="3"/><circle cx="427" cy="192" r="2.5" fill="#2e9e4f"/></g>
+   <g data-s="5" data-fx="pop"><rect x="330" y="122" width="74" height="34" rx="10" fill="#fff5d1" stroke="#f7bd00" stroke-width="3"/>${pfAT(367,146,"3 cm",18)}</g>
+   <g data-s="6" data-fx="up"><rect x="470" y="250" width="270" height="92" rx="14" fill="#e3f6e7" stroke="#2e9e4f" stroke-width="3"/>${pfAT(605,282,"Abstand von P zu g",18)}${pfAT(605,312,"= 3 cm  ·  PF ⊥ g",18,"#1c7a39")}</g>
+   <circle cx="420" cy="80" r="7" fill="#d93a34"/>${pfAT(400,72,"P",22,"#c22d27")}<g data-s="4">${pfAT(400,224,"F",18,"#5d6475")}</g>`;
+  const at=x=>q=>{ q("[data-geo]").style.transform=`translate(${x}px,200px)`; };
+  return {title:"Den Abstand messen", vb:"0 0 760 370", label:"Erklärfilm: Mit dem Geodreieck wird der Abstand des Punktes P von der Geraden g gemessen", svg:s, steps:[
+   {c:"Hier sind eine Gerade <b>g</b> und ein Punkt <b>P</b>. Wie weit ist P von g entfernt?",d:3400,go:at(240)},
+   {c:"Es gibt viele Wege von P zu g. Schräge Wege sind <b>zu lang</b>. Der <b>kürzeste Weg</b> ist der, der <b>senkrecht</b> auf g trifft.",d:4600,go:at(240)},
+   {c:"Lege die <b>Mittellinie</b> des Geodreiecks (rot) genau auf die Gerade g.",d:3800,go:at(240)},
+   {c:"Verschiebe das Geodreieck entlang von g, bis P an der <b>Grundlinie</b> liegt – das ist die lange Kante mit der Skala.",d:4400,go:at(420)},
+   {c:"Zeichne an der Grundlinie entlang von P bis zu g. Diese Strecke ist <b>senkrecht</b> zu g – man sieht den rechten Winkel.",d:4200,go:at(420)},
+   {c:"Lies an der Skala ab: <b>3 cm</b>. Der Punkt P hat von g den Abstand 3 cm.",d:3800,go:at(420)},
+   {c:"<b>Merke:</b> Der Abstand ist die Länge der <b>senkrechten</b> Verbindung. Sie ist die kürzeste von allen.",d:4400,go:at(420)}]};
+})();
+
+/* Parallele zeichnen mit dem Geodreieck */
+AN.pfPara = (()=>{
+  let grid=""; for(let x=0;x<=760;x+=20) grid+=`<line x1="${x}" y1="0" x2="${x}" y2="300" stroke="#e6ecf7"/>`; for(let y=0;y<=300;y+=20) grid+=`<line x1="0" y1="${y}" x2="760" y2="${y}" stroke="#e6ecf7"/>`;
+  const s=`<rect width="760" height="300" fill="#fff"/>${grid}
+   <line x1="20" y1="100" x2="740" y2="100" stroke="#1f2433" stroke-width="3.5"/>${pfAT(730,90,"g",22)}
+   <g data-o="1-3" data-fx="left"><g data-geo class="mv" style="transform:translate(180px,220px) rotate(-90deg)">${pfGeo()}<line x1="120" y1="-40" x2="120" y2="40" stroke="#d93a34" stroke-width="4"/></g></g>
+   <path data-s="3" data-fx="draw" pathLength="1" d="M250 220 H550" stroke="#1f2433" stroke-width="4" fill="none"/>
+   <path data-s="4" data-fx="draw" pathLength="1" d="M20 220 H740" stroke="#1f2433" stroke-width="3.5" fill="none"/>
+   <g data-s="4" data-fx="pop">${pfAT(730,210,"h",22)}<rect x="300" y="128" width="150" height="40" rx="12" fill="#fff5d1" stroke="#f7bd00" stroke-width="3"/>${pfAT(375,155,"g ∥ h",22)}</g>
+   <g data-s="5" data-fx="up"><line x1="120" y1="104" x2="120" y2="216" stroke="#2e9e4f" stroke-width="3" marker-start="url(#pfPA)" marker-end="url(#pfPA)"/>${pfAT(152,166,"3 cm",15,"#1c7a39")}
+     <line x1="640" y1="104" x2="640" y2="216" stroke="#2e9e4f" stroke-width="3" marker-start="url(#pfPA)" marker-end="url(#pfPA)"/>${pfAT(672,166,"3 cm",15,"#1c7a39")}</g>
+   <defs><marker id="pfPA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e9e4f"/></marker></defs>
+   <circle cx="470" cy="220" r="7" fill="#d93a34"/>${pfAT(486,248,"Q",20,"#c22d27")}`;
+  const at=x=>q=>{ q("[data-geo]").style.transform=`translate(${x}px,220px) rotate(-90deg)`; };
+  return {title:"Eine Parallele zeichnen", vb:"0 0 760 300", label:"Erklärfilm: Mit dem Geodreieck wird durch den Punkt Q eine Parallele h zur Geraden g gezeichnet", svg:s, steps:[
+   {c:"Gegeben sind die Gerade <b>g</b> und der Punkt <b>Q</b>. Wir zeichnen eine Gerade durch Q, die <b>parallel</b> zu g ist.",d:4000,go:at(180)},
+   {c:"Lege das Geodreieck so hin, dass eine <b>Hilfslinie</b> (rot) genau auf g liegt.",d:4000,go:at(180)},
+   {c:"Schiebe das Geodreieck an g entlang, bis die <b>Grundlinie</b> durch Q geht. Die Hilfslinie bleibt dabei immer auf g!",d:4400,go:at(400)},
+   {c:"Zeichne an der Grundlinie entlang durch Q.",d:3200,go:at(400)},
+   {c:"Verlängere die Linie – fertig ist die Parallele <b>h</b>. Man schreibt <b>g ∥ h</b>. Parallele Geraden schneiden sich nie.",d:4400,go:at(400)},
+   {c:"Miss den Abstand an zwei Stellen: überall <b>3 cm</b>. Parallele Geraden haben überall den <b>gleichen Abstand</b>.",d:4600,go:at(400)}]};
+})();
+
+/* =====================================================================
+   MATHE-TRAINER · Kapitel
+   ===================================================================== */
+function pfTimer(min){
+  return wBox(`<div class="pf-timer"><span data-tm>${min}:00</span><button class="btn" data-ts>▶ ${min}-Minuten-Uhr starten</button><button class="btn" data-tr>↺</button></div>`, box=>{
+    let left=min*60, t=null; const show=()=>{ $("[data-tm]",box).textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`; };
+    box.addEventListener("click",e=>{ const b=$("[data-ts]",box);
+      if(e.target.closest("[data-ts]")){ if(t){ clearInterval(t); t=null; b.textContent="▶ weiter"; return; } b.textContent="⏸ Pause";
+        t=setInterval(()=>{ left--; show(); if(left<=0){ clearInterval(t); t=null; $("[data-tm]",box).textContent="⏰ Zeit um!"; lpTone(880,.4,.08); } },1000); }
+      if(e.target.closest("[data-tr]")){ clearInterval(t); t=null; left=min*60; show(); b.textContent=`▶ ${min}-Minuten-Uhr starten`; } });
+    return ()=>clearInterval(t);
+  });
+}
+const PF_SONNE=[["16.01.","8:25","16:45"],["27.02.","7:15","18:01"],["03.04.","6:55","20:02"],["22.05.","5:21","21:23"],["10.07.","5:18","21:44"],["29.08.","6:32","20:20"],["10.10.","7:42","18:43"]];
+
+const PF_M_CH = [
+ {id:"start", em:"🗺️", t:"Start", html:()=>`
+  <h2>Das kommt in der Mathearbeit dran</h2>
+  <div class="pf-exam">
+   <div><b>📏⚖️⏰ Größen</b><ul><li>Längen: km, m, dm, cm, mm</li><li>Gewichte: t, kg, g, mg</li><li>Zeit: d, h, min, s und Uhrzeiten</li><li>umrechnen, vergleichen, rechnen</li></ul></div>
+   <div><b>🧭 Sachaufgaben</b><ul><li>gesucht – gegeben – wichtig?</li><li>Rechenweg</li><li>Überschlag und Antwortsatz</li></ul></div>
+   <div><b>🔢 Zahlen</b><ul><li>runden, große Zahlen, Zahlwörter</li><li>&lt; und &gt;, Vorgänger und Nachfolger</li><li>Summe, Differenz, Produkt, Quotient</li><li>Tabellen und Säulendiagramme</li></ul></div>
+   <div><b>📐 Geometrie</b><ul><li>senkrecht ⊥ und parallel ∥</li><li>Abstand Punkt – Gerade</li><li>Abstand zweier Parallelen</li><li>mit dem Geodreieck zeichnen</li></ul></div>
+  </div>
+  <h2>Deine Kapitel</h2>
+  <div class="pf-over" data-pover></div>
+  <h2>So lernst du in 7 Tagen</h2>
+  <div class="lp-steps">
+   <div><span class="em">1️⃣</span><b>Tag 1</b>Sachaufgaben und Längen</div>
+   <div><span class="em">2️⃣</span><b>Tag 2</b>Gewichte – und Längen wiederholen</div>
+   <div><span class="em">3️⃣</span><b>Tag 3</b>Zeit und Uhrzeiten</div>
+   <div><span class="em">4️⃣</span><b>Tag 4</b>Zahlen, Runden und Diagramme</div>
+   <div><span class="em">5️⃣</span><b>Tag 5</b>Geometrie – mit Geodreieck im Heft üben</div>
+   <div><span class="em">6️⃣</span><b>Tag 6</b>Probe-Mathearbeit mit der 45-Minuten-Uhr</div>
+   <div><span class="em">7️⃣</span><b>Tag 7</b>Fehler anschauen, Spickzettel lesen, Abschlusstest</div>
+  </div>
+  <div class="note"><b>Tipp:</b> Bei den Übungen gibt es immer „🎲 Neue Aufgaben“ – du kannst also so oft üben, wie du willst. Leg dir Heft, Geodreieck und einen <b>spitzen Bleistift</b> bereit.</div>`},
+
+ {id:"sach", em:"🧭", t:"Sachaufgaben", sub:"In drei Schritten zum Antwortsatz", html:()=>`
+  <h2>🧭 Sachaufgaben lösen</h2>
+  <p>Eine Sachaufgabe ist eine kleine Geschichte mit Zahlen. Mit drei Schritten knackst du jede.</p>
+  <div class="lp-steps">
+   <div><span class="em">🔍</span><b>1 · Verstehen</b>Was ist <b>gesucht</b>? Was ist <b>gegeben</b>? Was ist <b>wichtig</b>? Zahlen mit Einheit unterstreichen.</div>
+   <div><span class="em">🧮</span><b>2 · Rechenweg</b>Erst in die <b>gleiche Einheit</b> umrechnen, dann rechnen. Rechenweg aufschreiben!</div>
+   <div><span class="em">✅</span><b>3 · Rückschau + Antwort</b>Ergebnis mit einem <b>Überschlag</b> prüfen. Dann einen <b>Antwortsatz</b> schreiben.</div>
+  </div>
+  ${wAnim(AN.pfSach)}
+  <h3>Gesucht oder gegeben?</h3>
+  ${wSort(["gesucht","gegeben","unwichtig"],[
+   ["„Wie viele Meter läuft Christoph insgesamt?“",0,"Das ist die Frage – also gesucht."],["„Eine Runde ist 1 km 40 m lang.“",1,"Diese Zahl brauchst du zum Rechnen."],["„Christoph läuft fünfmal.“",1,"Auch diese Zahl brauchst du."],
+   ["„Christoph trägt blaue Turnschuhe.“",2,"Für die Rechnung ist das egal."],["„Wie viel kostet alles zusammen?“",0,"Eine Frage – gesucht."],["„Ein Heft kostet 1,20 €.“",1,"Diese Angabe brauchst du."],
+   ["„Es ist ein sonniger Tag.“",2,"Hat mit der Rechnung nichts zu tun."],["„Wann kommt der Zug an?“",0,"Gesucht ist eine Uhrzeit."],["„Der Zug fährt um 9:12 Uhr ab.“",1,"Gegeben."]])}
+  <h3>Schätze zuerst – dann rechne!</h3>
+  <p>Schreib dir deine Schätzung auf einen Zettel. Dann rechne und vergleiche.</p>
+  ${pfDrill({keep:true, list:[
+   {q:"Wie viele 7 cm lange Streichhölzer braucht man für eine Strecke von 2,10 m?",u:"Stück",a:["30"],w:"5em",im:"numeric",e:"2,10 m = 210 cm; 210 cm : 7 cm = 30"},
+   {q:"Wie viele Wollknäuel à 40 m braucht man für eine Strecke von 3,6 km?",u:"Knäuel",a:["90"],w:"5em",im:"numeric",e:"3,6 km = 3600 m; 3600 m : 40 m = 90"},
+   {q:"Wie viele 9 mm lange Bohnen braucht man für eine Strecke von 11,7 cm?",u:"Bohnen",a:["13"],w:"5em",im:"numeric",e:"11,7 cm = 117 mm; 117 mm : 9 mm = 13"},
+   {q:"Christoph läuft fünfmal die 1 km 40 m lange Runde. Wie viele Meter?",u:"m",a:["5200"],im:"numeric",e:"1 km 40 m = 1040 m; 5 · 1040 m = 5200 m"},
+   {q:"Wie viele Sportplatzrunden (400 m) wären das?",u:"Runden",a:["13"],w:"5em",im:"numeric",e:"5200 m : 400 m = 13"}]})}
+  <h3>🎲 Sachaufgaben-Trainer</h3>
+  ${pfDrill({gen:pfGenSach, n:4, w:"6em"})}
+  <div class="note"><b>Antwortsatz nicht vergessen!</b> In der Arbeit gibt es dafür Punkte. Die Frage hilft dir: „Wie viele Meter läuft Christoph?“ → „Christoph läuft 5200 m.“</div>`},
+
+ {id:"laengen", em:"📏", t:"Längen", sub:"Stellenwerttafel, umrechnen, rechnen", html:()=>`
+  <h2>📏 Längen</h2>
+  <div class="units">
+   <div class="unit"><span class="em">🐜</span><div class="sym">1 mm</div><b>Millimeter</b><div>so dick wie eine Kreditkarte</div></div>
+   <div class="unit"><span class="em">💅</span><div class="sym">1 cm</div><b>Zentimeter</b><div>so breit wie ein Fingernagel</div></div>
+   <div class="unit"><span class="em">✋</span><div class="sym">1 dm</div><b>Dezimeter</b><div>so breit wie eine Hand</div></div>
+   <div class="unit"><span class="em">🚪</span><div class="sym">1 m</div><b>Meter</b><div>ein großer Schritt</div></div>
+   <div class="unit"><span class="em">🚶</span><div class="sym">1 km</div><b>Kilometer</b><div>etwa 15 Minuten zu Fuß</div></div>
+  </div>
+  <div class="note"><b>Merke:</b> 1 km = <b>1000</b> m · 1 m = <b>10</b> dm · 1 dm = <b>10</b> cm · 1 cm = <b>10</b> mm<br>
+   In die <b>kleinere</b> Einheit: <b>mal</b> rechnen (die Zahl wird größer). In die <b>größere</b> Einheit: <b>geteilt</b> rechnen (die Zahl wird kleiner).</div>
+  <h3>Die Stellenwerttafel – das Komma wandert</h3>
+  <p>Gib eine Länge ein und tippe auf die Einheiten. Die Ziffern bleiben stehen – nur das <b style="color:#d93a34">Komma</b> wandert!</p>
+  ${pfTafel("L")}
+  ${wAnim(AN.komma)}
+  <h3>Umrechnen</h3>
+  ${pfDrill({gen:pfGenUm(PF_L), n:6})}
+  <h3>Welche Einheit fehlt?</h3>
+  ${pfDrill({gen:pfGenEinheit(PF_L), n:4, intro:"Schreib die fehlende Einheit (km, m, dm, cm oder mm) in das Kästchen."})}
+  <h3>Gemischte Schreibweise → eine Einheit</h3>
+  ${pfDrill({gen:pfGenGemischt(PF_L,PF_MIX_L), n:4})}
+  <h3>Rechnen mit Längen</h3>
+  ${wAnim(AN.gold)}
+  ${pfDrill({gen:pfGenRechnen(PF_L,PF_MIX_L), n:4, intro:"Erst in die gleiche (kleinere) Einheit umrechnen, dann rechnen."})}
+  <h3>Rechnen mit Komma: Ergebnis in der größeren Einheit</h3>
+  ${pfDrill({gen:pfGenKomma(PF_L,PF_MIX_L), n:3, intro:"Beispiel: 2,50 m + 66 cm = 250 cm + 66 cm = 316 cm = 3,16 m"})}
+  <h3>Drei sind gleich – eine nicht!</h3>
+  ${wQuiz([
+   ["Welche Angabe gehört <b>nicht</b> dazu? 105 mm · 10 cm 5 mm · 1 dm 5 mm · 1 m 5 mm",["1 m 5 mm","105 mm","10 cm 5 mm","1 dm 5 mm"],"1 m 5 mm = 1005 mm. Die anderen sind alle 105 mm."],
+   ["Welche Angabe gehört <b>nicht</b> dazu? 3780 cm · 3,78 m · 37 m 80 cm · 37,80 m",["3,78 m","3780 cm","37 m 80 cm","37,80 m"],"3,78 m = 378 cm. Die anderen sind alle 3780 cm."],
+   ["Welche Angabe gehört <b>nicht</b> dazu? 100 m · 10 000 dm · 0,1 km · 1000 dm",["10 000 dm","100 m","0,1 km","1000 dm"],"10 000 dm = 1000 m. Die anderen sind alle 100 m."],
+   ["Was ist größer: 30 dm oder 294 cm?",["30 dm","294 cm","beide gleich","kann man nicht vergleichen"],"30 dm = 300 cm, und 300 cm > 294 cm."]])}`},
+
+ {id:"gewichte", em:"⚖️", t:"Gewichte", sub:"t, kg, g, mg – immer 1000", html:()=>`
+  <h2>⚖️ Gewichte</h2>
+  <div class="note"><b>Merke:</b> Bei Gewichten ist die Umrechnungszahl <b>immer 1000</b>.<br>1 t = 1000 kg · 1 kg = 1000 g · 1 g = 1000 mg</div>
+  ${wAnim(AN.waage)}
+  <h3>Stellenwerttafel für Gewichte</h3>
+  <p>Jede Einheit hat hier <b>drei</b> Spalten (H, Z, E) – darum springt das Komma immer um drei Stellen.</p>
+  ${pfTafel("G")}
+  <h3>Umrechnen</h3>
+  ${pfDrill({gen:pfGenUm(PF_G), n:6})}
+  <h3>Welche Einheit fehlt?</h3>
+  ${pfDrill({gen:pfGenEinheit(PF_G), n:4, intro:"Schreib die fehlende Einheit (t, kg, g oder mg)."})}
+  <h3>Gleiche Gewichte finden</h3>
+  ${pfMatch([["300 g · 11","5 kg − 1 kg 700 g","Beides sind 3300 g."],["1 t 200 kg + 900 kg","70 · 30 kg","Beides sind 2100 kg."],["1 kg − 970 g","6000 · 5 mg","Beides sind 30 g."],["4 g − 400 mg","1200 mg + 2 g 400 mg","Beides sind 3600 mg."]],{intro:"Auf welchen Kärtchen steht dasselbe Gewicht? Rechne im Heft und tippe die Paare an.",l:"Kärtchen",r:"Partner"})}
+  <h3>Rechnen mit Gewichten</h3>
+  ${pfDrill({gen:pfGenRechnen(PF_G,PF_MIX_G), n:4, intro:"Beispiel: 23 kg − 2800 g = 23 000 g − 2800 g = 20 200 g = 20 kg 200 g"})}
+  ${pfDrill({gen:pfGenKomma(PF_G,PF_MIX_G), n:3, intro:"Ergebnis in der größeren Einheit mit Komma. Beispiel: 1 t − 850 kg = 150 kg = 0,15 t"})}
+  ${wQuiz([
+   ["Welche Angabe gehört <b>nicht</b> dazu? 6 kg 400 g · 6400 g · 6,4 kg · 640 g",["640 g","6 kg 400 g","6400 g","6,4 kg"],"640 g ist zehnmal weniger. Die anderen sind 6400 g."],
+   ["Was ist schwerer: 3400 g oder 40 kg?",["40 kg","3400 g","beide gleich","kann man nicht sagen"],"40 kg = 40 000 g – viel mehr als 3400 g."],
+   ["11 mg oder 1 g – was ist mehr?",["1 g","11 mg","beide gleich","kann man nicht sagen"],"1 g = 1000 mg."],
+   ["20 000 g oder 1 t?",["1 t","20 000 g","beide gleich","kann man nicht sagen"],"20 000 g = 20 kg. 1 t = 1000 kg."]])}`},
+
+ {id:"zeit", em:"⏰", t:"Zeit", sub:"Zeitspannen und Uhrzeiten", html:()=>`
+  <h2>⏰ Zeit</h2>
+  <div class="lp-two">
+   <table class="t"><tr><th>Einheit</th><th>Umrechnung</th></tr><tr><td>Tag (d)</td><td>1 d = <b>24</b> h</td></tr><tr><td>Stunde (h)</td><td>1 h = <b>60</b> min</td></tr><tr><td>Minute (min)</td><td>1 min = <b>60</b> s</td></tr><tr><td>Sekunde (s)</td><td>—</td></tr></table>
+   <div class="note" style="margin:0"><b>Achtung, Falle!</b> Bei der Zeit rechnest du <b>nicht</b> mit 10, 100 oder 1000, sondern mit <b>60</b> und <b>24</b>.<br>
+    1 h 30 min ist <b>nicht</b> 1,30 h, sondern 1,5 h oder 90 min!<br>½ h = 30 min · ¼ h = 15 min · ¾ h = 45 min</div>
+  </div>
+  <h3>Zeitspannen umrechnen</h3>
+  ${pfDrill({gen:pfGenZeitUm, n:6})}
+  <h3>Mit Zeitdauern rechnen</h3>
+  ${wAnim(AN.pfSek)}
+  ${pfDrill({gen:pfGenZeitRechnen, n:4, intro:"Gib das Ergebnis in gemischter Schreibweise an, z. B. <b>1 h 26 min 32 s</b>. Größer als 59 darf keine Minuten- oder Sekundenzahl sein!"})}
+  <h3>Mit Uhrzeiten rechnen: der Zeitstrahl</h3>
+  ${wAnim(AN.pfUhr)}
+  <p>Probiere es selbst: Gib Beginn und Ende ein – der Zeitstrahl zeigt dir die Sprünge.</p>
+  ${pfZeitstrahl()}
+  <h3>Beginn – Ende – Dauer</h3>
+  ${pfDrill({gen:pfGenUhr, n:5})}
+  <h3>Am Bahnhof</h3>
+  <table class="t" style="max-width:560px"><tr><th>Abfahrt</th><th>Zug</th><th>Halte</th></tr><tr><td>12:55</td><td>TGV</td><td>Karlsruhe 13:30 – Straßburg 14:11 – Paris Est 16:35</td></tr><tr><td>12:57</td><td>IC</td><td>Geislingen 13:37 – Ulm 14:01 – Innsbruck 19:01</td></tr><tr><td>12:59</td><td>IRE</td><td>Vaihingen 13:14 – Karlsruhe 13:53</td></tr></table>
+  ${pfDrill({keep:true, list:[
+   {q:"Es ist 12:15 Uhr. In wie vielen Minuten fährt der TGV?",u:"min",a:["40"],w:"5em",im:"numeric",e:"12:15 → 12:55 sind 40 min."},
+   {q:"Wie lange fährt der TGV von Straßburg bis Paris?",a:["2 h 24 min"],m:"z",w:"8em",ph:"z. B. 1 h 5 min",e:"14:11 → 16:11 = 2 h; 16:11 → 16:35 = 24 min"},
+   {q:"Wie lange braucht der IRE bis Karlsruhe?",a:["54 min"],m:"z",w:"8em",e:"12:59 → 13:00 = 1 min; 13:00 → 13:53 = 53 min"},
+   {q:"Wie lange braucht der IC bis Ulm?",a:["1 h 4 min"],m:"z",w:"8em",e:"12:57 → 13:00 = 3 min; 13:00 → 14:00 = 1 h; 14:00 → 14:01 = 1 min"},
+   {q:"Welcher Zug fährt seine Strecke schneller: IRE (Karlsruhe) oder IC (Ulm)?",a:["IRE","der IRE","ire"],m:"s",w:"6em",e:"Der IRE braucht 54 min, der IC 1 h 4 min."}]})}
+  <h3>Wie lange scheint die Sonne?</h3>
+  <p>Sonnenaufgang (SA) und Sonnenuntergang (SU) in Bielefeld. Berechne die Sonnenscheindauer.</p>
+  ${pfDrill({keep:true, list:PF_SONNE.map(([d,a,b])=>{ const m=pfTime(b)-pfTime(a); return {q:`${d}: SA ${a} Uhr · SU ${b} Uhr`,a:[pfDur(m)],m:"z",w:"8em",ph:"z. B. 9 h 5 min",e:`${pfDur(m)}`}; })})}
+  <div class="note"><b>Weiterdenken:</b> An welchem Tag scheint die Sonne am längsten? Ordne die Tage nach der Sonnenscheindauer – vom längsten zum kürzesten Tag.</div>`},
+
+ {id:"zahlen", em:"🔢", t:"Zahlen & Diagramme", sub:"Runden, große Zahlen, Rechenbegriffe", html:()=>`
+  <h2>🔢 Zahlen, Runden und Diagramme</h2>
+  <h3>Runden</h3>
+  <div class="note"><b>Merke:</b> Schau auf die Ziffer <b>rechts</b> von der Rundungsstelle. Bei <b>0, 1, 2, 3, 4</b> wird <b>abgerundet</b>, bei <b>5, 6, 7, 8, 9</b> wird <b>aufgerundet</b>. Das Zeichen ≈ heißt „ungefähr gleich“.</div>
+  ${wAnim(AN.runden)}
+  ${pfDrill({gen:pfGenRunden, n:6, w:"9em"})}
+  <h3>Große Zahlen</h3>
+  <table class="t" style="max-width:520px"><tr><td>1 Tausend</td><td style="text-align:right"><b>1 000</b></td><td>3 Nullen</td></tr><tr><td>1 Million</td><td style="text-align:right"><b>1 000 000</b></td><td>6 Nullen · 1000 Tausender</td></tr><tr><td>1 Milliarde</td><td style="text-align:right"><b>1 000 000 000</b></td><td>9 Nullen · 1000 Millionen</td></tr><tr><td>1 Billion</td><td style="text-align:right"><b>1 000 000 000 000</b></td><td>12 Nullen · 1000 Milliarden</td></tr></table>
+  <p><b>Tipp:</b> Schreibe große Zahlen in <b>Dreierpäckchen</b> von rechts: 3 830 402. Der <b>Vorgänger</b> ist um 1 kleiner, der <b>Nachfolger</b> um 1 größer.</p>
+  ${pfDrill({gen:pfGenWort, n:5, w:"9em"})}
+  <h3>&lt; oder &gt;?</h3>
+  <p>Das Krokodil frisst immer die <b>größere</b> Zahl: 3 &lt; 6 („3 ist kleiner als 6“), 11 &gt; 9. Bei Größen erst in die <b>gleiche Einheit</b> umrechnen!</p>
+  ${pfCompare(pfGenCmp, 6)}
+  <h3>Rechenbegriffe</h3>
+  <table class="t" style="max-width:620px"><tr><th>Rechenart</th><th>Aufgabe</th><th>Ergebnis</th></tr>
+   <tr><td>Addition (+)</td><td>Summand + Summand</td><td><b>Summe</b></td></tr><tr><td>Subtraktion (−)</td><td>Minuend − Subtrahend</td><td><b>Differenz</b></td></tr>
+   <tr><td>Multiplikation (·)</td><td>Faktor · Faktor</td><td><b>Produkt</b></td></tr><tr><td>Division (:)</td><td>Dividend : Divisor</td><td><b>Quotient</b></td></tr></table>
+  ${pfDrill({gen:pfGenBegriff, n:4, w:"5em"})}
+  <h3>Welche Aufgaben gehören zusammen?</h3>
+  ${pfMatch([["Bilde die Differenz aus 50 und der Hälfte von 46.","46 durch 2 teilen, das Ergebnis von 50 abziehen.","50 − 23 = 27"],["Bilde das Produkt aus 46 und dem Doppelten von 50.","50 mit 2 malnehmen, das Ergebnis mit 46 malnehmen.","46 · 100 = 4600"],["Bilde den Quotienten aus der Summe und der Differenz von 50 und 46.","50 + 46 und 50 − 46 rechnen, dann beide Ergebnisse dividieren.","96 : 4 = 24"]],{l:"🟡 gelb",r:"🔵 blau",intro:"Jede gelbe Aufgabe hat einen blauen Partner mit demselben Ergebnis."})}
+  <h3>Tabellen und Säulendiagramme</h3>
+  <p>Valerie hat eine Woche lang aufgeschrieben, wie lange sie liest:</p>
+  <div style="overflow-x:auto"><table class="t" style="max-width:560px"><tr><th>Tag</th><th>Mo</th><th>Di</th><th>Mi</th><th>Do</th><th>Fr</th><th>Sa</th><th>So</th></tr><tr><th>Lesezeit (min)</th><td>45</td><td>30</td><td>75</td><td>0</td><td>60</td><td>105</td><td>120</td></tr></table></div>
+  <p><b>Zeichne das Säulendiagramm:</b> Tippe in eine Spalte, um die Säule so hoch zu machen, oder nutze ▲ und ▼. Ein Kästchen auf der Hochachse = 15 min.</p>
+  ${pfSaeulen({labels:["Mo","Di","Mi","Do","Fr","Sa","So"],values:[45,30,75,0,60,105,120],max:120,step:15,yl:"Lesezeit in min"})}
+  ${wQuiz([
+   ["Worüber gibt die Tabelle Auskunft?",["Wie viele Minuten Valerie an jedem Tag einer Woche gelesen hat.","Wie viele Bücher Valerie besitzt.","Wann Valerie Geburtstag hat.","Wie schnell Valerie liest."],"Ein guter Satz: „Die Tabelle zeigt, wie lange Valerie an jedem Tag einer Woche gelesen hat.“"],
+   ["An welchem Tag hat Valerie am längsten gelesen?",["Sonntag (120 min = 2 h)","Samstag","Mittwoch","Freitag"],"Die höchste Säule ist am Sonntag."],
+   ["Wie lange hat Valerie in der ganzen Woche gelesen?",["435 min = 7 h 15 min","400 min","7 h","300 min"],"45 + 30 + 75 + 0 + 60 + 105 + 120 = 435 min = 7 h 15 min"],
+   ["Welche Beobachtung stimmt?",["Am Wochenende liest Valerie am meisten.","Valerie liest jeden Tag gleich lang.","Am Donnerstag liest sie am meisten.","Montags liest sie nie."],"Samstag und Sonntag haben die höchsten Säulen. Am Donnerstag liest sie gar nicht."]])}`},
+
+ {id:"geo", em:"📐", t:"Senkrecht & parallel", sub:"Geodreieck und Abstände", html:()=>`
+  <h2>📐 Senkrecht, parallel und Abstände</h2>
+  <div class="lp-two">
+   <div class="card"><svg viewBox="0 0 220 130" style="width:100%;max-width:260px"><line x1="10" y1="100" x2="210" y2="100" stroke="#1f2433" stroke-width="3"/><line x1="110" y1="10" x2="110" y2="125" stroke="#1f2433" stroke-width="3"/><path d="M110 82h18v18" fill="none" stroke="#d93a34" stroke-width="2.5"/><circle cx="117" cy="92" r="2.5" fill="#d93a34"/><text x="196" y="92" font-weight="800" font-size="18">g</text><text x="118" y="24" font-weight="800" font-size="18">h</text></svg>
+    <b>senkrecht: g ⊥ h</b><br>Die Geraden schneiden sich im <b>rechten Winkel</b>. In der Zeichnung markiert man ihn mit ⦜ (Bogen mit Punkt).</div>
+   <div class="card"><svg viewBox="0 0 220 130" style="width:100%;max-width:260px"><line x1="10" y1="40" x2="210" y2="20" stroke="#1f2433" stroke-width="3"/><line x1="10" y1="110" x2="210" y2="90" stroke="#1f2433" stroke-width="3"/><text x="196" y="14" font-weight="800" font-size="18">g</text><text x="196" y="84" font-weight="800" font-size="18">i</text></svg>
+    <b>parallel: g ∥ i</b><br>Die Geraden haben <b>keinen Schnittpunkt</b> und überall den <b>gleichen Abstand</b> – wie Bahngleise.</div>
+  </div>
+  <h3>Den Abstand eines Punktes zu einer Geraden messen</h3>
+  ${wAnim(AN.pfLot)}
+  <h3>Probier es aus: Welche Verbindung ist die kürzeste?</h3>
+  ${pfAbstand()}
+  <h3>Eine Parallele zeichnen</h3>
+  ${wAnim(AN.pfPara)}
+  <h3>Senkrecht oder parallel? Prüfe die Figur</h3>
+  <p>Stell dir vor, du legst das Geodreieck an. Wie liegen die Geraden zueinander?</p>
+  ${pfLinien()}
+  ${wQuiz([
+   ["Wie liegen <b>a</b> und <b>b</b> zueinander?",["parallel (∥)","senkrecht (⊥)","weder noch"],"a und b haben die gleiche Richtung und schneiden sich nie."],
+   ["Wie liegen <b>a</b> und <b>d</b> zueinander?",["senkrecht (⊥)","parallel (∥)","weder noch"],"Sie bilden einen rechten Winkel."],
+   ["Wie liegen <b>d</b> und <b>e</b> zueinander?",["parallel (∥)","senkrecht (⊥)","weder noch"],"d und e stehen beide senkrecht auf a – darum sind sie parallel zueinander."],
+   ["Wie liegen <b>c</b> und <b>f</b> zueinander?",["senkrecht (⊥)","parallel (∥)","weder noch"],"f schneidet c im rechten Winkel."],
+   ["Wie liegen <b>b</b> und <b>e</b> zueinander?",["senkrecht (⊥)","parallel (∥)","weder noch"],"e ist senkrecht zu a – und a ist parallel zu b. Also ist e auch senkrecht zu b."],
+   ["Wie liegen <b>a</b> und <b>c</b> zueinander?",["weder noch","parallel (∥)","senkrecht (⊥)"],"Sie schneiden sich – aber nicht im rechten Winkel."],
+   ["Wie liegen <b>d</b> und <b>f</b> zueinander?",["weder noch","parallel (∥)","senkrecht (⊥)"],"Sie schneiden sich schräg."]])}
+  <h3>✏️ Im Heft üben</h3>
+  <div class="lp-steps">
+   <div><span class="em">1️⃣</span><b>Senkrechte</b>Zeichne eine schräge Gerade g und einen Punkt P daneben. Zeichne die Senkrechte zu g durch P.</div>
+   <div><span class="em">2️⃣</span><b>Parallele</b>Zeichne einen Punkt Q. Zeichne die Parallele zu g durch Q.</div>
+   <div><span class="em">3️⃣</span><b>Abstand 3 cm</b>Finde einen Punkt A, der von g genau 3 cm entfernt ist.</div>
+   <div><span class="em">4️⃣</span><b>Abstand messen</b>Miss den Abstand von P zu g und den Abstand zwischen g und deiner Parallelen.</div>
+  </div>
+  <div class="note"><b>Typische Fehler:</b> stumpfer Bleistift · Geodreieck verrutscht · schief statt senkrecht gemessen · Gerade nicht beschriftet · rechten Winkel nicht markiert. <b>Tipp:</b> Eine Gerade zeichnest du über den ganzen Platz – sie hat keinen Anfang und kein Ende.</div>`},
+
+ {id:"probe", em:"✍️", t:"Probe-Mathearbeit", sub:"Alles gemischt – mit Uhr", html:()=>`
+  <h2>✍️ Probe-Mathearbeit</h2>
+  <p>So eine Mischung kann in der Arbeit drankommen. Rechne im Heft mit und trage die Ergebnisse ein. Du kannst die Uhr laufen lassen – wie in der echten Arbeit.</p>
+  ${pfTimer(45)}
+  <h3>Teil A · Rechnen</h3>
+  ${pfDrill({gens:[pfGenUm(PF_L),pfGenGemischt(PF_L,PF_MIX_L),pfGenUm(PF_G),pfGenRechnen(PF_G,PF_MIX_G),pfGenZeitUm,pfGenZeitRechnen,pfGenUhr,pfGenRunden,pfGenWort,pfGenBegriff,pfGenSach,pfGenSach], w:"7em",
+    onScore:(r,n)=>pfSet("probe-m",{r,n,d:Date.now()})})}
+  <h3>Teil B · Vergleichen</h3>
+  ${pfCompare(pfGenCmp, 4)}
+  <h3>Teil C · Geometrie</h3>
+  ${wQuiz([
+   ["Wie heißt das Zeichen für „senkrecht“?",["⊥","∥","≈","<"],"g ⊥ h heißt: g ist senkrecht zu h."],
+   ["Was ist der Abstand eines Punktes P von einer Geraden g?",["die Länge der senkrechten Verbindung von P zu g","die längste Verbindung","irgendeine Verbindung","die Länge von g"],"Der Abstand ist immer die kürzeste – die senkrechte – Verbindung."],
+   ["Welche Kante des Geodreiecks legst du beim Abstand-Messen auf die Gerade?",["die Mittellinie","die Grundlinie","gar keine","die Spitze"],"Mittellinie auf g, Punkt an der Grundlinie – dann ablesen."],
+   ["Zwei Geraden sind parallel. Was stimmt?",["Sie haben überall den gleichen Abstand.","Sie schneiden sich im rechten Winkel.","Sie schneiden sich einmal.","Sie sind gleich lang."],"Parallele Geraden schneiden sich nie und haben überall den gleichen Abstand."]])}
+  <div class="note"><b>Zum Schluss:</b> Schau dir jede falsche Aufgabe genau an. Was war der Fehler – Einheit, Umrechnungszahl oder Rechenfehler? Dann tippe auf „🎲 Neue Aufgaben“ und probier eine zweite Runde.</div>`},
+
+ {id:"spick", em:"📋", t:"Spickzettel & Test", sub:"Alles auf einen Blick", html:()=>`
+  <h2>📋 Spickzettel Mathe</h2>
+  <div class="pf-spick">
+   <div><b>📏 Längen</b><br>km ⇄ m: 1000<br>m ⇄ dm ⇄ cm ⇄ mm: je 10<br>kleinere Einheit → mal · größere → geteilt</div>
+   <div><b>⚖️ Gewichte</b><br>t ⇄ kg ⇄ g ⇄ mg: immer 1000<br>3,5 t = 3 t 500 kg = 3500 kg</div>
+   <div><b>⏰ Zeit</b><br>1 d = 24 h · 1 h = 60 min · 1 min = 60 s<br>½ h = 30 min · ¼ h = 15 min<br>Uhrzeiten: Zeitstrahl mit Sprüngen</div>
+   <div><b>🧭 Sachaufgaben</b><ol><li>gesucht? gegeben? wichtig?</li><li>gleiche Einheit, rechnen</li><li>Überschlag + Antwortsatz</li></ol></div>
+   <div><b>🔢 Runden</b><br>Ziffer rechts davon: 0–4 ab, 5–9 auf<br>34 563 ≈ 34 560 (Z) ≈ 34 600 (H)</div>
+   <div><b>➕ Rechenbegriffe</b><br>Summe (+) · Differenz (−)<br>Produkt (·) · Quotient (:)</div>
+   <div><b>📐 Geometrie</b><br>⊥ senkrecht (rechter Winkel)<br>∥ parallel (kein Schnittpunkt)<br>Abstand = senkrechte, kürzeste Verbindung</div>
+   <div><b>📊 Diagramme</b><br>Achsen beschriften, Einteilung wählen (z. B. 1 Kästchen = 15 min), Säulen gleich breit</div>
+  </div>
+  <div class="row"><button class="btn" onclick="window.print()">🖨️ Spickzettel drucken</button></div>
+  <h2>🏆 Abschlusstest</h2>
+  ${wQuiz([
+   ["17 dm = ? cm",["170 cm","1,7 cm","1700 cm","17 cm"],"dm → cm: · 10"],
+   ["12 000 m = ? km",["12 km","120 km","1,2 km","1200 km"],"m → km: : 1000"],
+   ["1 m 6 dm = ? mm",["1600 mm","160 mm","16 mm","1060 mm"],"1 m 6 dm = 160 cm = 1600 mm"],
+   ["6 m − 70 cm = ?",["5 m 30 cm","5 m 70 cm","4 m 30 cm","64 cm"],"600 cm − 70 cm = 530 cm = 5 m 30 cm"],
+   ["45 t 500 kg = ? kg",["45 500 kg","4550 kg","455 000 kg","45 050 kg"],"45 t = 45 000 kg, + 500 kg"],
+   ["5,2 kg − 700 g = ?",["4,5 kg","4,3 kg","5,13 kg","4,8 kg"],"5200 g − 700 g = 4500 g = 4,5 kg"],
+   ["7 h 45 min = ? min",["465 min","745 min","445 min","475 min"],"7 · 60 min + 45 min = 465 min"],
+   ["Wie viele Stunden haben dreieinhalb Tage?",["84 h","72 h","80 h","36 h"],"3 · 24 h + 12 h = 84 h"],
+   ["Wie spät ist es 7 h 26 min nach 12:48 Uhr?",["20:14 Uhr","19:74 Uhr","20:26 Uhr","19:14 Uhr"],"12:48 + 7 h = 19:48; + 12 min = 20:00; + 14 min = 20:14"],
+   ["3 h 15 min − 1 h 22 min = ?",["1 h 53 min","2 h 7 min","1 h 93 min","2 h 53 min"],"3 h 15 min − 1 h = 2 h 15 min; − 15 min = 2 h; − 7 min = 1 h 53 min"],
+   ["34 563 auf Hunderter gerundet:",["34 600","34 500","34 560","35 000"],"Die Zehnerziffer ist 6 → aufrunden."],
+   ["Wie heißt das Ergebnis einer Division?",["Quotient","Produkt","Differenz","Summe"],"63 : 9 = 7 – die 7 ist der Quotient."],
+   ["Was bedeutet g ∥ h?",["g und h sind parallel","g und h sind senkrecht","g ist länger als h","g und h schneiden sich"],"∥ ist das Zeichen für parallel."]])}`}
+];
+
+lpMore("mathe", [{id:"mathe-fit", title:"Mathearbeit-Trainer: Größen, Zeit & Geodreieck", em:"🎯",
+  desc:"Alles für die Mathearbeit: Sachaufgaben, Längen, Gewichte, Zeit, Runden, Diagramme, senkrecht & parallel – mit Erklärfilmen und Probearbeit.",
+  render:pfTrainer({key:"m", title:"🎯 Mathearbeit-Trainer", lead:"Größen, Zeit, Zahlen und Geometrie – Schritt für Schritt erklärt, mit Erklärfilmen und unendlich vielen Übungsaufgaben.", chapters:PF_M_CH})}], true);
+
+/* =====================================================================
+   DEUTSCH-TRAINER · Verb-Maschine (Konjugation in vier Zeitformen)
+   ===================================================================== */
+const PF_PRON=["ich","du","er/sie/es","wir","ihr","sie"];
+const PF_HAT=["habe","hast","hat","haben","habt","haben"], PF_IST=["bin","bist","ist","sind","seid","sind"], PF_WERD=["werde","wirst","wird","werden","werdet","werden"];
+const PF_V={};
+const pfV=(inf,o={})=>{ PF_V[inf]=Object.assign({inf,hv:"hat"},o); PF_V[inf].typ=(o.pr||o.full)?"u":"r"; };
+["lachen","spielen","leben","reden","sagen","fragen","tasten","beobachten","glauben","duften","herrschen","merken","zählen","entdecken","besuchen","hören","kaufen","machen","öffnen","wohnen","tanzen","kochen","erzählen","schenken","leuchten","lernen"].forEach(v=>pfV(v));
+pfV("reisen",{hv:"ist"}); pfV("folgen",{hv:"ist"});
+[["sehen","sieh","sah","gesehen"],["lesen","lies","las","gelesen"],["essen","iss","aß","gegessen"],["vergessen","vergiss","vergaß","vergessen"],["nehmen","nimm","nahm","genommen"],["sprechen","sprich","sprach","gesprochen"],["geben","gib","gab","gegeben"],["helfen","hilf","half","geholfen"],
+ ["finden","","fand","gefunden"],["gehen","","ging","gegangen","ist"],["laufen","läuf","lief","gelaufen","ist"],["fahren","fähr","fuhr","gefahren","ist"],["schreiben","","schrieb","geschrieben"],["rufen","","rief","gerufen"],["schlafen","schläf","schlief","geschlafen"],["tragen","träg","trug","getragen"],
+ ["sitzen","","saß","gesessen"],["stehen","","stand","gestanden"],["fliegen","","flog","geflogen","ist"],["schwimmen","","schwamm","geschwommen","ist"],["kommen","","kam","gekommen","ist"],["singen","","sang","gesungen"],["springen","","sprang","gesprungen","ist"],["reiten","","ritt","geritten","ist"],
+ ["fallen","fäll","fiel","gefallen","ist"],["ziehen","","zog","gezogen"],["wachsen","wächs","wuchs","gewachsen","ist"],["bleiben","","blieb","geblieben","ist"],["trinken","","trank","getrunken"],["greifen","","griff","gegriffen"],["schließen","","schloss","geschlossen"],["steigen","","stieg","gestiegen","ist"],
+ ["lassen","läss","ließ","gelassen"],["schieben","","schob","geschoben"],["beginnen","","begann","begonnen"],["bekommen","","bekam","bekommen"],["entstehen","","entstand","entstanden","ist"]
+].forEach(([i,p2,pr,pa,hv])=>pfV(i,{p2:p2||undefined,pr,pa,hv:hv||"hat"}));
+[["bringen","brach","gebracht"],["denken","dach","gedacht"],["kennen","kann","gekannt"],["rennen","rann","gerannt","ist"]].forEach(([i,pr,pa,hv])=>pfV(i,{pr,pa,weak:true,hv:hv||"hat"}));
+pfV("sein",{full:{praes:["bin","bist","ist","sind","seid","sind"],praet:["war","warst","war","waren","wart","waren"]},pa:"gewesen",hv:"ist"});
+pfV("haben",{full:{praes:["habe","hast","hat","haben","habt","haben"],praet:["hatte","hattest","hatte","hatten","hattet","hatten"]},pa:"gehabt"});
+pfV("werden",{full:{praes:PF_WERD,praet:["wurde","wurdest","wurde","wurden","wurdet","wurden"]},pa:"geworden",hv:"ist"});
+pfV("wissen",{full:{praes:["weiß","weißt","weiß","wissen","wisst","wissen"],praet:["wusste","wusstest","wusste","wussten","wusstet","wussten"]},pa:"gewusst"});
+
+const pfStem=inf=>inf.replace(/e?n$/,"");
+const pfNeedsE=st=>/[dt]$/.test(st)||/[^lrhmnaeiouäöüy][mn]$/.test(st);
+function pfPraes(v){ if(v.full) return v.full.praes; const st=pfStem(v.inf), s2=v.p2||st, e=pfNeedsE(st)&&!v.p2;
+  const du = /[sßzx]$/.test(s2) ? s2+"t" : (e? st+"est" : s2+"st");
+  const er = v.p2 ? (/t$/.test(s2)? s2 : s2+"t") : (e? st+"et" : st+"t");
+  const ihr = pfNeedsE(st)? st+"et" : st+"t";
+  return [st+"e", du, er, v.inf, ihr, v.inf]; }
+function pfPraet(v){ if(v.full) return v.full.praet;
+  if(v.pr && !v.weak){ const s=v.pr; return [s, /[sßzdt]$/.test(s)? s+"est" : s+"st", s, s+"en", /[dt]$/.test(s)? s+"et" : s+"t", s+"en"]; }
+  const st=v.weak? v.pr : pfStem(v.inf), b=st+(!v.weak&&pfNeedsE(st)?"ete":"te");
+  return [b, b+"st", b, b+"n", b+"t", b+"n"]; }
+function pfPart(v){ if(v.pa) return v.pa; const st=pfStem(v.inf); const ge=/^(be|ver|ent|er|ge|zer|emp|miss)/.test(v.inf)||/ieren$/.test(v.inf)?"":"ge"; return ge+st+(pfNeedsE(st)?"et":"t"); }
+const pfPerf=v=>(v.hv==="ist"?PF_IST:PF_HAT).map(h=>h+" "+pfPart(v));
+const pfFut=v=>PF_WERD.map(w=>w+" "+v.inf);
+const PF_REG=Object.values(PF_V).filter(v=>v.typ==="r").map(v=>v.inf), PF_IRR=Object.values(PF_V).filter(v=>v.typ==="u"&&!v.full).map(v=>v.inf);
+
+/* Formen farbig markieren */
+function pfMarkForm(v,t,i){
+  if(t==="perf"){ const pa=pfPart(v), hv=(v.hv==="ist"?PF_IST:PF_HAT)[i]; const ge=/^ge/.test(pa)&&!/^ge/.test(v.inf)?"ge":""; const end=/en$/.test(pa)?"en":/t$/.test(pa)?"t":"";
+    return `<span class="hv">${hv}</span> ${ge?`<span class="ge">ge</span>`:""}${pa.slice(ge.length,pa.length-end.length)}<span class="e">${end}</span>`; }
+  if(t==="fut") return `<span class="w">${PF_WERD[i]}</span> ${v.inf}`;
+  const f=(t==="praes"?pfPraes:pfPraet)(v)[i]; if(v.full) return `<span class="v">${f}</span>`;
+  let st;
+  if(t==="praes") st=(v.p2&&(i===1||i===2))?v.p2:pfStem(v.inf);
+  else st=v.pr||pfStem(v.inf);
+  if(!f.startsWith(st)) return `<span class="v">${f}</span>`;
+  const changed=t==="praes"? st!==pfStem(v.inf) : !!v.pr;
+  return `${changed?`<span class="v">${st}</span>`:st}<span class="e">${f.slice(st.length)}</span>`;
+}
+function pfVerbMaschine(tense){
+  const T=[["praes","Präsens"],["praet","Präteritum"],["perf","Perfekt"],["fut","Futur"]];
+  const regs=["lachen","spielen","sagen","reden","öffnen","erzählen","reisen","tanzen"], irrs=["sehen","lesen","nehmen","sprechen","gehen","laufen","fahren","finden","rufen","sitzen","bringen","denken","sein","haben","wissen"];
+  return wBox(`<div class="pf-vm"><div class="lp-chips" data-t>${T.map(t=>`<button type="button" data-tt="${t[0]}">${t[1]}</button>`).join("")}</div>
+     <div style="font-weight:700;margin-top:6px">regelmäßig:</div><div class="lp-chips" data-vs>${regs.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}</div>
+     <div style="font-weight:700">unregelmäßig:</div><div class="lp-chips" data-vs>${irrs.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}</div>
+     <label style="font-weight:700">oder tippe ein Verb aus der Liste: <input class="lp-in" data-free list="pfVerbList" placeholder="z. B. schwimmen" style="width:11em"></label><datalist id="pfVerbList">${Object.keys(PF_V).sort().map(v=>`<option value="${v}">`).join("")}</datalist>
+     <div data-out></div></div>`, box=>{
+    let t=tense||"praes", v="sehen";
+    function draw(){ const V=PF_V[v]; box.querySelectorAll("[data-tt]").forEach(b=>b.classList.toggle("on",b.dataset.tt===t)); box.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+      const info={praes:V.full?"Dieses Verb ist ganz besonders – seine Formen musst du auswendig lernen.":`An den <b>Stamm</b> (${pfStem(v)}-) kommt die <b class="e">Personalendung</b>: -e, -st, -t, -en, -t, -en.${V.p2?` <span class="v">Achtung:</span> Bei <b>du</b> und <b>er/sie/es</b> ändert sich der Vokal: ich ${pfPraes(V)[0]} → du ${pfPraes(V)[1]}.`:""}`,
+        praet:V.typ==="r"?`<b>Regelmäßig:</b> Der Stamm bleibt gleich, dazu kommt <b class="e">-te</b>: ${v} → ich ${pfPraet(V)[0]}.`:`<b>Unregelmäßig:</b> Der <span class="v">Stamm verändert sich</span>: ${v} → ich ${pfPraet(V)[0]}. Diese Formen lernst du wie Vokabeln.`,
+        perf:`<b class="hv">${V.hv==="ist"?"sein":"haben"}</b> + Partizip II (<b>${pfPart(V)}</b>).${V.hv==="ist"?" Verben der <b>Bewegung</b> (gehen, laufen, fahren …) bilden das Perfekt mit <b>sein</b>.":""}`,
+        fut:`<b class="w">werden</b> + Infinitiv (Grundform): Die Grundform <b>${v}</b> bleibt immer gleich.`}[t];
+      const forms=[0,1,2,3,4,5].map(i=>`<tr><td>${PF_PRON[i]}</td><td>${pfMarkForm(V,t,i)}</td></tr>`).join("");
+      $("[data-out]",box).innerHTML=`<div class="lp-out"><b style="font-family:var(--head);font-size:1.2rem">${v}</b><span class="pf-tag ${V.typ}">${V.typ==="r"?"regelmäßig":"unregelmäßig"}</span>
+        <button type="button" class="lp-say" data-read>🔊 vorlesen</button><table>${forms}</table><p style="margin:.6em 0 0">${info}</p></div>`; }
+    box.addEventListener("click",e=>{ const a=e.target.closest("[data-tt]"), b=e.target.closest("[data-v]");
+      if(a){ t=a.dataset.tt; draw(); } if(b){ v=b.dataset.v; $("[data-free]",box).value=""; draw(); }
+      if(e.target.closest("[data-read]")){ const V=PF_V[v]; const f=t==="praes"?pfPraes(V):t==="praet"?pfPraet(V):t==="perf"?pfPerf(V):pfFut(V); lpSay(f.map((x,i)=>["ich","du","er","wir","ihr","sie"][i]+" "+x).join(", "),"de-DE"); } });
+    $("[data-free]",box).addEventListener("input",e=>{ const w=e.target.value.trim().toLowerCase(); if(PF_V[w]){ v=w; draw(); } });
+    draw();
+  }, "card pf-card");
+}
+
+/* Übungs-Generatoren */
+const pfPr=i=>i===2?pfPick(["er","sie","es"]):i===5?"sie (alle)":PF_PRON[i];
+const pfVerbs=()=>Object.values(PF_V).filter(v=>!["werden"].includes(v.inf));
+const pfGenKonj=()=>{ const v=pfPick(pfVerbs()), i=pfPick([0,1,1,2,2,2,4]), p=pfPr(i); return {q:`(${v.inf}) ${p}`, a:[pfPraes(v)[i]], m:"s", w:"8em", e:`${p} ${pfPraes(v)[i]}`}; };
+const pfGenPraet=()=>{ const v=pfPick(pfVerbs()), i=pfRnd(0,5), p=pfPr(i); return {q:`${p} ${pfPraes(v)[i]} → ${p}`, a:[pfPraet(v)[i]], m:"s", w:"8em", e:`${v.inf}: ${v.typ==="r"?"regelmäßig, Stamm + te":"unregelmäßig, der Stamm ändert sich"}`}; };
+const pfGenInf=()=>{ const v=pfPick(pfVerbs().filter(v=>v.typ==="u")), i=pfRnd(0,5), p=pfPr(i); return {q:`${p} ${pfPraet(v)[i]} → Grundform:`, a:[v.inf], m:"s", w:"8em", e:`Die Grundform endet auf -en (oder -n): ${v.inf}`}; };
+const pfGenPerf=()=>{ const v=pfPick(pfVerbs()), i=pfRnd(0,5), p=pfPr(i); return {q:`${p} ${pfPraet(v)[i]} → Perfekt: ${p}`, a:[pfPerf(v)[i]], m:"s", w:"10em", e:`${v.hv==="ist"?"sein":"haben"} + Partizip II: ${pfPerf(v)[i]}`}; };
+const pfGenFut=()=>{ const v=pfPick(pfVerbs()), i=pfRnd(0,5), p=pfPr(i); return {q:`${p} ${pfPraes(v)[i]} → Futur: ${p}`, a:[pfFut(v)[i]], m:"s", w:"10em", e:`werden + Grundform: ${pfFut(v)[i]}`}; };
+
+/* =====================================================================
+   DEUTSCH-TRAINER · Erklärfilme
+   ===================================================================== */
+const pfMono=(x,y,t,sz,fill,extra)=>`<text x="${x}" y="${y}" ${anM} font-size="${sz}"${fill?` fill="${fill}"`:""}${extra?" "+extra:""}>${t}</text>`;
+
+/* Die vier Zeitformen am Zeitstrahl */
+AN.pfZeitformen = (()=>{
+  const card=(x,y,w,step,lab,col,html,parts)=>`<g data-s="${step}" data-fx="pop"><rect x="${x}" y="${y}" width="${w}" height="72" rx="14" fill="#fff" stroke="${col}" stroke-width="4"/>
+     ${pfAT(x+w/2,y+22,lab,14,col)}${pfAT(x+w/2,y+54,html,23)}</g><g data-s="5" data-fx="pop"><rect x="${x+w-62}" y="${y-12}" width="70" height="24" rx="12" fill="${col}"/>${pfAT(x+w-27,y+5,parts,13,"#fff")}</g>`;
+  const s=`<line x1="30" y1="170" x2="720" y2="170" stroke="#1f2433" stroke-width="4"/><path d="M720 160l20 10l-20 10z" fill="#1f2433"/>
+   ${[[190,"#8a5a00"],[400,"#1d4ed8"],[610,"#1c7a39"]].map(([x,c])=>`<circle cx="${x}" cy="170" r="9" fill="${c}"/>`).join("")}
+   ${pfAT(190,200,"Vergangenheit",16,"#8a5a00")}${pfAT(400,200,"Gegenwart · jetzt",16,"#1d4ed8")}${pfAT(610,200,"Zukunft",16,"#1c7a39")}
+   <g data-s="1"><line x1="400" y1="112" x2="400" y2="160" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="5 4"/></g>
+   <g data-s="2"><line x1="160" y1="112" x2="185" y2="160" stroke="#8a5a00" stroke-width="3" stroke-dasharray="5 4"/></g>
+   <g data-s="3"><line x1="190" y1="180" x2="190" y2="226" stroke="#8a5a00" stroke-width="3" stroke-dasharray="5 4"/></g>
+   <g data-s="4"><line x1="630" y1="112" x2="612" y2="160" stroke="#1c7a39" stroke-width="3" stroke-dasharray="5 4"/></g>
+   ${card(300,40,200,1,"PRÄSENS","#1d4ed8","Lena liest.","1 Teil")}
+   ${card(40,40,240,2,"PRÄTERITUM · schriftlich","#8a5a00","Lena las.","1 Teil")}
+   ${card(40,226,300,3,"PERFEKT · mündlich","#c2410c",`Lena <tspan fill="#1c7a39">hat</tspan> gelesen.`,"2 Teile")}
+   ${card(520,40,220,4,"FUTUR","#1c7a39",`Lena <tspan fill="#1d4ed8">wird</tspan> lesen.`,"2 Teile")}
+   <g data-s="1"><text class="an-bob" x="400" y="150" text-anchor="middle" font-size="26">📖</text></g>`;
+  return {title:"Die vier Zeitformen", vb:"0 0 760 310", label:"Erklärfilm: Präsens, Präteritum, Perfekt und Futur auf einem Zeitstrahl", svg:s, steps:[
+   {c:"Mit Verben kannst du zeigen, <b>wann</b> etwas passiert: in der Vergangenheit, jetzt oder in der Zukunft. Dafür gibt es <b>Zeitformen</b>.",d:4200},
+   {c:"<b>Präsens</b> (Gegenwart): Das passiert jetzt oder immer. <b>Lena liest.</b>",d:3600},
+   {c:"<b>Präteritum</b> (Vergangenheit): So <b>schreibt</b> man Geschichten, Märchen und Berichte. <b>Lena las.</b>",d:4200},
+   {c:"<b>Perfekt</b> (auch Vergangenheit): So <b>erzählt</b> man mündlich – zum Beispiel deiner Freundin. <b>Lena hat gelesen.</b>",d:4400},
+   {c:"<b>Futur</b> (Zukunft): Das wird noch passieren. <b>Lena wird lesen.</b>",d:3600},
+   {c:"Präsens und Präteritum bestehen aus <b>einem</b> Verbteil. Perfekt und Futur haben immer <b>zwei</b> Teile!",d:4600}]};
+})();
+
+/* Präteritum: regelmäßig und unregelmäßig */
+AN.pfPraet = (()=>{
+  const W=24, X=n=>210+n*W, F=40;
+  const s=`<rect x="20" y="22" width="150" height="34" rx="17" fill="#e3f6e7"/>${pfAT(95,45,"regelmäßig",16,"#1c7a39")}
+   ${pfMono(130,112,"ich",F)}${pfMono(X(0),112,"lach",F)}
+   <g data-o="1"><g class="an-blink">${pfMono(X(4),112,"e",F,"#d93a34")}</g></g><g data-o="0">${pfMono(X(4),112,"e",F)}</g>
+   <g data-s="2" data-fx="right">${pfMono(X(4),112,"te",F,"#1c7a39")}</g>
+   <g data-s="2" data-fx="pop"><rect x="430" y="76" width="300" height="50" rx="12" fill="#e3f6e7" stroke="#2e9e4f" stroke-width="3"/>${pfAT(580,108,"Stamm bleibt + te",19,"#1c7a39")}</g>
+   <rect x="20" y="152" width="170" height="34" rx="17" fill="#ffe8cc"/>${pfAT(105,175,"unregelmäßig",16,"#a14a00")}
+   ${pfMono(130,242,"ich",F)}${pfMono(X(0),242,"s",F)}
+   <g data-o="0-3">${pfMono(X(1),242,"e",F,"","data-vowel")}</g><g data-s="4" data-fx="pop">${pfMono(X(1),242,"a",F,"#d93a34")}</g>
+   ${pfMono(X(2),242,"h",F)}<g data-o="0-3">${pfMono(X(3),242,"e",F)}</g>
+   <g data-o="3"><rect x="${X(1)-4}" y="204" width="${W+8}" height="50" rx="8" fill="none" stroke="#e67700" stroke-width="3" class="an-blink"/></g>
+   <g data-s="4" data-fx="pop"><rect x="430" y="206" width="300" height="50" rx="12" fill="#ffe8cc" stroke="#e67700" stroke-width="3"/>${pfAT(580,238,"Vokal ändert sich: e → a",19,"#a14a00")}</g>
+   <g data-s="5" data-fx="up">${pfAT(380,292,"gehen → ging · rufen → rief · finden → fand · sprechen → sprach",17,"#a14a00")}</g>`;
+  return {title:"Präteritum: zwei Arten", vb:"0 0 760 305", label:"Erklärfilm: lachen wird zu lachte, sehen wird zu sah", svg:s, steps:[
+   {c:"Zwei Verben im Präsens: <b>ich lache</b> und <b>ich sehe</b>. Wie werden sie zum Präteritum?",d:3600},
+   {c:"Bei <b>lachen</b> ist der Stamm <b>lach-</b>. Im Präsens kommt die Endung <b style='color:#d93a34'>-e</b> dazu.",d:3600},
+   {c:"Im Präteritum bleibt der Stamm gleich – es kommt <b>-te</b> dazu: <b>ich lachte</b>. Das ist ein <b>regelmäßiges</b> Verb.",d:4400},
+   {c:"Bei <b>sehen</b> passiert etwas anderes. Schau auf den Vokal im Stamm …",d:3200},
+   {c:"Das <b>e</b> wird zum <b>a</b>: <b>ich sah</b>. Der Vokal ändert sich – das ist ein <b>unregelmäßiges</b> Verb.",d:4400},
+   {c:"Unregelmäßige Verben musst du lernen wie Vokabeln. Die gute Nachricht: In Märchen kommen immer wieder dieselben vor!",d:4600}]};
+})();
+
+/* Perfekt: haben/sein + Partizip II */
+AN.pfPerfekt = (()=>{
+  const W=18, x0=50, X=n=>x0+n*W, F=30;
+  const s=`<g data-o="0">${pfMono(x0,90,"Lena las ein Buch.",F)}${pfAT(600,90,"Präteritum",17,"#8a5a00")}</g>
+   <g data-s="1">${pfMono(X(0),90,"Lena",F)}${pfMono(X(9),90,"ein Buch",F)}${pfMono(X(25),90,".",F)}${pfAT(640,60,"Perfekt",17,"#c2410c")}</g>
+   <g data-s="1" data-fx="pop"><rect x="${X(5)-4}" y="60" width="${3*W+8}" height="42" rx="8" fill="#e3f6e7" stroke="#2e9e4f" stroke-width="2.5"/>${pfMono(X(5),90,"hat",F,"#1c7a39")}</g>
+   <g data-s="2" data-fx="down">${pfMono(X(18),90,"ge",F,"#7b3fb3")}</g><g data-s="2" data-fx="pop">${pfMono(X(20),90,"les",F)}</g><g data-s="2" data-fx="up">${pfMono(X(23),90,"en",F,"#d93a34")}</g>
+   <g data-s="2" data-fx="up">${pfAT(X(21.5),130,"Partizip II",14,"#7b3fb3")}${pfAT(X(6.5),130,"Hilfsverb",14,"#1c7a39")}</g>
+   <path data-s="3" data-fx="draw" pathLength="1" d="M${X(6.5)} 140 Q${(X(6.5)+X(21.5))/2} 186 ${X(21.5)} 140" fill="none" stroke="#c2410c" stroke-width="3"/>
+   <g data-s="3" data-fx="pop">${pfAT((X(6.5)+X(21.5))/2,178,"Satzklammer",14,"#c2410c")}</g>
+   <g data-s="4">${pfMono(X(0),250,"Tim",F)}${pfMono(X(8),250,"nach Hause gelaufen.",F)}</g>
+   <g data-s="4" data-fx="pop"><rect x="${X(4)-4}" y="220" width="${3*W+8}" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>${pfMono(X(4),250,"ist",F,"#1d4ed8")}</g>
+   <g data-s="4"><g class="mv" data-run><text x="${X(8)}" y="212" font-size="30">🏃</text></g></g>
+   <g data-s="5" data-fx="up"><rect x="572" y="150" width="178" height="52" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>${pfAT(661,173,"Bewegung → sein",16,"#1d4ed8")}${pfAT(661,193,"gehen, laufen, fahren …",12,"#1d4ed8")}</g>`;
+  return {title:"So wird das Perfekt gebaut", vb:"0 0 760 290", label:"Erklärfilm: Lena hat ein Buch gelesen und Tim ist nach Hause gelaufen", svg:s, steps:[
+   {c:"Im Präteritum sagt man: <b>Lena las ein Buch.</b> Mündlich klingt das aber oft komisch. Da nimmt man das <b>Perfekt</b>.",d:4200,go:q=>{ q("[data-run]").style.transform="none"; }},
+   {c:"Teil 1 ist ein <b style='color:#1c7a39'>Hilfsverb</b>: meistens <b>haben</b> – hier <b>hat</b>. Es steht an Platz 2.",d:3800},
+   {c:"Teil 2 ist das <b style='color:#7b3fb3'>Partizip II</b>. Es steht am Ende: <b>ge</b> + <b>les</b> + <b>en</b> = gelesen.",d:4200},
+   {c:"Die beiden Teile bilden eine <b>Klammer</b> um den Satz: <b>hat</b> … <b>gelesen</b>.",d:3600},
+   {c:"Bei Bewegungen nimmt man <b style='color:#1d4ed8'>sein</b>: <b>Tim ist nach Hause gelaufen.</b>",d:4000,go:(q,l)=>{ const r=q("[data-run]"); if(l){ r.style.transition="none"; r.style.transform="none"; r.getBoundingClientRect(); r.style.transition=""; setTimeout(()=>r.style.transform="translateX(260px)",200);} else r.style.transform="translateX(260px)"; }},
+   {c:"<b>Merke:</b> Perfekt = <b>haben</b> oder <b>sein</b> + <b>Partizip II</b>. Verben der Bewegung (gehen, laufen, rennen, fahren, fliegen, schwimmen) nehmen <b>sein</b>.",d:5000,go:q=>{ q("[data-run]").style.transform="translateX(260px)"; }}]};
+})();
+
+/* Futur: werden + Infinitiv */
+AN.pfFutur = (()=>{
+  const W=18, x0=50, X=n=>x0+n*W, F=30;
+  const s=`<line x1="40" y1="60" x2="720" y2="60" stroke="#dfe5f0" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>${pfAT(60,36,"heute",14,"#5d6475","start")}${pfAT(720,36,"Zukunft",14,"#1c7a39","end")}
+   <g class="mv" data-rk><text x="40" y="72" font-size="34">🚀</text></g>
+   <g data-o="0">${pfMono(x0,150,"Ich verreise übermorgen.",F)}${pfAT(640,150,"Präsens",17,"#1d4ed8")}</g>
+   <g data-s="1">${pfMono(X(0),150,"Ich",F)}${pfMono(X(10),150,"übermorgen",F)}${pfMono(X(30),150,".",F)}${pfAT(680,118,"Futur",17,"#1c7a39")}</g>
+   <g data-s="1" data-fx="pop"><rect x="${X(4)-4}" y="120" width="${5*W+8}" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>${pfMono(X(4),150,"werde",F,"#1d4ed8")}</g>
+   <g data-s="1" data-fx="right"><rect x="${X(21)-4}" y="120" width="${9*W+8}" height="42" rx="8" fill="#ffe8cc" stroke="#e67700" stroke-width="2.5"/>${pfMono(X(21),150,"verreisen",F,"#a14a00")}</g>
+   <path data-s="2" data-fx="draw" pathLength="1" d="M${X(6.5)} 168 Q${(X(6.5)+X(25.5))/2} 214 ${X(25.5)} 168" fill="none" stroke="#1c7a39" stroke-width="3"/>
+   <g data-s="2" data-fx="pop">${pfAT((X(6.5)+X(25.5))/2,206,"werden + Infinitiv",15,"#1c7a39")}</g>
+   <g data-s="3" data-fx="up">${pfAT(380,250,"ich werde · du wirst · er wird · wir werden · ihr werdet · sie werden",17,"#1d4ed8")}</g>`;
+  const rk=x=>q=>{ q("[data-rk]").style.transform=`translateX(${x}px)`; };
+  return {title:"Das Futur – die Zukunftsform", vb:"0 0 760 270", label:"Erklärfilm: Ich verreise übermorgen wird zu Ich werde übermorgen verreisen", svg:s, steps:[
+   {c:"Im Präsens kann man schon über die Zukunft sprechen, wenn eine Zeitangabe dabei ist: <b>Ich verreise übermorgen.</b>",d:4200,go:rk(0)},
+   {c:"Im <b>Futur</b> kommt die Form von <b style='color:#1d4ed8'>werden</b> an Platz 2. Das Verb wandert als <b style='color:#a14a00'>Grundform</b> ans Ende.",d:4400,go:rk(330)},
+   {c:"Auch das Futur hat <b>zwei Teile</b>, die eine Klammer bilden: <b>werde</b> … <b>verreisen</b>.",d:3800,go:rk(500)},
+   {c:"Nur <b>werden</b> wird gebeugt. Die Grundform bleibt immer gleich.",d:4000,go:rk(640)},
+   {c:"<b>Achtung, Falle:</b> „Es <b>wird</b> dunkel.“ ist <b>kein</b> Futur – da fehlt der zweite Teil! Futur: „Es <b>wird</b> bald dunkel <b>werden</b>.“",d:5200,go:rk(640)}]};
+})();
+
+/* Wörtliche Rede: Wo steht der Begleitsatz? */
+AN.pfRede = (()=>{
+  const cw=9.3, piece=(x,y,t,blue,step,fx)=>{ const w=t.length*cw+26; return [`<g data-s="${step}" data-fx="${fx}"><rect x="${x}" y="${y-24}" width="${w}" height="40" rx="10" fill="${blue?"#dbeafe":"#fef3c7"}" stroke="${blue?"#1d4ed8":"#d97706"}" stroke-width="2.5"/>${pfAT(x+w/2,y+2,t,17)}</g>`, x+w]; };
+  const mark=(x,y,t,step)=>[`<g data-s="${step}" data-fx="pop" style="transition-delay:.6s"><circle cx="${x+14}" cy="${y-4}" r="16" fill="#d93a34"/>${pfAT(x+14,y+5,t,24,"#fff")}</g>`, x+30];
+  const row=(y,step,parts,tag)=>{ let x=150, out=`<g data-s="${step}" data-fx="left"><rect x="16" y="${y-20}" width="120" height="32" rx="16" fill="#1f2433"/>${pfAT(76,y+2,tag,14,"#fff")}</g>`;
+    parts.forEach(p=>{ const r = p[0]==="m" ? mark(x+2,y,p[1],step) : piece(x+2,y,p[1],p[0]==="b",step,p[0]==="b"?"right":"left"); out+=r[0]; x=r[1]+4; }); return out; };
+  const intro=`<g data-o="0" data-fx="pop"><rect x="150" y="70" width="250" height="56" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>${pfAT(275,105,"„Was riecht hier so?“",21)}${pfAT(275,150,"wörtliche Rede: was gesagt wird",15,"#b45309")}
+     <rect x="440" y="70" width="170" height="56" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>${pfAT(525,105,"fragte Jakob",21)}${pfAT(525,150,"Begleitsatz: wer spricht",15,"#1d4ed8")}
+     <text x="380" y="230" text-anchor="middle" font-size="44">🗣️💬</text></g>`;
+  const s=intro+row(62,1,[["b","Jakob rief"],["m",":"],["r","„Was riecht hier so?“"]],"vorne")
+   + row(162,2,[["r","„Was riecht denn hier so?“"],["m",","],["b","fragte Jakob."]],"hinten")
+   + row(262,3,[["r","„Ich glaube“"],["m",","],["b","rief Jakob"],["m",","],["r","„es brennt!“"]],"in der Mitte")
+;
+  return {title:"Wörtliche Rede: Wo steht der Begleitsatz?", vb:"0 0 760 300", label:"Erklärfilm: Redebegleitsatz vorne mit Doppelpunkt, hinten mit Komma, in der Mitte mit zwei Kommas", svg:s, steps:[
+   {c:"Die <b style='color:#d97706'>wörtliche Rede</b> steht in Anführungszeichen „…“. Der <b style='color:#1d4ed8'>Redebegleitsatz</b> sagt, <b>wer</b> spricht.",d:4200},
+   {c:"Begleitsatz <b>vorne</b>: Danach kommt ein <b style='color:#d93a34'>Doppelpunkt</b>. <i>Jakob rief: „Was riecht hier so?“</i>",d:4400},
+   {c:"Begleitsatz <b>hinten</b>: Nach der Rede kommt ein <b style='color:#d93a34'>Komma</b>. Der Punkt der Rede fällt weg – ? und ! bleiben!",d:4600},
+   {c:"Begleitsatz <b>in der Mitte</b> (eingeschoben): <b style='color:#d93a34'>zwei Kommas</b> – eins davor, eins danach.",d:4600},
+   {c:"<b>Merke:</b> vorne → <b>:</b> · hinten → <b>,</b> · in der Mitte → <b>, … ,</b> – und die Anführungszeichen: unten „ am Anfang, oben “ am Ende.",d:5200}]};
+})();
+
+/* =====================================================================
+   DEUTSCH-TRAINER · Kapitel
+   ===================================================================== */
+/* Rede umformen: Anführungszeichen egal wie getippt */
+const pfRedeK=s=>pfTxt(s).replace(/\s*"\s*/g,'"');
+function pfRedeTask(wer, verb, rede, end){
+  const w=rede.split(" "), nach=`„${rede}${end==="."?"":end}“, ${verb} ${wer}.`;
+  const ein=[]; for(let k=1;k<w.length;k++) ein.push(`„${w.slice(0,k).join(" ")}“, ${verb} ${wer}, „${w.slice(k).join(" ")}${end}“`);
+  return [
+   {q:`<i>${wer} ${verb}: „${rede}${end}“</i><br>→ Begleitsatz <b>hinten</b>:`, a:v=>pfRedeK(v)===pfRedeK(nach), s:nach, wide:true, e:"Nach der Rede ein Komma. Der Punkt der Rede fällt weg."},
+   {q:`<i>${wer} ${verb}: „${rede}${end}“</i><br>→ Begleitsatz <b>in der Mitte</b>:`, a:v=>ein.some(x=>pfRedeK(x)===pfRedeK(v)), s:ein[Math.min(1,ein.length-1)], wide:true, e:"Komma vor und nach dem eingeschobenen Begleitsatz. Die Rede wird geteilt – jeder Teil bekommt eigene Anführungszeichen."}];
+}
+const pfBurgBtn=()=>wBox(`<button class="btn primary" data-burg style="font-size:1.1rem">✍️ Jetzt „Die verwunschene Burg“ weiterschreiben</button>`, box=>{
+  box.addEventListener("click",e=>{ if(e.target.closest("[data-burg]")){ try{ mfSet("ka-key","burg"); mfSet("ch","klassenarbeit"); }catch(x){} location.hash="#/deutsch/maerchen-fit"; } }); });
+function pfCheckliste(key, items){
+  return wBox(`<div class="mf-manual">${items.map((m,i)=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-weight:600;cursor:pointer"><input type="checkbox" data-i="${i}" style="width:20px;height:20px;flex:none;margin-top:2px"> ${m}</label>`).join("")}</div><div class="fb" data-fb></div>`, box=>{
+    const st=pfGet("chk-"+key,{}); box.querySelectorAll("[data-i]").forEach(c=>c.checked=!!st[c.dataset.i]);
+    const upd=()=>{ const n=box.querySelectorAll("[data-i]:checked").length; const fb=$("[data-fb]",box); fb.className="fb "+(n===items.length?"ok":""); fb.textContent=n===items.length?"🏆 Alles abgehakt – deine Fortsetzung ist bereit!":`${n} von ${items.length} abgehakt`; };
+    box.addEventListener("change",e=>{ const c=e.target.closest("[data-i]"); if(!c) return; const s=pfGet("chk-"+key,{}); s[c.dataset.i]=c.checked; pfSet("chk-"+key,s); upd(); }); upd(); }, "card pf-card");
+}
+
+const PF_D_CH = [
+ {id:"start", em:"🗺️", t:"Start", html:()=>`
+  <h2>Das kommt in der Deutscharbeit dran</h2>
+  <div class="pf-exam">
+   <div><b>🏰 Ein Märchen fortsetzen</b><ul><li>Aufgabe verstehen</li><li>Angaben aus dem Anfang sammeln</li><li>planen: Anfang – drei Abenteuer – Schluss</li><li>märchenhaft schreiben</li></ul></div>
+   <div><b>⏳ Zeitformen</b><ul><li>Präsens und Verben beugen</li><li>Präteritum (regelmäßig/unregelmäßig)</li><li>Perfekt mit haben oder sein</li><li>Futur mit werden</li></ul></div>
+   <div><b>💬 Wörtliche Rede</b><ul><li>Anführungszeichen „ … “</li><li>Begleitsatz vorne, hinten, in der Mitte</li><li>Doppelpunkt und Kommas</li></ul></div>
+  </div>
+  <h2>Deine Kapitel</h2>
+  <div class="pf-over" data-pover></div>
+  <h2>So lernst du in 7 Tagen</h2>
+  <div class="lp-steps">
+   <div><span class="em">1️⃣</span><b>Tag 1</b>Die vier Zeitformen und Präsens</div>
+   <div><span class="em">2️⃣</span><b>Tag 2</b>Präteritum – unregelmäßige Verben lernen</div>
+   <div><span class="em">3️⃣</span><b>Tag 3</b>Perfekt und Futur</div>
+   <div><span class="em">4️⃣</span><b>Tag 4</b>Zeitform-Detektiv und wörtliche Rede</div>
+   <div><span class="em">5️⃣</span><b>Tag 5</b>Märchen fortsetzen: planen und den Dialog schreiben</div>
+   <div><span class="em">6️⃣</span><b>Tag 6</b>Probe-Klassenarbeit „Die verwunschene Burg“ mit der 45-Minuten-Uhr</div>
+   <div><span class="em">7️⃣</span><b>Tag 7</b>Spickzettel lesen und Abschlusstest</div>
+  </div>
+  <div class="note"><b>Noch mehr Märchen-Übungen:</b> Merkmale, Aufbau, alte Wörter und weitere Probe-Arbeiten findest du unter <a href="#/deutsch/maerchen-fit"><b>🏰 Märchen – fit für die Deutscharbeit</b></a> und im <a href="#/deutsch/maerchenberg"><b>Märchenberg in 3D</b></a>.</div>`},
+
+ {id:"zeitformen", em:"⏳", t:"Die vier Zeitformen", sub:"Präsens, Präteritum, Perfekt, Futur", html:()=>`
+  <h2>⏳ Die vier Zeitformen</h2>
+  ${wAnim(AN.pfZeitformen)}
+  <div style="overflow-x:auto"><table class="t"><tr><th>Zeitform</th><th>Beispiel</th><th>So wird sie gebildet</th><th>Wann?</th></tr>
+   <tr><td><b>Präsens</b><br>Gegenwart</td><td>ich lache<br>ich sehe</td><td>Stamm + Endung</td><td>jetzt, immer, mit Zeitangabe auch Zukunft</td></tr>
+   <tr><td><b>Präteritum</b><br>Vergangenheit</td><td>ich lachte<br>ich sah</td><td>Stamm + te <i>oder</i> Vokal ändert sich</td><td><b>schriftlich</b> erzählen: Märchen, Geschichten, Berichte</td></tr>
+   <tr><td><b>Perfekt</b><br>Vergangenheit</td><td>ich habe gelacht<br>ich bin gegangen</td><td>haben/sein + Partizip II</td><td><b>mündlich</b> erzählen</td></tr>
+   <tr><td><b>Futur</b><br>Zukunft</td><td>ich werde lachen</td><td>werden + Grundform</td><td>Zukunft, Pläne, Vermutungen</td></tr></table></div>
+  <h3>Welche Zeitform ist das?</h3>
+  ${wSort(["Präsens","Präteritum","Perfekt","Futur"],[
+   ["Der Drache schläft in seiner Höhle.",0],["Die Prinzessin öffnete das Tor.",1],["Ich habe meine Hausaufgaben vergessen.",2],["Morgen werden wir ins Kino gehen.",3],
+   ["Der Winzling ritt durch den Wald.",1],["Du bist sehr schnell gelaufen.",2],["Lena liest gern Märchen.",0],["Im Sommer wird Papa ein Zelt kaufen.",3],
+   ["Wir lachten über den Witz.",1],["Hast du den Kuchen gegessen?",2],["Die Eule wird dir helfen.",3],["Es regnet schon den ganzen Tag.",0],
+   ["Der Zauberer sprach einen Fluch.",1],["Die Kinder sind nach Hause gegangen.",2]].map(x=>[x[0],x[1],["Ein Verbteil, Gegenwart.","Ein Verbteil, Vergangenheit.","haben/sein + Partizip II.","werden + Grundform."][x[1]]]))}
+  <h3>Schriftlich oder mündlich? Finde die Paare</h3>
+  ${pfMatch([["er sah","er hat gesehen"],["sie lief","sie ist gelaufen"],["wir aßen","wir haben gegessen"],["ich kam","ich bin gekommen"],["du fandest","du hast gefunden"],["es flog","es ist geflogen"],["ihr rieft","ihr habt gerufen"],["sie schwammen","sie sind geschwommen"]],{l:"Präteritum (schriftlich)",r:"Perfekt (mündlich)"})}
+  ${wQuiz([
+   ["Wann verwendet man das Präteritum?",["Wenn man schriftlich von etwas Vergangenem erzählt, z. B. in Geschichten.","Wenn man einem Freund auf der Straße etwas erzählt.","Wenn etwas gerade jetzt passiert.","Wenn etwas erst morgen passiert."],"Märchen und Geschichten stehen im Präteritum."],
+   ["Welcher Text ist wohl <b>mündlich</b> erzählt?",["„Also, Opa hat durch sein Fernrohr geguckt und hat einen Kometen entdeckt!“","„Opa sah durch sein Fernrohr und entdeckte einen Kometen.“","„Opa wird durch sein Fernrohr sehen.“","„Opa sieht durch sein Fernrohr.“"],"Mündlich erzählen wir meist im Perfekt – und mit Wörtern wie „also“."]])}`},
+
+ {id:"praesens", em:"🔤", t:"Präsens & Verben beugen", sub:"Stamm, Endung, Vokalwechsel", html:()=>`
+  <h2>🔤 Präsens – Verben beugen</h2>
+  <p>Verben sagen, was jemand <b>tut</b> (lachen, springen), was <b>geschieht</b> (regnen) oder was <b>ist</b> (sein, bleiben). Man schreibt sie <b>klein</b>.</p>
+  <div class="lp-two">
+   <div class="note" style="margin:0"><b>Grundform (Infinitiv):</b> So steht das Verb im Wörterbuch. Sie endet auf <b>-en</b> oder <b>-n</b>: geh<b>en</b>, wander<b>n</b>.</div>
+   <div class="note" style="margin:0"><b>Personalform:</b> Im Satz bekommt der <b>Stamm</b> eine passende <b>Endung</b>. Das heißt <b>konjugieren</b> (beugen).</div>
+  </div>
+  <table class="t" style="max-width:520px;margin-top:12px"><tr><th></th><th>Singular</th><th>Plural</th></tr><tr><td>1. Person</td><td>ich red<b style="color:#d93a34">e</b></td><td>wir red<b style="color:#d93a34">en</b></td></tr><tr><td>2. Person</td><td>du red<b style="color:#d93a34">est</b></td><td>ihr red<b style="color:#d93a34">et</b></td></tr><tr><td>3. Person</td><td>er/sie/es red<b style="color:#d93a34">et</b></td><td>sie red<b style="color:#d93a34">en</b></td></tr></table>
+  <h3>🤖 Die Verb-Maschine</h3>
+  <p>Wähle ein Verb und eine Zeitform. Rot = Endung, orange = der Stamm verändert sich.</p>
+  ${pfVerbMaschine("praes")}
+  <div class="note"><b>Achtung, Vokalwechsel!</b> Bei manchen Verben ändert sich bei <b>du</b> und <b>er/sie/es</b> der Vokal: ich spr<b>e</b>che → du spr<b>i</b>chst · ich l<b>e</b>se → du l<b>ie</b>st · ich f<b>a</b>hre → du f<b>ä</b>hrst · ich n<b>e</b>hme → du n<b>i</b>mmst</div>
+  <h3>Typische Stolperfallen</h3>
+  ${pfDrill({keep:true, m:"s", w:"8em", list:[
+   {q:"Ich ___ es besser. <i>(wissen)</i>",a:["weiß"],e:"wissen ist besonders: ich weiß, du weißt, er weiß"},
+   {q:"Sie ___ auf einem fernen Planeten. <i>(leben, Präsens, Plural)</i>",a:["leben"],e:"Präsens! „lebten“ wäre Präteritum. sie (Plural) → Endung -en"},
+   {q:"Ein riesiger Gummibär ___ in diesem Land. <i>(herrschen)</i>",a:["herrscht"],e:"er/sie/es → Endung -t: herrsch-t"},
+   {q:"Er ___ alle zusammen. <i>(trommeln)</i>",a:["trommelt"],e:"Stamm trommel- + t. Nur ein l!"},
+   {q:"wir ___ <i>(lesen)</i>",a:["lesen"],e:"wir → Endung -en: wir lesen"},
+   {q:"du ___ <i>(essen)</i>",a:["isst"],e:"e → i: du isst (Doppel-s bleibt)"},
+   {q:"er ___ <i>(nehmen)</i>",a:["nimmt"],e:"e → i, und aus h wird mm: er nimmt"},
+   {q:"du ___ <i>(vergessen)</i>",a:["vergisst"],e:"e → i: du vergisst"},
+   {q:"Es ___ herrlich. <i>(duften)</i>",a:["duftet"],e:"Stamm endet auf t → e einschieben: duft-e-t"},
+   {q:"Du ___ mir nicht? <i>(glauben)</i>",a:["glaubst"],e:"du → Endung -st"}]})}
+  <h3>🎲 Konjugieren üben</h3>
+  ${pfDrill({gen:pfGenKonj, n:6})}`},
+
+ {id:"praeteritum", em:"🕰️", t:"Präteritum", sub:"regelmäßig oder unregelmäßig", html:()=>`
+  <h2>🕰️ Das Präteritum</h2>
+  <div class="note"><b>Merke:</b> Das Präteritum ist eine <b>einfache</b> Zeitform der Vergangenheit (nur ein Verbteil). Du brauchst es vor allem beim <b>Schreiben</b>: in Märchen, Geschichten und Berichten.<br>
+   <b>regelmäßig</b> (schwach): Der Vokal im Stamm bleibt, es kommt <b>-te</b> dazu: ich lebe → ich leb<b>te</b><br>
+   <b>unregelmäßig</b> (stark): Der <b>Vokal im Stamm ändert sich</b>: ich s<b>e</b>he → ich s<b>a</b>h · ich g<b>e</b>he → ich g<b>i</b>ng</div>
+  ${wAnim(AN.pfPraet)}
+  ${pfVerbMaschine("praet")}
+  <h3>Regelmäßig oder unregelmäßig?</h3>
+  ${wSort(["regelmäßig","unregelmäßig"],pfMix([["lachen → lachte",0],["sagen → sagte",0],["merken → merkte",0],["zählen → zählte",0],["entdecken → entdeckte",0],["spielen → spielte",0],["öffnen → öffnete",0],
+    ["bringen → brachte",1,"Der Vokal ändert sich (i → a) – also unregelmäßig, auch wenn -te dabei ist!"],["lesen → las",1],["tragen → trug",1],["finden → fand",1],["helfen → half",1],["rufen → rief",1],["denken → dachte",1,"Der Vokal ändert sich (e → a)."]]).slice(0,12))}
+  <h3>Präsens und Grundform finden</h3>
+  ${pfDrill({keep:true, m:"s", w:"7em", list:[
+   {q:"er brachte → Präsens: er",a:["bringt"]},{q:"er brachte → Grundform:",a:["bringen"]},
+   {q:"sie las → Präsens: sie",a:["liest"]},{q:"sie las → Grundform:",a:["lesen"]},
+   {q:"sie trugen → Präsens: sie",a:["tragen"]},{q:"ich fand → Präsens: ich",a:["finde"]},
+   {q:"er merkte → Präsens: er",a:["merkt"]},{q:"sie halfen → Grundform:",a:["helfen"]}]})}
+  <h3>🎲 Präteritum bilden</h3>
+  ${pfDrill({gen:pfGenPraet, n:6})}
+  ${pfDrill({gen:pfGenInf, n:4, intro:"Und rückwärts: Wie heißt die Grundform?"})}
+  <h3>Eine Sage im Präteritum</h3>
+  <p>Setze die Verben aus der Klammer im <b>Präteritum</b> ein. Was in Anführungszeichen steht, bleibt im Präsens.</p>
+  ${pfCloze(`Vor langer Zeit {lebte} <span class="pf-hint">(leben)</span> im Wald eine kleine Eule mit winzigen Augen. Jede Nacht {flog} <span class="pf-hint">(fliegen)</span> sie los, aber sie {sah} <span class="pf-hint">(sehen)</span> fast nichts. Eines Nachts {stieß} <span class="pf-hint">(stoßen)</span> sie gegen einen Ast und {fiel} <span class="pf-hint">(fallen)</span> ins Moos. Da {kam} <span class="pf-hint">(kommen)</span> der Mond hinter den Wolken hervor und {sprach} <span class="pf-hint">(sprechen)</span>: „Warum weinst du?“ Die Eule {erzählte} <span class="pf-hint">(erzählen)</span> ihm von ihrem Kummer. Der Mond {dachte} <span class="pf-hint">(denken)</span> lange nach. Dann {schenkte} <span class="pf-hint">(schenken)</span> er ihr zwei Tropfen von seinem Licht. Sofort {wuchsen} <span class="pf-hint">(wachsen)</span> ihre Augen, bis sie groß und rund {waren} <span class="pf-hint">(sein)</span>. Seitdem {findet|fand} <span class="pf-hint">(finden)</span> die Eule jede Nacht ihren Weg.`,"gap",{win:"🏆 Perfekt – die ganze Sage steht im Präteritum!"})}
+  <h3>Ab in die Vergangenheit!</h3>
+  <p>Diese Geschichte steht im Präsens. Verbessere die Verben, sodass sie im <b>Präteritum</b> steht.</p>
+  ${pfCloze(`„Hilfe!“, {ruft>rief} Mia. Ein Schatten {huscht>huschte} über die Wand. Ich {greife>griff} nach der Taschenlampe und {leuchte>leuchtete} in die Ecke. Dort {sitzt>saß} nur Opas alter Kater Moritz. Wir {lachen>lachten} erleichtert und {schleichen>schlichen} leise zurück ins Bett. Doch dann {hören>hörten} wir ein Kratzen an der Tür …`,"fix")}`},
+
+ {id:"perfekt", em:"🧩", t:"Perfekt", sub:"haben oder sein + Partizip II", html:()=>`
+  <h2>🧩 Das Perfekt</h2>
+  <div class="note"><b>Merke:</b> Das Perfekt ist eine <b>zusammengesetzte</b> Zeitform der Vergangenheit. Du brauchst es vor allem, wenn du <b>mündlich</b> erzählst.<br>
+   Es besteht aus <b>haben</b> oder <b>sein</b> + <b>Partizip II</b>: ich <b>habe</b> begonnen · du <b>hast</b> gegessen · wir <b>sind</b> gelaufen · du <b>bist</b> gekommen</div>
+  ${wAnim(AN.pfPerfekt)}
+  ${pfVerbMaschine("perf")}
+  <h3>haben oder sein?</h3>
+  <p>Tipp: Verben der <b>Fortbewegung</b> (rennen, schwimmen, reisen, fahren, fliegen …) bilden das Perfekt mit <b>sein</b>.</p>
+  ${wSort(["haben","sein"],[["sehen → ___ gesehen",0],["laufen → ___ gelaufen",1],["essen → ___ gegessen",0],["fahren → ___ gefahren",1],["lachen → ___ gelacht",0],["fliegen → ___ geflogen",1],["schreiben → ___ geschrieben",0],["schwimmen → ___ geschwommen",1],["finden → ___ gefunden",0],["reisen → ___ gereist",1],["spielen → ___ gespielt",0],["kommen → ___ gekommen",1]].map(x=>[x[0].replace("___",x[1]?"ist":"hat").replace(/ (ist|hat) /," ___ "),x[1],`${x[1]?"ist":"hat"} ${x[0].split("___ ")[1]}`]))}
+  <h3>🎲 Vom Präteritum zum Perfekt</h3>
+  ${pfDrill({gen:pfGenPerf, n:6})}
+  <h3>Erzähl es mündlich!</h3>
+  <p>Stell dir vor, du erzählst deiner Freundin am Telefon von gestern. Schreib drei Sätze im <b>Perfekt</b>.</p>
+  ${pfWrite("perfekt-erzaehl","Gestern habe ich …","Gestern <b>bin</b> ich mit Mama in die Stadt <b>gefahren</b>. Wir <b>haben</b> ein Eis <b>gegessen</b> und <b>haben</b> ein Buch für Oma <b>gekauft</b>. Danach <b>sind</b> wir durch den Park <b>gelaufen</b>.",3)}`},
+
+ {id:"futur", em:"🚀", t:"Futur", sub:"werden + Grundform", html:()=>`
+  <h2>🚀 Das Futur</h2>
+  <div class="note"><b>Merke:</b> Mit dem Futur (Zukunftsform) drückst du aus, was in der <b>Zukunft</b> geschieht.<br>
+   Es wird gebildet mit <b>werden</b> (im Präsens) + <b>Infinitiv</b>: ich <b>werde</b> verreisen · du <b>wirst</b> verreisen · er/sie/es <b>wird</b> verreisen · wir <b>werden</b> verreisen</div>
+  ${wAnim(AN.pfFutur)}
+  ${pfVerbMaschine("fut")}
+  <h3>Futurformen finden</h3>
+  ${pfTap(`Im Jahr 2050 *werde* ich vielleicht auf dem Mars *wohnen*. Mein Roboter *wird* jeden Morgen das Frühstück *machen*. Heute fahre ich noch mit dem Bus zur Schule. Später *werden* Autos durch die Luft *fliegen*. Meine Freundin Mia *wird* Ärztin für Außerirdische *sein*. Wir *werden* uns jeden Abend per Hologramm *sehen*. Heute wird es schon um fünf Uhr dunkel. Aber vielleicht *wirst* du das alles ja *erleben*!`,
+   {intro:"Tippe <b>beide Teile</b> jeder Futurform an. Wie viele Futurformen findest du: 5, 6 oder 10?", win:"🏆 Richtig: 6 Futurformen mit je zwei Teilen!", tip:"Denk dran: „Heute wird es dunkel“ hat keinen zweiten Teil – das ist Präsens von „werden“."})}
+  <h3>Setze die Sätze ins Futur</h3>
+  ${pfDrill({keep:true, m:"s", wide:true, list:[
+   {q:"Dr. Andromix entdeckt neue Galaxien.",a:["Dr. Andromix wird neue Galaxien entdecken."]},
+   {q:"Wir besuchen im Sommer Oma.",a:["Wir werden im Sommer Oma besuchen.","Im Sommer werden wir Oma besuchen."]},
+   {q:"Du gewinnst das Rennen.",a:["Du wirst das Rennen gewinnen."]},
+   {q:"Die Zwillinge arbeiten im Weltraumzoo.",a:["Die Zwillinge werden im Weltraumzoo arbeiten."]},
+   {q:"Ich räume morgen mein Zimmer auf.",a:["Ich werde morgen mein Zimmer aufräumen.","Morgen werde ich mein Zimmer aufräumen."],e:"aufräumen ist ein trennbares Verb – im Futur steht es wieder zusammen am Ende."}]})}
+  <h3>Zukunft ohne Futur</h3>
+  <p>Schreib den Satz im <b>Präsens</b> – aber so, dass man trotzdem merkt, dass er von der Zukunft spricht.</p>
+  ${pfDrill({keep:true, wide:true, list:[{q:"„Ich werde dich in mein Weltraumrestaurant einladen.“", a:v=>/^ich lade dich\b.*\b(morgen|bald|übermorgen|nächste[nmrs]?|später|heute abend|am wochenende|demnächst|irgendwann|nachher|gleich|im sommer|im winter|in zukunft|in \w+ jahren|im jahr)\b.*\bein[.!]?$/.test(pfTxt(v)), s:"Ich lade dich morgen in mein Weltraumrestaurant ein.", e:"Eine Zeitangabe wie „morgen“ oder „bald“ zeigt die Zukunft."}]})}
+  <h3>🎲 Ins Futur setzen</h3>
+  ${pfDrill({gen:pfGenFut, n:5})}`},
+
+ {id:"detektiv", em:"🔍", t:"Zeitform-Detektiv", sub:"Fehler im Bericht finden", html:()=>`
+  <h2>🔍 Zeitform-Detektiv</h2>
+  <p>Ein <b>Bericht</b> über etwas Vergangenes steht im <b>Präteritum</b>. Aber Vorsicht: Was <b>immer</b> gilt – zum Beispiel wie etwas funktioniert –, bleibt im <b>Präsens</b>.</p>
+  <div class="lp-two">
+   <div class="note" style="margin:0"><b>Präteritum</b> – das ist einmal passiert:<br><i>Wir <b>fuhren</b> mit dem Bus los.</i></div>
+   <div class="note" style="margin:0"><b>Präsens</b> – das gilt immer:<br><i>Die Erde <b>dreht</b> sich um die Sonne.</i></div>
+  </div>
+  <h3>Unser Besuch im Planetarium</h3>
+  <p>Emma hat einen Bericht für die Schülerzeitung geschrieben – aber nur im Präsens. <b>10 Verben</b> musst du ins Präteritum setzen. <b>3 Verben</b> müssen im Präsens bleiben. Überschreibe die falschen!</p>
+  ${pfCloze(`Am letzten Freitag {besucht>besuchte} unsere Klasse das Planetarium. Wir {fahren>fuhren} morgens mit dem Bus los. Ein Planetarium {=ist} ein Kino für den Sternenhimmel. Dort {setzen>setzten} wir uns in bequeme Sessel. Plötzlich {wird>wurde} es dunkel, und über uns {leuchten>leuchteten} tausende Sterne. Eine Frau {erklärt>erklärte} uns die Sternbilder. Der Große Wagen {=besteht} aus sieben hellen Sternen. Am Ende {fliegen>flogen} wir in einem Film bis zum Saturn. Die Erde {=dreht} sich in 24 Stunden einmal um sich selbst. Das {wissen>wussten} vorher nicht alle. Um 13 Uhr {steigen>stiegen} wir wieder in den Bus. Alle {sind>waren} begeistert.`,"fix",{win:"🏆 Super, Detektivin! Alle Zeitformen stimmen.",keepTip:"Achtung: Manche Verben müssen im Präsens bleiben, weil sie etwas beschreiben, das <b>immer</b> gilt."})}
+  <h3>Gemischtes Rätsel</h3>
+  ${wQuiz([
+   ["„Plötzlich <b>fiel</b> der Strom aus.“ – Welche Zeitform?",["Präteritum","Perfekt","Präsens","Futur"],"fiel = Präteritum von fallen"],
+   ["„Wir <b>sind</b> mit dem Rad <b>gefahren</b>.“ – Welche Zeitform?",["Perfekt","Präteritum","Futur","Präsens"],"sein + Partizip II = Perfekt"],
+   ["„Ihr <b>werdet</b> staunen!“ – Welche Zeitform?",["Futur","Präsens","Perfekt","Präteritum"],"werden + Grundform = Futur"],
+   ["Welche Form ist das Präteritum von „sitzen“?",["saß","sitzte","gesessen","sass"],"sitzen ist unregelmäßig: ich saß"],
+   ["Welcher Satz ist ein Bericht im Präteritum?",["Am Montag besuchte die 5b den Zoo.","Am Montag besucht die 5b den Zoo.","Am Montag hat die 5b den Zoo besucht.","Am Montag wird die 5b den Zoo besuchen."],"besuchte = Präteritum"],
+   ["„Es <b>wird</b> kalt.“ – Welche Zeitform?",["Präsens","Futur","Perfekt","Präteritum"],"Hier fehlt der zweite Teil – „wird“ ist ein normales Verb im Präsens."]])}`},
+
+ {id:"rede", em:"💬", t:"Wörtliche Rede", sub:"Anführungszeichen und Kommas", html:()=>`
+  <h2>💬 Zeichensetzung bei der wörtlichen Rede</h2>
+  <p>Die <b>wörtliche Rede</b> steht in <b>Anführungszeichen</b> – so weiß jeder, wo das Gesprochene anfängt und aufhört. Der <b>Redebegleitsatz</b> sagt, wer spricht und wie.</p>
+  ${wAnim(AN.pfRede)}
+  <div class="pf-exam">
+   <div><b>vorne → Doppelpunkt</b>Tom erklärt<b style="color:#d93a34">: „</b>Der Gepard ist am schnellsten.<b style="color:#d93a34">“</b></div>
+   <div><b>hinten → Komma</b><b style="color:#d93a34">„</b>Der Gepard ist am schnellsten<b style="color:#d93a34">“,</b> erklärt Tom.</div>
+   <div><b>in der Mitte → zwei Kommas</b><b style="color:#d93a34">„</b>Der Gepard<b style="color:#d93a34">“,</b> erklärt Tom<b style="color:#d93a34">, „</b>ist am schnellsten.<b style="color:#d93a34">“</b></div>
+  </div>
+  <h3>Wo steht der Begleitsatz?</h3>
+  ${wSort(["vorne","hinten","in der Mitte"],[["Die Fee sprach: „Du hast drei Wünsche frei.“",0],["„Wer bist du?“, fragte der Winzling.",1],["„Komm mit“, rief der Fuchs, „ich zeige dir den Weg!“",2],["Lena flüsterte: „Psst!“",0],["„Ich habe Hunger“, jammerte Tom.",1],["„Heute“, sagte die Lehrerin, „schreiben wir einen Test.“",2],["Der König befahl: „Bringt mir den Schlüssel!“",0],["„Hurra!“, jubelten die Kinder.",1]])}
+  <h3>Setz die Zeichen! (1)</h3>
+  <p>Wähle in jedem Kästchen die richtigen Zeichen aus.</p>
+  ${pfCloze(`Als ich meine Tasche öffnete, erschrak ich. {„}Mein Pausenbrot ist weg{!“,} rief ich. Mia fragte{: „}Hast du es vielleicht zu Hause vergessen{?“} {„}Nein{“,|!“,} antwortete ich{, „}ich habe es heute Morgen eingepackt.{“} Da kicherte Tom{: „}Schau mal unter deinen Stuhl!{“} Dort saß Bello, der Schulhund, und kaute zufrieden. {„}Na super{“,|!“,} seufzte ich{, „}jetzt hat wenigstens einer gefrühstückt!{“}`,"punct")}
+  <h3>Setz die Zeichen! (2)</h3>
+  ${pfCloze(`{„}Ein Gepard rennt über 100 Kilometer pro Stunde{“,} erklärte Ben. Lisa staunte{: „}Das ist ja so schnell wie ein Auto!{“} {„}Und der Wanderfalke{“,} ergänzte Ben{, „}ist im Sturzflug sogar über 300 Kilometer pro Stunde schnell.{“} {„}Dann ist der Falke der Sieger{!“,|“,} rief Lisa.`,"punct")}
+  <h3>Stell den Begleitsatz um</h3>
+  <p>Schreib den Satz neu. Anführungszeichen darfst du einfach mit <b>"</b> tippen.</p>
+  ${pfDrill({keep:true, list:[...pfRedeTask("Mia","behauptet","Katzen schlafen mehr als Hunde","."),...pfRedeTask("Ben","ruft","Der Gepard ist das schnellste Landtier","!")]})}
+  <h3>Statt immer nur „sagte“</h3>
+  ${wQuiz([
+   ["„Psst, das Baby schläft!“, ___ Mama.",["flüsterte","brüllte","jubelte","lachte"],"Wer leise spricht, flüstert."],
+   ["„Kennst du noch weitere Tierrekorde?“, ___ Max.",["fragte","befahl","antwortete","seufzte"],"Eine Frage → fragte (oder: wollte wissen, erkundigte sich)."],
+   ["„Nein, das stimmt nicht!“, ___ Leon.",["widersprach","flüsterte","kicherte","murmelte"],"Wer anderer Meinung ist, widerspricht oder entgegnet."],
+   ["„Juhu, Ferien!“, ___ die Kinder.",["jubelten","jammerten","flüsterten","seufzten"],"Freude → jubeln."],
+   ["„Mir ist so langweilig“, ___ Tim.",["jammerte","jubelte","befahl","schrie"],"Wer klagt, jammert oder stöhnt."]])}`},
+
+ {id:"maerchen", em:"🏰", t:"Märchen fortsetzen", sub:"Die verwunschene Burg", html:()=>`
+  <h2>🏰 Ein Märchen fortsetzen: Die verwunschene Burg</h2>
+  <div class="note"><b>So könnte die Aufgabe heißen:</b> Schreibe das Märchen „Die verwunschene Burg“ zu Ende. Die weitere Handlung und der Schluss sollen typische Märchenmerkmale haben.</div>
+  <details class="card" open><summary style="cursor:pointer;font-family:var(--head);font-weight:700">📜 Worum geht es im Anfang? (in eigenen Worten)</summary>
+   <p>Ein König hat drei Söhne. Die beiden älteren sind groß, stark und schön. Der jüngste aber ist klein und schwach – darum nennen ihn alle nur den <b>„Winzling“</b>.</p>
+   <p>Als die Söhne erwachsen sind, reisen die beiden älteren zu ihrem <b>Onkel</b> in ein fernes Land. Danach hört der König lange nichts mehr von ihnen. Eines Tages kommt ein <b>Bote</b>: Niemand weiß, was mit den Söhnen passiert ist. Die <b>Burg des Onkels ist verschlossen</b>, die Zugbrücken sind hochgezogen. Keiner geht mehr hinein oder hinaus – es ist ein unheimlicher Ort.</p>
+   <p>Der Winzling will sich gleich am nächsten Morgen auf den Weg machen und herausfinden, was mit seinen Brüdern geschehen ist. Der König gibt ihm sein <b>schnellstes Pferd</b> und ein <b>Schwert</b>, das er einst von einem <b>alten, weisen Zauberer</b> bekommen hat. Am nächsten Morgen reitet der kleine Königssohn davon. <i>Nach zwei Tagen …</i> – hier sollst du weiterschreiben!</p></details>
+  <h3>1 · Angaben sammeln</h3>
+  ${wQuiz([
+   ["Warum nennen alle den jüngsten Königssohn „Winzling“?",["Weil er klein und schwach ist.","Weil er der Älteste ist.","Weil er zaubern kann.","Weil er ein Zwerg ist."],"Das ist typisch: Im Märchen ist der Held oft der Kleinste oder Jüngste – und am Ende der Klügste."],
+   ["Wohin sind die älteren Brüder gereist?",["zu ihrem Onkel in ein fernes Land","in den Krieg","zu einer Hexe","ans Meer"],"Die Burg des Onkels ist jetzt verwunschen."],
+   ["Was berichtet der Bote?",["Die Burg ist verschlossen, die Zugbrücken sind hochgezogen.","Die Brüder haben geheiratet.","Der Onkel ist König geworden.","Die Burg ist abgebrannt."],"Niemand kommt hinein oder heraus – unheimlich!"],
+   ["Was bekommt der Winzling vom König mit?",["das schnellste Pferd und ein Schwert von einem Zauberer","eine Landkarte und Gold","einen Zaubertrank","eine sprechende Eule"],"Das Schwert vom Zauberer ist bestimmt ein <b>Zaubergegenstand</b> – nutze ihn in deiner Fortsetzung!"],
+   ["Was verrät der Titel „Die verwunschene Burg“?",["Auf der Burg liegt ein Zauber – das ist das Geheimnis.","Die Burg ist ganz neu.","In der Burg wohnt der König.","Die Burg ist ein Museum."],"Verwunschen = verzaubert. Wer hat die Burg verzaubert, und warum?"]])}
+  <h3>2 · Planen</h3>
+  <div class="lp-steps">
+   <div><span class="em">🌲</span><b>Anfang</b>Der Winzling bricht auf. Nach zwei Tagen …</div>
+   <div><span class="em">⚔️</span><b>Hauptteil</b>drei Aufgaben oder Abenteuer – wer hilft ihm?</div>
+   <div><span class="em">👑</span><b>Schluss</b>Der Zauber bricht, das Gute siegt. Glückliches Ende!</div>
+  </div>
+  <div class="note"><b>Tipps zum Weiterschreiben:</b> Warum ist die Burg verwunschen? · Was ist mit den Brüdern passiert? · Welche Schwierigkeiten muss der Winzling überwinden? · Wer oder was hilft ihm – das Zauberschwert, eine Fee, ein Zwerg …? · Wie endet das Märchen?</div>
+  <p style="font-weight:700;margin-bottom:4px">Meine drei Abenteuer (Stichworte):</p>
+  ${pfWrite("burg-plan","1. … 2. … 3. …","1. Im dunklen Wald trifft er eine Eule, die ihm den Weg verrät. 2. Im Burggraben lauert ein Ungeheuer – das Zauberschwert lässt das Wasser gefrieren. 3. Der böse Zauberer stellt ein Rätsel – der Winzling löst es klug.",3)}
+  <h3>3 · Ein Gespräch mit der Eule</h3>
+  <p>Auf seiner Reise trifft der Winzling eine sprechende Eule. Schreib einen kurzen <b>Dialog</b> mit wörtlicher Rede – achte auf die Zeichen!</p>
+  ${pfWrite("burg-eule","„Winzling, warum reist du allein durch diesen dunklen Wald?“, fragte die Eule. …","„Winzling, warum reist du allein durch diesen dunklen Wald?“, fragte die Eule.<br>„Ich suche meine Brüder“, antwortete der Winzling. „Sie sind in der Burg meines Onkels verschwunden.“<br>Die Eule nickte: „Ein böser Zauberer hat die Burg verwunschen. Weil du freundlich zu mir bist, helfe ich dir.“",5)}
+  <h3>4 · Märchenhaft formulieren</h3>
+  <div class="lp-chips">${["Eines Tages kam er …","Da ritt er weiter und sah …","Als nun der Winzling …","Der … sprach: „…“","Ob ich …?, dachte der Winzling.","Furchtlos …","Glücklicherweise …","Da war der Zauber vorbei und die Brüder …","Und sie lebten lange glücklich und vergnügt zusammen."].map(x=>`<span>${x}</span>`).join("")}</div>
+  <h3>5 · Checkliste</h3>
+  ${pfCheckliste("burg",["Meine Fortsetzung passt zum Anfang (Figuren, Burg, Pferd, Schwert).","Der Winzling besteht Abenteuer oder Prüfungen – am besten drei.","Es gibt ein Zauberwesen, einen Zaubergegenstand oder ein sprechendes Tier.","Eine magische Zahl (3 oder 7) spielt eine Rolle.","Am Ende siegt das Gute, das Böse wird bestraft.","Die Figuren sprechen und denken (wörtliche Rede mit richtigen Zeichen).","Ich benutze märchentypische Formulierungen.","Ich erzähle im Präteritum (nur die wörtliche Rede darf im Präsens stehen)."])}
+  <h3>6 · Jetzt schreiben!</h3>
+  <p>In der <b>Probe-Klassenarbeit</b> schreibst du deine Fortsetzung Schritt für Schritt – mit 45-Minuten-Uhr, automatischer Prüfung und Musterlösung.</p>
+  ${pfBurgBtn()}`},
+
+ {id:"spick", em:"📋", t:"Spickzettel & Test", sub:"Alles auf einen Blick", html:()=>`
+  <h2>📋 Spickzettel Deutsch</h2>
+  <div class="pf-spick">
+   <div><b>⏳ Zeitformen</b><br>Präsens: ich lache<br>Präteritum: ich lachte / ich sah<br>Perfekt: ich habe gelacht / bin gelaufen<br>Futur: ich werde lachen</div>
+   <div><b>🔤 Präsens-Endungen</b><br>ich -e · du -st · er -t<br>wir -en · ihr -t · sie -en<br>Vokalwechsel: du sprichst, er liest</div>
+   <div><b>🕰️ Präteritum</b><br>regelmäßig: Stamm + te (spielte)<br>unregelmäßig: Vokal ändert sich (sah, ging, rief, fand)<br>→ für Märchen und Geschichten</div>
+   <div><b>🧩 Perfekt</b><br>haben/sein + Partizip II<br>Bewegung → sein (ist gelaufen)<br>→ beim mündlichen Erzählen</div>
+   <div><b>🚀 Futur</b><br>werden + Grundform<br>ich werde · du wirst · er wird<br>immer zwei Teile!</div>
+   <div><b>💬 Wörtliche Rede</b><br>vorne → <b>:</b> Er rief: „…“<br>hinten → <b>,</b> „…“, rief er.<br>Mitte → <b>, ,</b> „…“, rief er, „…“</div>
+   <div><b>🏰 Märchen fortsetzen</b><ul><li>passt zum Anfang</li><li>3 Abenteuer, Helfer, Zauber</li><li>Gutes siegt, glückliches Ende</li><li>Präteritum + wörtliche Rede</li></ul></div>
+  </div>
+  <div class="row"><button class="btn" onclick="window.print()">🖨️ Spickzettel drucken</button></div>
+  <h2>🏆 Abschlusstest</h2>
+  ${wQuiz([
+   ["Wie heißt das Präteritum von „helfen“ (er …)?",["er half","er helfte","er hat geholfen","er hilft"],"helfen ist unregelmäßig: er half."],
+   ["Wie heißt das Präteritum von „sagen“ (sie …)?",["sie sagte","sie sug","sie sagt","sie hat gesagt"],"sagen ist regelmäßig: sag + te."],
+   ["Welche Form ist Perfekt?",["wir sind geschwommen","wir schwammen","wir schwimmen","wir werden schwimmen"],"sein + Partizip II"],
+   ["„laufen“ bildet das Perfekt mit …",["sein: ich bin gelaufen","haben: ich habe gelaufen","werden: ich werde gelaufen","gar nicht"],"Bewegungsverben → sein"],
+   ["Welcher Satz steht im Futur?",["Ihr werdet die Burg finden.","Ihr findet die Burg.","Ihr fandet die Burg.","Ihr habt die Burg gefunden."],"werden + Grundform"],
+   ["du ___ (lesen) – Präsens",["liest","lest","lesst","las"],"e → ie: du liest"],
+   ["In welcher Zeitform schreibst du die Fortsetzung eines Märchens?",["Präteritum","Präsens","Futur","Perfekt"],"Märchen werden im Präteritum erzählt."],
+   ["Welcher Satz ist richtig?",["„Komm mit“, rief der Fuchs.","„Komm mit.“, rief der Fuchs.","„Komm mit“ rief der Fuchs.","Komm mit, rief der Fuchs."],"Begleitsatz hinten → Komma, der Punkt fällt weg."],
+   ["Welcher Satz ist richtig?",["Die Eule sprach: „Ich helfe dir.“","Die Eule sprach „Ich helfe dir.“","Die Eule sprach, „Ich helfe dir.“","Die Eule sprach: Ich helfe dir."],"Begleitsatz vorne → Doppelpunkt."],
+   ["Welcher Satz ist richtig?",["„Wenn du mir hilfst“, sagte der Prinz, „bekommst du Gold.“","„Wenn du mir hilfst, sagte der Prinz, bekommst du Gold.“","„Wenn du mir hilfst“ sagte der Prinz „bekommst du Gold.“","„Wenn du mir hilfst“, sagte der Prinz. „bekommst du Gold.“"],"Begleitsatz in der Mitte → zwei Kommas."],
+   ["Du setzt „Die verwunschene Burg“ fort. Was ist FALSCH?",["Ich erzähle den Anfang noch einmal nach.","Der Winzling besteht drei Abenteuer.","Das Zauberschwert hilft ihm.","Am Ende ist der Zauber gebrochen."],"Der Anfang steht schon da – du schreibst weiter."],
+   ["Was gehört in einen Bericht über einen Ausflug ins Präsens?",["Dinge, die immer gelten: „Die Erde dreht sich.“","Was am Tag passiert ist","Wann ihr losgefahren seid","Was ihr gesehen habt"],"Allgemeine Tatsachen bleiben im Präsens."]])}`}
+];
+
+lpMore("deutsch", [{id:"deutsch-fit", title:"Deutscharbeit-Trainer: Zeitformen, wörtliche Rede & Märchen", em:"🎯",
+  desc:"Präsens, Präteritum, Perfekt, Futur, wörtliche Rede und „Die verwunschene Burg“ fortsetzen – mit Erklärfilmen, Verb-Maschine und Abschlusstest.",
+  render:pfTrainer({key:"d", title:"🎯 Deutscharbeit-Trainer", lead:"Zeitformen, wörtliche Rede und Märchen fortsetzen – mit Erklärfilmen, einer Verb-Maschine und vielen Übungen.", chapters:PF_D_CH})}], true);
+
+/* „Die verwunschene Burg“ als erste Probe-Klassenarbeit */
+(function(){ const old={...MF_KA}; Object.keys(MF_KA).forEach(k=>delete MF_KA[k]);
+  MF_KA.burg={titel:"Die verwunschene Burg",
+   text:"Es war einmal ein König, der hatte drei Söhne. Die beiden älteren waren groß, stark und schön. Der jüngste aber war klein und schwach, darum riefen ihn alle nur den „Winzling“. Als die Brüder erwachsen waren, reisten die beiden älteren zu ihrem Onkel in ein fernes Land. Danach hörte der König lange nichts mehr von ihnen. Eines Tages kam ein Bote an den Hof und berichtete: „Niemand weiß, was mit Euren Söhnen geschehen ist. Die Burg Eures Bruders ist verschlossen, und die Zugbrücken sind hochgezogen. Keiner geht mehr hinein oder hinaus. Es ist ein unheimlicher Ort.“ Da ließ der König den Winzling rufen und erzählte ihm alles. „Gleich morgen breche ich auf und finde heraus, was mit meinen Brüdern geschehen ist“, sprach der Winzling. Der König antwortete: „Nimm mein schnellstes Pferd. Und damit du nicht schutzlos bist, gebe ich dir mein Schwert. Ein alter, weiser Zauberer hat es mir einst geschenkt.“ So ritt der kleine Königssohn am nächsten Morgen davon. Nach zwei Tagen …",
+   fakten:{wer:"der König, seine drei Söhne (zwei große, starke Brüder und der kleine, schwache „Winzling“), der Onkel, ein Bote",problem:"Die älteren Brüder sind in der Burg des Onkels verschwunden. Die Burg ist verschlossen und unheimlich – sie ist verwunschen.",helfer:"das schnellste Pferd des Königs und ein Schwert von einem alten, weisen Zauberer",ort:"das Schloss des Königs und die Burg des Onkels in einem fernen Land; Zeit: ungenau („Es war einmal“)"},
+   anfang:"Der Winzling reitet mit dem schnellsten Pferd und dem Zauberschwert los, um seine Brüder in der verwunschenen Burg zu finden.",
+   tipps:["Warum ist die Burg verwunschen?","Was ist mit den Brüdern passiert?","Welche Schwierigkeiten muss der Winzling überwinden?","Wer oder was hilft ihm? Das Zauberschwert, eine Fee, ein Zwerg …?","Wie soll das Märchen enden?"],
+   ideen:["ein dunkler Wald mit einer sprechenden Eule","ein Burggraben mit einem Ungeheuer","ein Tor, das sich nur mit einem Zauberwort öffnet","das Rätsel des bösen Zauberers","das Zauberschwert beginnt zu leuchten","die Brüder sind zu Stein verwandelt","ein Zwerg zeigt einen geheimen Gang","der Zauber bricht, die Zugbrücken senken sich"],
+   muster:"Nach zwei Tagen kam der Winzling in einen dunklen Wald. Die Bäume standen so dicht, dass kaum ein Sonnenstrahl hindurchfiel. Plötzlich saß eine große Eule vor ihm auf einem Ast. „Winzling, warum reitest du allein durch diesen finsteren Wald?“, fragte sie. „Ich suche meine Brüder“, antwortete der Winzling. „Sie sind in der Burg meines Onkels verschwunden.“ Die Eule nickte: „Ein böser Zauberer hat die Burg verwunschen. Wer hinein will, muss drei Prüfungen bestehen. Weil du freundlich zu mir bist, helfe ich dir.“\n\nAm Abend erreichte der Winzling den Burggraben. Darin schwamm ein riesiger Fisch mit spitzen Zähnen. Furchtlos zog der Winzling das Zauberschwert. Kaum berührte die Klinge das Wasser, da fror der ganze Graben zu Eis, und er ritt sicher hinüber.\n\nVor dem Tor hing ein schweres, eisernes Schloss. Ob ich das jemals öffnen kann?, dachte der Winzling. Da flog die Eule herbei und ließ einen goldenen Schlüssel in seine Hand fallen. Knarrend öffnete sich das Tor.\n\nIn der großen Halle wartete der Zauberer. Neben ihm standen die beiden Brüder und der Onkel – zu Stein erstarrt. „Wenn du mein Rätsel nicht löst, wirst auch du zu Stein!“, drohte der Zauberer. „Was ist klein und kann doch Großes vollbringen?“ Der Winzling lächelte: „Ein Mensch mit Mut!“ Da schrie der Zauberer vor Wut auf und zerfiel zu Staub.\n\nDa war der Zauber vorbei, und die Brüder und der Onkel erwachten. Die Zugbrücken senkten sich von selbst. Gemeinsam ritten sie heim zum König, der vor Freude weinte. Von nun an nannte niemand den jüngsten Sohn mehr „Winzling“. Und wenn sie nicht gestorben sind, dann leben sie noch heute."};
+  Object.assign(MF_KA, old); })();
 
 
 route();
