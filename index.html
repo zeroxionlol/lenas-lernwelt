@@ -486,6 +486,81 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 .pf-banner .em{font-size:2rem}.pf-banner b{font-family:var(--head);font-size:1.1rem;display:block}
 @media print{.tabs,.crumbs,.pf-nav,.pf-done,header,.row,.pf-prog,.pf-progt{display:none!important}.sheet{box-shadow:none}}
 
+/* ===== Erste Englischarbeit ===== */
+.e1-text{font-size:1.1rem;line-height:2.3;background:#fffdf6;border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.e1-text .pf-in{font-size:1rem;padding:1px 6px;border-width:2px;border-radius:8px;margin:0 2px;max-width:none}
+.e1-sel{font:inherit;font-weight:800;font-size:1rem;border:2px dashed var(--c);border-radius:8px;background:#fff;padding:1px 4px;margin:0 2px;cursor:pointer}
+.e1-sel.ok{border:2px solid #2e9e4f;background:#e3f6e7}.e1-sel.no{border:2px solid #d93a34;background:#fde7e5}
+.e1-sol{display:inline-block;background:#e3f6e7;color:#1c7a39;border-radius:8px;padding:0 7px;font-weight:800;font-size:.9rem;line-height:1.6;margin:0 3px}
+.e1-mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin:10px 0}
+.e1-mist>div{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;line-height:1.5}
+.e1-mist s{color:#c22d27;text-decoration-thickness:2px}.e1-mist b{color:#1c7a39}
+.e1-mist small{display:block;color:var(--muted)}
+.e1-scene{display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;align-items:stretch;margin:8px 0}
+.e1-me{font-size:2.6rem;display:flex;align-items:flex-end;justify-content:center}
+.e1-zone{border:3px dashed var(--line);border-radius:14px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;transition:background .3s,border-color .3s}
+.e1-zone .it{font-size:2.3rem;min-height:2.8rem;letter-spacing:2px}
+.e1-zone small{font-weight:800;color:var(--muted)}
+.e1-zone.hi{border-style:solid;border-color:var(--c);background:var(--soft)}
+.e1-zone.far .it{font-size:1.5rem}
+.e1-sent{font-family:var(--head);font-weight:800;font-size:1.45rem;margin:6px 0}
+.e1-sent .k{color:var(--c);text-decoration:underline;text-underline-offset:4px}
+.e1-forms td:nth-child(2){font-family:var(--head);font-weight:800}
+.e1-build{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.e1-build>div{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.e1-build button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer}
+.e1-build button.on{background:var(--ink);color:#fff}
+.e1-found{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.e1-found span{background:#e3f6e7;border:2px solid #2e9e4f;border-radius:99px;padding:2px 12px;font-weight:800}
+.e1-listen{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:4px 10px;align-items:center;margin-top:8px}
+.e1-listen>div{padding:6px 4px;border-bottom:1px solid var(--line)}
+.e1-listen .h{font-family:var(--head);font-weight:800;color:var(--muted);text-align:center}
+.e1-listen label{display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-weight:700}
+.e1-listen input{width:22px;height:22px;accent-color:var(--c)}
+.e1-listen .ok{background:#e3f6e7}.e1-listen .no{background:#fde7e5}
+.e1-script{background:#fffdf6;border:2px solid var(--line);border-radius:12px;padding:8px 14px;margin-top:8px;line-height:1.6}
+.e1-script b{font-family:var(--head)}
+.e1-read{background:#fffdf6;border:2px solid var(--line);border-left:8px solid var(--c);border-radius:12px;padding:12px 16px;line-height:1.7;font-size:1.06rem}
+.e1-read h4{margin:0 0 4px;font-family:var(--head);font-size:1.15rem}
+.e1-hint{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.e1-hint li{background:#fde7e5;border-radius:10px;padding:6px 10px}
+.e1-hint li.tip{background:#fff5d1}.e1-hint li.good{background:#e3f6e7}
+.e1-sec{border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin:16px 0;background:#fff}
+.e1-sec h3{margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.e1-no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:var(--on);font-family:var(--head);font-weight:900}
+.e1-pts{margin-left:auto;border:2px solid var(--ink);border-radius:10px;padding:1px 10px;font-family:var(--head);font-weight:800;font-size:.95rem;background:#fff;white-space:nowrap}
+.e1-pts.done{background:var(--soft)}
+.e1-ins{margin:2px 0;font-style:italic}
+.e1-de{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+.e1-skill{font-size:.75rem;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+.e1-bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.e1-bank span{border:2px solid var(--ink);border-radius:8px;padding:1px 10px;font-weight:800;background:#fff}
+.e1-lines{display:flex;flex-direction:column;gap:8px}
+.e1-line{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 8px;align-items:center}
+.e1-line .q{font-weight:700}
+.e1-line .a{grid-column:2}
+.e1-line .pf-in{width:100%;max-width:none}
+.e1-head{display:flex;flex-wrap:wrap;gap:6px 18px;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;background:#fff;font-weight:700}
+.e1-head span b{font-family:var(--head)}
+.e1-res{border:3px solid var(--c);border-radius:16px;padding:14px 16px;background:var(--soft);margin-top:14px}
+.e1-grade{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.e1-grade .n{font-family:var(--head);font-weight:900;font-size:3rem;line-height:1;width:84px;height:84px;border-radius:50%;background:#fff;border:4px solid var(--c);display:grid;place-items:center}
+.e1-bars{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.e1-bar{display:grid;grid-template-columns:minmax(0,190px) 1fr 70px;gap:8px;align-items:center;font-weight:700;font-size:.92rem}
+.e1-bar i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.e1-bar i b{display:block;height:100%;background:#2e9e4f}
+.e1-bar i b.m{background:#f7bd00}.e1-bar i b.l{background:#d93a34}
+.e1-bar button{font:inherit;font-size:.8rem;font-weight:800;border:2px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer;padding:0 6px}
+.e1-hist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.e1-hist span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:700;font-size:.9rem}
+.e1-check{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.e1-check label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-weight:600}
+.e1-check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--c)}
+.e1-locked .pf-in,.e1-locked .e1-sel{pointer-events:none}
+@media(max-width:600px){.e1-scene{grid-template-columns:40px 1fr 1fr}.e1-me{font-size:2rem}.e1-zone .it{font-size:1.8rem}.e1-bar{grid-template-columns:minmax(0,1fr) 70px}.e1-bar i{grid-column:1/-1;grid-row:2}.e1-build{grid-template-columns:1fr}}
+@media print{.e1-sec{break-inside:avoid}}
+@media(max-width:600px){.e1-listen{grid-template-columns:minmax(0,1fr) 62px 62px}.e1-listen .h{font-size:.8rem}}
+
 </style>
 </head>
 <body>
@@ -549,6 +624,12 @@ function route(){
   const s = SUBJECTS.find(x=>x.id===sid);
   setTheme(s); renderTabs(s?s.id:null);
   if(!s) return renderHome();
+  if(s.direct && !tid){
+    page.innerHTML = `<div class="sheet">${s.pill?`<span class="pill">${s.pill}</span>`:""}<div id="topic"></div></div>`;
+    const off1 = s.direct($("#topic")) || null, off2 = lpQueue.length ? lpRun($("#topic")) : null;
+    cleanup = (off1||off2) ? ()=>{ if(off1) off1(); if(off2) off2(); } : null;
+    window.scrollTo(0,0); return;
+  }
   const t = s.topics.find(x=>x.id===tid);
   if(!t) return renderSubject(s);
   page.innerHTML = `<div class="sheet"><div class="crumbs"><a href="#/${s.id}">← ${s.icon} ${s.name}</a> › ${esc(t.title)}</div><div id="topic"></div></div>`;
@@ -560,8 +641,9 @@ function renderHome(){
   page.innerHTML = `<div class="sheet"><h1>Hallo Lena! 👋</h1>
   <p class="lead">Hier findest du für jedes Fach ein eigenes Heft. Such dir eins aus und leg los.</p>
   <div class="pf-banner"><a href="#/deutsch/deutsch-fit" style="--tc:#2a6fdb"><span class="em">🎯</span><span><b>Deutscharbeit-Trainer</b>Zeitformen, wörtliche Rede, Märchen fortsetzen</span></a>
-   <a href="#/mathe/mathe-fit" style="--tc:#f7bd00"><span class="em">🎯</span><span><b>Mathearbeit-Trainer</b>Größen, Zeit, Zahlen und Geodreieck</span></a></div>
-  <div class="hefte">${SUBJECTS.map(s=>`<a class="heft" style="--tc:${s.c};--to:${s.on}" href="#/${s.id}">
+   <a href="#/mathe/mathe-fit" style="--tc:#f7bd00"><span class="em">🎯</span><span><b>Mathearbeit-Trainer</b>Größen, Zeit, Zahlen und Geodreieck</span></a>
+   <a href="#/englischarbeit" style="--tc:#5b2d9e"><span class="em">📝</span><span><b>Erste Englischarbeit</b>have got, a/an, can, Regeln, this/that – mit Übungsklausur</span></a></div>
+  <div class="hefte">${SUBJECTS.filter(s=>!s.direct).map(s=>`<a class="heft" style="--tc:${s.c};--to:${s.on}" href="#/${s.id}">
     <span class="etikett">${s.name}<small>${s.topics.length? s.topics.length+(s.topics.length===1?" Thema":" Themen") : "bald mehr"}</small></span>
     <span class="icon">${s.icon}</span></a>`).join("")}</div></div>`;
 }
@@ -569,7 +651,7 @@ function renderSubject(s){
   page.innerHTML = `<div class="sheet"><span class="pill">5. Klasse</span><h1 style="margin-top:8px">${s.icon} ${s.name}</h1>
   ${s.intro?`<p class="lead">${s.intro}</p>`:""}
   ${s.topics.length ? `<p style="font-weight:700;margin-top:1.2em">Wähle ein Thema:</p><div class="topics">${s.topics.map(t=>
-    `<a class="topic" href="#/${s.id}/${t.id}"><div class="em">${t.em}</div><h3>${esc(t.title)}</h3><div>${esc(t.desc)}</div></a>`).join("")}</div>`
+    `<a class="topic" href="${t.href||`#/${s.id}/${t.id}`}"><div class="em">${t.em}</div><h3>${esc(t.title)}</h3><div>${esc(t.desc)}</div></a>`).join("")}</div>`
    : `<div class="empty"><div style="font-size:2.4rem">📒</div><b>Dieses Heft ist noch leer.</b><br>Hier kommen bald Themen dazu.</div>`}
   ${s.plan?`<details class="lp-plan"><summary>📋 Das steht für Klasse 5 und 6 im Lehrplan (NRW)</summary><ul>${s.plan.map(p=>`<li>${p}</li>`).join("")}</ul></details>`:""}
   </div>`;
@@ -8325,6 +8407,801 @@ lpMore("deutsch", [{id:"deutsch-fit", title:"Deutscharbeit-Trainer: Zeitformen, 
    ideen:["ein dunkler Wald mit einer sprechenden Eule","ein Burggraben mit einem Ungeheuer","ein Tor, das sich nur mit einem Zauberwort öffnet","das Rätsel des bösen Zauberers","das Zauberschwert beginnt zu leuchten","die Brüder sind zu Stein verwandelt","ein Zwerg zeigt einen geheimen Gang","der Zauber bricht, die Zugbrücken senken sich"],
    muster:"Nach zwei Tagen kam der Winzling in einen dunklen Wald. Die Bäume standen so dicht, dass kaum ein Sonnenstrahl hindurchfiel. Plötzlich saß eine große Eule vor ihm auf einem Ast. „Winzling, warum reitest du allein durch diesen finsteren Wald?“, fragte sie. „Ich suche meine Brüder“, antwortete der Winzling. „Sie sind in der Burg meines Onkels verschwunden.“ Die Eule nickte: „Ein böser Zauberer hat die Burg verwunschen. Wer hinein will, muss drei Prüfungen bestehen. Weil du freundlich zu mir bist, helfe ich dir.“\n\nAm Abend erreichte der Winzling den Burggraben. Darin schwamm ein riesiger Fisch mit spitzen Zähnen. Furchtlos zog der Winzling das Zauberschwert. Kaum berührte die Klinge das Wasser, da fror der ganze Graben zu Eis, und er ritt sicher hinüber.\n\nVor dem Tor hing ein schweres, eisernes Schloss. Ob ich das jemals öffnen kann?, dachte der Winzling. Da flog die Eule herbei und ließ einen goldenen Schlüssel in seine Hand fallen. Knarrend öffnete sich das Tor.\n\nIn der großen Halle wartete der Zauberer. Neben ihm standen die beiden Brüder und der Onkel – zu Stein erstarrt. „Wenn du mein Rätsel nicht löst, wirst auch du zu Stein!“, drohte der Zauberer. „Was ist klein und kann doch Großes vollbringen?“ Der Winzling lächelte: „Ein Mensch mit Mut!“ Da schrie der Zauberer vor Wut auf und zerfiel zu Staub.\n\nDa war der Zauber vorbei, und die Brüder und der Onkel erwachten. Die Zugbrücken senkten sich von selbst. Gemeinsam ritten sie heim zum König, der vor Freude weinte. Von nun an nannte niemand den jüngsten Sohn mehr „Winzling“. Und wenn sie nicht gestorben sind, dann leben sie noch heute."};
   Object.assign(MF_KA, old); })();
+
+
+/* =====================================================================
+   ENGLISCH · ERSTE ENGLISCHARBEIT (Green Line 1, Unit 2 „I'm new at TTS“)
+   eigener Reiter „Erste Englischarbeit“ – Training, Übungsklausur, Spickzettel
+   ===================================================================== */
+/* ---------- Antworten vergleichen ---------- */
+function e1N(s, loose){
+  let t=String(s==null?"":s).toLowerCase().replace(/[’‘´`]/g,"'").replace(/[“”„]/g,'"').replace(/ /g," ").replace(/\s+/g," ").trim();
+  if(loose){ t=t.replace(/\bcan't\b/g,"cannot").replace(/\bcan not\b/g,"cannot").replace(/\bwon't\b/g,"will not").replace(/n't\b/g," not")
+    .replace(/'ve\b/g," have").replace(/'m\b/g," am").replace(/'re\b/g," are")
+    .replace(/\b(he|she|it|that|there|what|who|where|everyone)'s got\b/g,"$1 has got").replace(/\b(he|she|it|that|there|what|who|where)'s\b/g,"$1 is"); }
+  return t.replace(/\s*([,.!?;:])\s*/g,"$1 ").replace(/,/g,"").replace(/\s+/g," ").trim().replace(/[.!?]+$/,"").trim();
+}
+const e1Imp=v=>e1N(v,true).replace(/^please /,"").replace(/ please$/,"");
+const e1Is=(alts,v,o={})=> String(v).trim()!=="" && alts.some(a=> o.imp ? e1Imp(a)===e1Imp(v) : e1N(a,o.loose)===e1N(v,o.loose));
+/* Aufgabe für pfDrill: ganze Sätze oder Kurzantworten */
+const e1T=(q,alts,e,o={})=>Object.assign({q, a:v=>e1Is(alts,v,o), s:alts[0], e, wide:true, ph:""}, o);
+const e1S=(q,alts,e,o={})=>e1T(q,alts,e,Object.assign({wide:false,w:"10em"},o));
+
+/* ---------- Vorlesen mit zwei Stimmen (Hörverstehen) ---------- */
+function e1Speak(lines, opt={}){
+  try{
+    speechSynthesis.cancel();
+    const all=speechSynthesis.getVoices(), gb=all.filter(v=>/^en[-_]GB/i.test(v.lang)), en=gb.length?gb:all.filter(v=>/^en/i.test(v.lang));
+    const roles=opt.roles||{};
+    lines.forEach(([who,t],i)=>{ const u=new SpeechSynthesisUtterance(t), r=roles[who]||0; u.lang="en-GB"; u.rate=opt.rate||.82;
+      if(en.length>1) u.voice=en[r%en.length]; u.pitch=r?1.3:.92;
+      if(i===lines.length-1 && opt.end) u.onend=opt.end; speechSynthesis.speak(u); });
+    return true;
+  }catch(e){ return false; }
+}
+try{ speechSynthesis.getVoices(); }catch(e){}
+
+/* ---------- Text-Check für Schreibaufgaben ---------- */
+function e1Check(txt){
+  const out=[], t=" "+String(txt).replace(/\s+/g," ")+" ", seen=new Set();
+  const add=(m,tip)=>{ if(!seen.has(m)){ seen.add(m); out.push({t:m,tip:!!tip}); } };
+  const each=(re,f,tip)=>{ let m; const r=new RegExp(re.source, re.flags.includes("g")?re.flags:re.flags+"g"); while((m=r.exec(t))) add(f(m),tip); };
+  each(/\b(dont|cant|havent|hasnt|isnt|arent|doesnt|didnt|wont)\b/i, m=>`„${m[1]}“ → Apostroph fehlt: <b>${m[1].replace(/nt$/i,"n't")}</b>`);
+  each(/\bpleas\b/i, ()=>"„pleas“ → <b>please</b> (mit e am Ende)");
+  each(/\bquiete\b/i, ()=>"„quiete“ → <b>quiet</b>");
+  each(/\b(he|she|it)'?se\b/i, m=>`„${m[0]}“ → <b>${m[1]}'s</b> (ohne e)`);
+  each(/\b(he|she|it|everyone|(?:my|our|the|your|his|her) (?:mum|dad|sister|brother|friend|teacher|tutor|school|room|class|dog|cat|cafeteria))\s+have\s+got\b/i, m=>`„${m[0]}“ → <b>${m[1]} has got</b> (he/she/it → has)`);
+  each(/\b(I|you|we|they)\s+has\s+got\b/i, m=>`„${m[0]}“ → <b>${m[1]} have got</b>`);
+  each(/\b(has|have)\s+got\s+not\b/i, m=>`„${m[0]}“ → <b>${m[1]}n't got</b>`);
+  each(/\b(haven't|hasn't|have not|has not)\s+(?!got\b)([a-z]+)/i, m=>`„${m[0]}“ → <b>got</b> fehlt: ${m[1]} got ${m[2]}`);
+  each(/(?:^ |[.!?] )have (he|she|it)\b/i, m=>`„${m[0].replace(/^[ .!?]+/,"")}“ → bei he/she/it fragst du mit <b>Has</b>: Has ${m[1]} got …?`);
+  each(/\b(yes|no), (i|you|we|they|he|she|it) (have|has|haven't|hasn't|can|can't) got\b/i, m=>`„${m[0]}“ → Kurzantwort <b>ohne got</b>: ${m[1]}, ${m[2]} ${m[3]}.`);
+  each(/\b(this|that)\s+([a-z]{3,}s)\b/i, m=>{ return /^(is|was|has|his|this|bus|class|glass|dress|does|yes|always|its|us|miss|boss|chess|maths|less|guess|pass)$/i.test(m[2]) ? null : `„${m[0]}“ → Mehrzahl? Dann <b>${/^this$/i.test(m[1])?"these":"those"} ${m[2]}</b>`; });
+  each(/\b(these|those)\s+(is)\b/i, m=>`„${m[0]}“ → <b>${m[1]} are</b>`);
+  each(/\ba\s+((?:[aeio])[a-z]*)\b/i, m=>`„${m[0]}“ → <b>an ${m[1]}</b> (Vokal-Laut)`);
+  each(/\ban\s+((?:[bcdfgjklmnpqrstvwxyz])[a-z]*)\b/i, m=>`„${m[0]}“ → <b>a ${m[1]}</b> (Konsonanten-Laut)`);
+  each(/\bcan not\b/i, ()=>"„can not“ → <b>can't</b> (oder cannot – zusammen)");
+  each(/\bcans\b/i, ()=>"„cans“ → <b>can</b> hat nie ein s");
+  each(/\bcan to\b/i, ()=>"„can to“ → nach can kommt die Grundform <b>ohne to</b>");
+  each(/\b(don't|do not) to\b/i, m=>`„${m[0]}“ → <b>Don't + Grundform</b> ohne to`);
+  each(/\bthere(?:'s| is)\s+(two|three|four|five|six|many|lots|some)\b/i, m=>`„${m[0]}“ → mehrere Dinge: <b>There are ${m[1]}</b>`);
+  each(/\bthere are\s+(a|an|one)\b/i, m=>`„${m[0]}“ → ein Ding: <b>There's ${m[1]}</b>`);
+  each(/\bon my wall is\b/i, ()=>"„On my wall is …“ → besser: <b>There's a … on my wall.</b>");
+  each(/(?:^| )i(?=[ ',.!?])/, ()=>"„i“ → <b>I</b> (ich) schreibst du immer groß");
+  each(/\b(I|we|you|they) have (a|an|two|three|no|my|lots)\b/i, m=>`„${m[0]}“ – richtig, aber in dieser Unit klingt <b>${m[1][0].toUpperCase()+m[1].slice(1)}'ve got ${m[2]}</b> besser.`, true);
+  const sents=(String(txt).replace(/\s+/g," ").trim().match(/[^.!?]+[.!?]*/g)||[]).map(s=>s.trim()).filter(s=>s.length>1);
+  sents.forEach(s=>{ if(/^[a-zäöü]/.test(s)) add(`„${esc(s.slice(0,22))}…“ → Satzanfang <b>groß</b> schreiben`); });
+  const last=String(txt).trim(); if(last && !/[.!?]["“”')]*$/.test(last)) add("Am Ende fehlt ein Satzzeichen (<b>.</b> <b>!</b> oder <b>?</b>)");
+  return {n:sents.length, hints:out.filter(h=>h.t)};
+}
+function e1CheckHTML(r, need){
+  const errs=r.hints.filter(h=>!h.tip);
+  return `<ul class="e1-hint">${r.n>=need?`<li class="good">✅ ${r.n} Sätze – genug!</li>`:`<li class="tip">✏️ ${r.n} von ${need} Sätzen – schreib noch ${need-r.n} dazu.</li>`}
+    ${r.hints.map(h=>`<li class="${h.tip?"tip":""}">${h.tip?"💡":"🔎"} ${h.t}</li>`).join("")}
+    ${!errs.length && r.n?`<li class="good">👍 Der Check findet keine typischen Fehler. Lies trotzdem noch einmal selbst – Wort für Wort.</li>`:""}</ul>`;
+}
+/* Schreibfeld mit Speicher, Text-Check und Beispiel */
+function e1Write(key, ph, need, muster, rows){
+  return wBox(`<textarea class="pf-ta" rows="${rows||7}" placeholder="${esc(ph)}" spellcheck="false" autocapitalize="sentences"></textarea>
+    <div class="row" style="margin-top:6px"><button class="btn primary" data-chk>🔍 Text prüfen</button>${muster?`<button class="btn" data-mus>Beispieltext ansehen</button>`:""}<small style="color:var(--muted)" data-wc></small></div>
+    <div data-res></div><div data-out></div>`, box=>{
+    const ta=$("textarea",box); ta.value=pfGet("w-"+key,"");
+    const wc=()=>{ const n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0; $("[data-wc]",box).textContent=`${n} Wörter · wird gespeichert`; }; wc();
+    ta.addEventListener("input",()=>{ pfSet("w-"+key,ta.value); wc(); });
+    box.addEventListener("click",e=>{
+      if(e.target.closest("[data-chk]")) $("[data-res]",box).innerHTML = ta.value.trim() ? e1CheckHTML(e1Check(ta.value),need) : `<p class="fb no">Schreib zuerst ein paar Sätze. 🙂</p>`;
+      if(e.target.closest("[data-mus]")){ const o=$("[data-out]",box); o.innerHTML=o.innerHTML?"":`<div class="note">${muster}</div>`; } });
+  }, "card pf-card");
+}
+
+/* ---------- Hörverstehen: at home or at school? ---------- */
+const E1_HOER=[
+ {name:"Mia", roles:{Mum:0,Mia:1}, items:["schoolbag","pencil case","planner","phone","exercise book","English book"], sol:[0,1,0,1,0,1], lines:[
+  ["Mum","Mia, it's eight o'clock! Have you got your schoolbag?"],["Mia","Yes, Mum. My schoolbag is here in the kitchen."],
+  ["Mum","And your pencil case?"],["Mia","Oh no! My pencil case is at school. It's in my classroom."],
+  ["Mum","What about your planner?"],["Mia","My planner? It's here in my schoolbag."],
+  ["Mum","And where's your phone?"],["Mia","I think my phone is at school too. It's in the computer room."],
+  ["Mum","Oh, Mia! Have you got your exercise book for maths?"],["Mia","Yes, it's here on the table."],
+  ["Mum","And your English book?"],["Mia","My English book is at school. Mr Brown has got it."],["Mum","Oh dear!"]]},
+ {name:"Tom", roles:{Dad:0,Tom:1}, items:["schoolbag","ruler","rubber","planner","pencil case","lucky charm"], sol:[1,0,1,0,0,1], lines:[
+  ["Dad","Tom, where's your schoolbag?"],["Tom","Oh, my schoolbag is at school, Dad. It's under my table in the classroom."],
+  ["Dad","What? And your ruler?"],["Tom","My ruler is here, in my room."],
+  ["Dad","Have you got your rubber?"],["Tom","No, I haven't. My rubber is at school. Holly has got it."],
+  ["Dad","And your planner?"],["Tom","My planner is here in the kitchen, next to the fridge."],
+  ["Dad","What about your pencil case?"],["Tom","It's here too – on the sofa."],
+  ["Dad","And your lucky charm? You've got a test today!"],["Tom","My lucky charm? Oh no! It's at school – in the cafeteria!"]]}
+];
+function e1HoerBox(h, o={}){
+  const id=o.id||lpId();
+  return `<div class="row"><button type="button" class="btn primary" data-play>▶ Hörtext abspielen</button><button type="button" class="btn" data-slow>🐢 langsamer</button><span data-cnt style="font-weight:700;color:var(--muted)"></span></div>
+   <div class="e1-listen"><div class="h" style="text-align:left">Where is ${h.name}'s …</div><div class="h">at home 🏠</div><div class="h">at school 🏫</div>
+   ${h.items.map((it,i)=>`<div data-row="${i}">${i+1}. ${h.her?"her":"his"} ${it}?</div>
+     <div data-row="${i}"><label><input type="radio" name="${id}-${i}" value="0" ${o.exam?`data-g="${o.base+i}"`:""} aria-label="${it} at home"></label></div>
+     <div data-row="${i}"><label><input type="radio" name="${id}-${i}" value="1" ${o.exam?`data-g="${o.base+i}"`:""} aria-label="${it} at school"></label></div>`).join("")}</div>`;
+}
+function e1HoerWire(box, h, plays){
+  let n=0, slow=false; const cnt=$("[data-cnt]",box);
+  box.addEventListener("click",e=>{
+    if(e.target.closest("[data-slow]")){ slow=!slow; e.target.closest("[data-slow]").classList.toggle("on",slow); }
+    if(e.target.closest("[data-play]")){ n++; const ok=e1Speak(h.lines,{roles:h.roles, rate:slow?.65:.82});
+      cnt.textContent = ok ? `${n}. Mal gehört${plays&&n>=plays?" – in der Arbeit hörst du den Text meist zweimal.":""}` : "Dein Gerät kann leider nicht vorlesen – nimm „Hörtext zeigen“."; }
+  });
+}
+const e1Script=h=>`<div class="e1-script">${h.lines.map(l=>`<b>${l[0]}:</b> ${l[1]}`).join("<br>")}</div>`;
+
+/* ---------- Erklärfilme ---------- */
+AN.e1An=(()=>{
+  const box=(x,lab,col,bg)=>`<rect x="${x}" y="44" width="320" height="222" rx="16" fill="${bg}" stroke="${col}" stroke-width="3"/><text x="${x+160}" y="32" text-anchor="middle" font-weight="900" font-size="28" fill="${col}">${lab}</text>`;
+  const w=(x,y,art,first,rest,s,warn)=>`<g data-s="${s}" data-fx="pop"><text x="${x}" y="${y}" font-weight="800" font-size="22">${art} <tspan fill="#d93a34">${first}</tspan>${rest}${warn?` <tspan font-size="16" fill="#8a5a00">⚠️ „ju…“</tspan>`:""}</text></g>`;
+  const s=box(20,"a","#2a6fdb","#e8f0fd")+box(380,"an","#7b4bc4","#f0e9fb")
+   +w(45,84,"a","r","uler",1)+w(45,116,"a","p","en",1)+w(45,148,"a","q","uestion",1)+w(45,180,"a","r","ed pen",3)+w(45,212,"a","b","ig idea",3)+w(45,248,"a","u","niform",4,true)
+   +w(405,84,"an","e","xercise",2)+w(405,116,"an","i","dea",2)+w(405,148,"an","i","nterview",2)+w(405,180,"an","E","nglish book",2)+w(405,212,"an","o","range pen",3)+w(405,248,"an","o","ld pen",3);
+  return {title:"a oder an?", vb:"0 0 720 278", label:"Animation: Wörter werden in die Kästen a und an sortiert – entscheidend ist der erste Laut", svg:s, steps:[
+   {c:"a oder an? Das entscheidet der <b>erste Laut</b> des Wortes, das <b>direkt dahinter</b> steht.",d:3000},
+   {c:"Fängt das Wort mit einem <b>Konsonanten-Laut</b> an (r, p, q, b …), nimmst du <b>a</b>: a ruler, a pen, a question.",d:4200},
+   {c:"Fängt es mit einem <b>Vokal-Laut</b> an (a, e, i, o, u), nimmst du <b>an</b>: an exercise, an idea, an English book. So spricht es sich leichter.",d:4600},
+   {c:"Es zählt immer das Wort <b>direkt danach</b> – auch ein Adjektiv: an <b>o</b>range pen, an <b>o</b>ld pen, aber a <b>r</b>ed pen, a <b>b</b>ig idea.",d:4800},
+   {c:"Falle: <b>uniform</b> spricht man „<b>ju</b>niform“ – das klingt wie ein j. Darum heißt es <b>a uniform</b>. Es zählt der Laut, nicht der Buchstabe!",d:5000}]};
+})();
+
+AN.e1Have=(()=>{
+  const cw=15.6, F=`${anM} font-size="26"`;
+  const card=(x,s,head,form,col,bg,ex)=>`<g data-s="${s}" data-fx="up"><rect x="${x}" y="12" width="330" height="118" rx="16" fill="${bg}" stroke="${col}" stroke-width="3"/>
+    <text x="${x+165}" y="44" text-anchor="middle" font-weight="800" font-size="20">${head}</text>
+    <text x="${x+165}" y="84" text-anchor="middle" font-weight="900" font-size="32" fill="${col}">${form}</text>
+    <text x="${x+165}" y="114" text-anchor="middle" font-size="17" fill="#3d4657">${ex}</text></g>`;
+  const row=(y,a,b,c,col)=>`<text x="40" y="${y}" font-size="19" font-weight="700">${a} <tspan fill="#5d6475">→</tspan> ${b} <tspan fill="#5d6475">→</tspan> <tspan font-weight="900" fill="${col}">${c}</tspan></text>`;
+  const strike=(x0,y,a,b)=>`<line x1="${x0+a*cw}" y1="${y-9}" x2="${x0+b*cw}" y2="${y-9}" stroke="#d93a34" stroke-width="3"/>`;
+  const s=card(20,0,"I · you · we · they","have got","#2a6fdb","#e8f0fd","I have got a pen. ✏️")+card(370,1,"he · she · it","has got","#7b4bc4","#f0e9fb","She has got a dog. 🐶")
+   +`<g data-o="2" data-fx="up">${row(168,"Holly","she","has got","#7b4bc4")}${row(198,"Mr Swindon","he","has got","#7b4bc4")}${row(228,"my school","it","has got","#7b4bc4")}${row(258,"Luke and Dave","they","have got","#2a6fdb")}${row(288,"everyone (jeder)","wie he/she","has got ⚠️","#7b4bc4")}</g>
+    <g data-o="3-4" data-fx="left"><text x="40" y="180" ${F}>I <tspan fill="#d93a34">ha</tspan>ve got</text>${strike(40,180,2,4)}<text x="245" y="180" font-size="26">➜</text><text x="300" y="180" ${F}>I<tspan fill="#2a6fdb">'ve</tspan> got</text>
+     <text x="40" y="226" ${F}>she <tspan fill="#d93a34">ha</tspan>s got</text>${strike(40,226,4,6)}<text x="245" y="226" font-size="26">➜</text><text x="300" y="226" ${F}>she<tspan fill="#7b4bc4">'s</tspan> got</text>
+     <text x="520" y="226" font-size="17" fill="#c22d27" font-weight="800">nicht: she'se ✗</text></g>
+    <g data-o="4" data-fx="up"><text x="40" y="276" font-size="18" font-weight="700">'s + <tspan font-weight="900">got</tspan> = <tspan fill="#7b4bc4" font-weight="900">has</tspan>: She's got a dog. 🐶</text>
+     <text x="400" y="276" font-size="18" font-weight="700">'s ohne got = <tspan fill="#1c7a39" font-weight="900">is</tspan>: She's nice. 😊</text></g>`;
+  return {title:"have got oder has got?", vb:"0 0 720 300", label:"Animation: have got für I, you, we, they und has got für he, she, it – mit Kurzformen", svg:s, steps:[
+   {c:"Bei <b>I, you, we, they</b> heißt es <b>have got</b>: I have got a pen.",d:3400},
+   {c:"Bei <b>he, she, it</b> heißt es <b>has got</b>: She has got a dog. Wie im Deutschen: er/sie/es <b>hat</b>.",d:4000},
+   {c:"Namen und Dinge ersetzt du im Kopf durch he, she, it oder they: Holly = she → <b>has got</b>. Luke and Dave = they → <b>have got</b>. Achtung: <b>everyone</b> (jeder) → <b>has got</b>!",d:6200},
+   {c:"<b>Kurzform:</b> „ha“ fällt weg, dafür kommt ein Apostroph: I<b>'ve</b> got, she<b>'s</b> got. Kein e dazu – he's, nicht he'se!",d:5200},
+   {c:"<b>'s</b> kann „is“ oder „has“ sein. Steht <b>got</b> dahinter, ist es <b>has</b>: She's got a dog. Ohne got ist es is: She's nice.",d:5200}]};
+})();
+
+AN.e1Frage=(()=>{
+  const cw=14.4, x0=60, F=`${anM} font-size="24"`, red="#c22d27", lil="#7b4bc4";
+  const L=(y,o,html)=>`<g data-o="${o}" data-fx="left"><text x="${x0}" y="${y}" ${F}>${html}</text></g>`;
+  const s=`<defs><marker id="e1ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${red}"/></marker></defs>`
+   +L(48,"0-3",`Holly <tspan fill="${lil}">has</tspan> got a lucky charm.`)
+   +L(108,"1-3",`Holly <tspan fill="${lil}">has</tspan><tspan fill="${red}">n't</tspan> got a lucky charm.`)
+   +L(168,"2-3",`<tspan fill="${red}">Has</tspan> Holly got a lucky charm?`)
+   +`<g data-o="2-3"><path d="M${x0+7.5*cw} 58 C ${x0+7.5*cw} 78, 18 66, 18 108 S ${x0+1.5*cw} 128, ${x0+1.5*cw} 146" fill="none" stroke="${red}" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#e1ar)"/></g>`
+   +`<g data-o="3" data-fx="up"><text x="${x0}" y="228" font-size="22" font-weight="800">✅ Yes, she <tspan fill="${lil}">has</tspan>.   ❌ No, she <tspan fill="${lil}">hasn't</tspan>.</text><text x="${x0}" y="252" font-size="16" fill="${red}" font-weight="800">Kurzantwort: ohne got!</text></g>`
+   +L(48,"4",`They <tspan fill="#2a6fdb">have</tspan> got a dog.`)+L(108,"4",`They <tspan fill="#2a6fdb">have</tspan><tspan fill="${red}">n't</tspan> got a cat.`)+L(168,"4",`<tspan fill="${red}">Have</tspan> they got a dog?`)
+   +`<g data-o="4" data-fx="up"><text x="${x0}" y="228" font-size="22" font-weight="800">✅ Yes, they <tspan fill="#2a6fdb">have</tspan>.   ❌ No, they <tspan fill="#2a6fdb">haven't</tspan>.</text></g>`;
+  return {title:"Verneinung, Frage und Kurzantwort", vb:"0 0 640 262", label:"Animation: Aus einem Aussagesatz mit has got werden Verneinung, Frage und Kurzantworten", svg:s, steps:[
+   {c:"Ein ganz normaler Satz: <b>Holly has got a lucky charm.</b>",d:3000},
+   {c:"<b>Verneinung:</b> not kommt hinter has → has not → <b>hasn't</b> got. Das <b>got</b> bleibt!",d:4400},
+   {c:"<b>Frage:</b> has springt nach <b>vorne</b>: <b>Has</b> Holly got a lucky charm? Reihenfolge: Has/Have – Person – got – …?",d:5000},
+   {c:"<b>Kurzantwort:</b> Yes, she <b>has</b>. / No, she <b>hasn't</b>. <b>Ohne got!</b> Und aus Holly wird she.",d:5000},
+   {c:"Bei I, you, we, they genauso – nur mit <b>have</b>: Have they got a dog? – Yes, they have. / No, they haven't.",d:5200}]};
+})();
+
+AN.e1This=(()=>{
+  const lab=(x,y,t,s)=>`<g data-s="${s}" data-fx="pop"><text x="${x}" y="${y}" font-weight="900" font-size="21" fill="#7b4bc4">${t}</text></g>`;
+  const s=`<text x="8" y="200" font-size="58">🙋‍♀️</text>
+   <rect x="84" y="16" width="262" height="226" rx="16" fill="#f0e9fb" stroke="#7b4bc4" stroke-width="3"/>
+   <rect x="420" y="16" width="290" height="226" rx="16" fill="#eef1f6" stroke="#9aa5bb" stroke-width="3" stroke-dasharray="8 6"/>
+   <text x="383" y="140" text-anchor="middle" font-size="22">👉</text>
+   <text x="215" y="266" text-anchor="middle" font-weight="800" font-size="17">here · hier (nah)</text>
+   <text x="565" y="266" text-anchor="middle" font-weight="800" font-size="17">over there · dort (weit weg)</text>
+   <g data-s="1" data-fx="pop"><text x="100" y="98" font-size="46">📕</text></g>${lab(160,90,"this book",1)}
+   <g data-s="2" data-fx="pop"><text x="94" y="194" font-size="25">📕📕📕</text></g>${lab(192,190,"these books",2)}
+   <g data-s="3" data-fx="pop"><text x="440" y="96" font-size="34">📗</text></g>${lab(490,90,"that book",3)}
+   <g data-s="4" data-fx="pop"><text x="434" y="192" font-size="22">📗📗📗</text></g>${lab(530,190,"those books",4)}
+   <g data-s="5" data-fx="up"><rect x="84" y="276" width="626" height="38" rx="10" fill="#fff5d1" stroke="#f7bd00" stroke-width="2"/>
+    <text x="397" y="302" text-anchor="middle" font-size="18" font-weight="800">th<tspan fill="#c22d27">i</tspan>s · th<tspan fill="#c22d27">e</tspan>se → h<tspan fill="#c22d27">ie</tspan>r   ·   th<tspan fill="#c22d27">a</tspan>t → d<tspan fill="#c22d27">a</tspan>   ·   th<tspan fill="#c22d27">o</tspan>se → d<tspan fill="#c22d27">o</tspan>rt</text></g>`;
+  return {title:"this, that, these, those", vb:"0 0 720 322", label:"Animation: nahe und weit entfernte Bücher, einzeln und in der Mehrzahl, mit this, these, that und those", svg:s, steps:[
+   {c:"Zwei Fragen: Ist das Ding <b>nah bei dir</b> (here) oder <b>weit weg</b> (over there)? Und ist es <b>eins</b> oder sind es <b>viele</b>?",d:4200},
+   {c:"Eins und nah: <b>this</b> book – dieses Buch hier.",d:3000},
+   {c:"Viele und nah: <b>these</b> books – diese Bücher hier.",d:3200},
+   {c:"Eins und weit weg: <b>that</b> book – das Buch da drüben.",d:3200},
+   {c:"Viele und weit weg: <b>those</b> books – die Bücher dort drüben.",d:3400},
+   {c:"Merktrick: th<b>i</b>s und th<b>e</b>se → h<b>ie</b>r. th<b>a</b>t → d<b>a</b>. th<b>o</b>se → d<b>o</b>rt.",d:5200}]};
+})();
+
+AN.e1Imp=(()=>{
+  const sign=(cx,ring,em,slash)=>`<circle cx="${cx}" cy="78" r="56" fill="#fff" stroke="${ring}" stroke-width="10"/><text x="${cx}" y="98" text-anchor="middle" font-size="52">${em}</text>${slash?`<line x1="${cx-38}" y1="40" x2="${cx+38}" y2="116" stroke="${ring}" stroke-width="10" stroke-linecap="round"/>`:""}`;
+  const t=(x,y,a,b)=>`<text x="${x}" y="${y}" text-anchor="middle" font-weight="900" font-size="22">${a}</text><text x="${x}" y="${y+26}" text-anchor="middle" font-weight="700" font-size="16" fill="#3d4657">${b}</text>`;
+  const s=`<g data-s="0" data-fx="pop">${sign(120,"#2e9e4f","🪑")}${t(120,170,"Sit down!","Listen! · Look!")}</g>
+   <g data-s="1" data-fx="pop">${sign(360,"#d93a34","🏃",true)}${t(360,170,"Don't run!","Don't shout!")}</g>
+   <g data-s="2" data-fx="pop">${sign(600,"#2a6fdb","🤫")}${t(600,170,"Be quiet, please.","Please sit down.")}</g>
+   <g data-o="3" data-fx="up"><text x="360" y="246" text-anchor="middle" font-weight="800" font-size="20">Always + Grundform: <tspan fill="#2e9e4f">Always use a blue pen.</tspan> ✏️</text></g>
+   <g data-s="4" data-fx="up"><text x="360" y="246" text-anchor="middle" font-weight="800" font-size="20"><tspan fill="#c22d27">✗ You don't run.   ✗ Don't to run.</tspan>   <tspan fill="#2e9e4f">✓ Don't run.</tspan></text></g>`;
+  return {title:"Regeln mit dem Imperativ", vb:"0 0 720 262", label:"Animation: drei Schilder – Aufforderung, Verbot mit Don't und höfliche Bitte mit please", svg:s, steps:[
+   {c:"Mit dem <b>Imperativ</b> sagst du, was jemand tun soll. Ganz einfach: die <b>Grundform</b> des Verbs – Sit down! Listen! Look!",d:4400},
+   {c:"Ein <b>Verbot</b>: <b>Don't</b> + Grundform. Don't run! Don't shout! Den Apostroph nicht vergessen: Don<b>'</b>t.",d:4600},
+   {c:"Höflicher mit <b>please</b> – vorne oder hinten: Please sit down. / Be quiet, please. Schreibweise: p-l-e-a-<b>s-e</b> und q-u-i-e-<b>t</b>.",d:5200},
+   {c:"Regeln, die immer gelten, beginnen oft mit <b>Always</b>: Always use a blue pen. Always bring your planner.",d:4400},
+   {c:"Ganz wichtig: <b>kein you</b> und <b>kein to</b>! Nur: Don't run.",d:4200}]};
+})();
+
+/* =====================================================================
+   ERSTE ENGLISCHARBEIT · Übungsklausur (jedes Mal neu gemischt)
+   Lücken: {Antwort|Alternative} = Eingabe · {=this/that>that} = Auswahl
+   ===================================================================== */
+const E1_X={
+ vocab:[
+  {text:"Hi, I'm Tom. In my {schoolbag} I've got two {exercise books} and a {pencil case}. In my pencil case there's a {ruler}, a {rubber} and three {pencils}. My {tutor} is Mrs Hill. She's nice. Every day I write my homework in my {planner}.",
+   bank:["schoolbag","exercise books","pencil case","ruler","rubber","pencils","tutor","planner","cafeteria","uniform"]},
+  {text:"Our school has got a big {cafeteria}. You pay with your finger and you put your food on a {tray}. Please use {knives}, forks and spoons! The students at our school wear a blue {uniform}. In the {computer room} you can only work with a teacher. In the {recording studio} we make music. My {tutor group} is 5B. There are 28 {students} in it.",
+   bank:["cafeteria","tray","knives","uniform","computer room","recording studio","tutor group","students","ruler","planner"]}],
+ aan:["I've got {a} new pencil case.","Have you got {an} orange pen?","It's {an} old book.","That's {a} great idea!","We've got {an} English test today.","Holly has got {a} lucky charm.",
+  "Can I have {an} apple, please?","Is there {a} computer room at your school?","Jay has got {an} uncle in London.","Our school has got {a} uniform.","Here's {an} exercise book for you.",
+  "I've got {an} idea!","There's {a} ruler on the table.","Mr Swindon is {a} nice tutor.","This is {an} easy exercise.","She's got {a} red schoolbag."],
+ have:["My sister (✓) {has got} a new bike.","We (✓) {have got|'ve got} a big art room.","Mr Swindon (✗) {hasn't got} a car.","The students (✗) {haven't got} a swimming pool.",
+  "Everyone at our school (✓) {has got} a planner.","Luke and Dave (✓) {have got} a new friend.","I (✗) {haven't got} a pet.","It (✗) {hasn't got|'s not got} a school shop.",
+  "You (✓) {have got|'ve got} a nice schoolbag.","Olivia (✗) {hasn't got} her lucky charm today.","My grandparents (✓) {have got} a house in Spain.","The teachers (✗) {haven't got} a uniform.",
+  "My computer (✓) {has got} a problem.","Schools everywhere (✓) {have got} rules."],
+ dialog:[
+  "<b>Ben:</b> Hi Lucy, {have you got} (you) a pet?<br><b>Lucy:</b> Yes, I {have}. I've got a cat. Her name is Kitty.<br><b>Ben:</b> Cool! And {have you got} (you) a brother or a sister?<br><b>Lucy:</b> No, I {haven't}. But I {'ve got|have got} (✓) two cousins, Tom and Amy.<br><b>Ben:</b> {Has Tom got} (Tom) a phone?<br><b>Lucy:</b> Yes, he {has}. He texts me every day!",
+  "<b>Jake:</b> Nora, {have you got} (you) a bike?<br><b>Nora:</b> No, I {haven't}. But my brother {has got|'s got} (✓) a bike.<br><b>Jake:</b> {Has he got} (he) a helmet too?<br><b>Nora:</b> Yes, he {has}.<br><b>Jake:</b> And {have your parents got} (your parents) a car?<br><b>Nora:</b> No, they {haven't}. They walk everywhere!"],
+ can:["Fish (✗) {can't|cannot} walk.","{Can} I sit here, please? – Yes, you can.","Can Holly skate? – Yes, she {can}.","Can dogs read? – No, they {can't|cannot}.",
+  "You (✗) {can't|cannot} use your phone in the cafeteria.","Students (✓) {can} buy lunch in the cafeteria.","We (✗) {can't|cannot} go into the computer room alone.",
+  "Can you swim, Tom? – Yes, I {can}.","Can your parents speak English? – No, they {can't|cannot}.","Jay (✓) {can} sing and dance.","{Can} we go outside after lunch? – Yes, you can."],
+ imp:[["Bitte Ruhe!",["Please be quiet.","Be quiet, please."]],["Rennen verboten!",["Don't run.","Don't run in the school building."]],["Räum dein Tablett weg!",["Put away your tray.","Put your tray away."]],
+  ["Iss nicht mit den Fingern!",["Don't eat with your fingers."]],["Benutze dein Smartphone nicht!",["Don't use your smartphone.","Don't use your phone.","Don't use your mobile phone."]],
+  ["Sei höflich!",["Be polite."]],["Schrei nicht!",["Don't shout."]],["Mach deine Hausaufgaben!",["Do your homework."]],["Vergiss deinen Planer nicht!",["Don't forget your planner."]],
+  ["Bring deine Bücher mit in die Schule!",["Bring your books to school."]],["Hör deiner Lehrerin zu!",["Listen to your teacher."]],["Komm nicht zu spät zur Schule!",["Don't be late for school.","Don't be late."]],
+  ["Setz dich bitte hin!",["Sit down, please.","Please sit down."]],["Trag immer deine Schuluniform!",["Always wear your school uniform.","Always wear your uniform.","Always wear the school uniform."]]],
+ this:["Can you see {=this/that>that} dog over there? It's so sweet!","Good morning, class. {=This/That>This} is Tim, our new student. (Tim steht neben der Lehrerin.)","Look at {=these/those>those} birds over there in the tree!",
+  "Mmm, {=this/these>these} sweets here are nice!","{=This/These>This} pencil here in my hand is new.","Who's {=this/that>that} girl over there?","Are {=these/those>those} your books, Holly? Over there on the floor?",
+  "{=These/This>These} are my friends here: Mia and Tom.","Please put {=these/those>these} books here in my bag.","{=That/Those>Those} children in front of the school are my classmates.",
+  "Look at all {=these/this>these} pictures here in the art room!","Is {=that/those>that} your schoolbag over there?","{=This/These>This} is my sister Lily. (Du zeigst ein Foto in deiner Hand.)"],
+ read:[
+  {title:"My first day at Hillside School", text:"Hi, I'm Ben. Today is my first day at Hillside School. My new school is big and it has got a great library with lots of books. It hasn't got a swimming pool, but it has got a big sports hall. You can buy lunch in the cafeteria. The food is OK, but you can't buy sweets there. There's a computer room too, but we can only go there with a teacher. My tutor is Mr Green. He's very nice and funny. We've got a uniform – a blue jumper and black trousers. I've got a new friend, Ali. He can play the guitar and he can sing! I like my new school.",
+   qs:[["Is Ben's new school small?",["No, it isn't."]],["Has the school got a library?",["Yes, it has."]],["Has it got a swimming pool?",["No, it hasn't."]],["Can students buy sweets in the cafeteria?",["No, they can't."]],
+    ["Can they go into the computer room alone?",["No, they can't."]],["Is Mr Green nice?",["Yes, he is."]],["Have the students got a uniform?",["Yes, they have."]],["Can Ali sing?",["Yes, he can."]]]},
+  {title:"A letter from Emma", text:"Dear Grandma, I'm at Park Lane School now. It's a big school with 900 students. We've got a great music room and a recording studio! The school hasn't got a cafeteria, so I take my lunch from home. There's a small school shop – you can buy pens and exercise books there, but you can't buy sweets. My tutor is Mrs Black. She's strict, but she's nice. We've got lots of homework! I've got two new friends, Lily and Sam. They can play football really well. Love, Emma",
+   qs:[["Is Emma's new school small?",["No, it isn't."]],["Has the school got a recording studio?",["Yes, it has."]],["Has it got a cafeteria?",["No, it hasn't."]],["Can students buy sweets in the school shop?",["No, they can't."]],
+    ["Can they buy pens there?",["Yes, they can."]],["Is Mrs Black nice?",["Yes, she is."]],["Have the students got lots of homework?",["Yes, they have."]],["Can Lily and Sam play football?",["Yes, they can."]]]}],
+ write:[
+  {t:"My school",ins:"Write six sentences about your school. Use <b>has got / hasn't got</b>, <b>can / can't</b> and <b>We've got …</b>.",ph:"Our school has got …",
+   muster:"<b>Beispiel:</b> My school is the Otto-Pankok-Schule. It's a big school. It has got a big cafeteria and a computer room. It hasn't got a recording studio. We've got a nice art room too. We haven't got a uniform. In the lunch break we can play football outside, but we can't use our phones. My tutor is nice."},
+  {t:"Rules for our classroom",ins:"Write six rules for your classroom. Use imperatives: <b>Don't …</b>, <b>Please …</b>, <b>Always …</b>",ph:"Don't run in the classroom.",
+   muster:"<b>Beispiel:</b> Please be quiet in lessons. Don't run in the classroom. Always bring your books to school. Don't eat in the computer room. Listen to your teacher. Put your schoolbag under your table. Don't use your phone in lessons."},
+  {t:"My bedroom",ins:"Describe your bedroom in six sentences. Is it big or small? What colours are there? What is there on the walls? Use <b>There's … / There are …</b> and <b>I've got …</b>.",ph:"My room is …",
+   muster:"<b>Beispiel:</b> My room is big and nice. The walls are grey and white. There's a shelf on my wall with lots of books. There are two posters on the walls too. I've got a bed, a chair and a wardrobe. My bed is next to the window. I haven't got a sofa."}]
+};
+const E1_GRADE=p=> p>=.9?"1":p>=.77?"2":p>=.63?"3":p>=.5?"4":p>=.25?"5":"6";
+const E1_GTXT={1:"sehr gut",2:"gut",3:"befriedigend",4:"ausreichend",5:"mangelhaft",6:"ungenügend"};
+
+function e1MakeExam(){
+  const P=pfPick, M=pfMix;
+  return {hoer:P([0,1]), vocab:P([0,1]), aan:M(E1_X.aan.map((_,i)=>i)).slice(0,6), have:M(E1_X.have.map((_,i)=>i)).slice(0,6), dialog:P([0,1]),
+    can:M(E1_X.can.map((_,i)=>i)).slice(0,5), imp:M(E1_X.imp.map((_,i)=>i)).slice(0,5), this:M(E1_X.this.map((_,i)=>i)).slice(0,6), read:P([0,1]), write:P([0,1,2]), id:Date.now()};
+}
+/* baut aus dem Plan die Abschnitte – einmal als Übung zum Ausfüllen, einmal als Papier-Version */
+function e1Build(plan, paper){
+  const G=[]; let sec=[];
+  const gapText=(txt,loose)=>txt.replace(/\{([^}]*)\}/g,(m,inner)=>{ const k=G.length;
+    if(inner[0]==="="){ const [opts,ans]=inner.slice(1).split(">"); const list=opts.split("/"); G.push({ans:[ans],sel:true});
+      return paper?`(${list.join(" / ")}) ________`:`<select class="e1-sel" data-g="${k}" aria-label="Lücke ${k+1}"><option value="">▢ wählen</option>${list.map(o=>`<option>${o}</option>`).join("")}</select>`; }
+    const ans=inner.split("|"); G.push({ans,loose});
+    return paper?`<span class="ln" style="min-width:${Math.max(4,ans[0].length)*0.6+1.5}em"></span>`:`<input class="pf-in" data-g="${k}" style="width:${Math.max(4,...ans.map(a=>a.length))*0.62+1.6}em" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lücke ${k+1}">`; });
+  const line=(i,q,ans,o)=>{ const k=G.length; G.push(Object.assign({ans},o));
+    return paper?`<div class="ql"><b>${i}.</b> ${q}<div class="ln wide"></div></div>`
+      :`<div class="e1-line"><span class="pf-nr">${i}</span><span class="q">${q}</span><div class="a"><input class="pf-in" data-g="${k}" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Antwort ${i}"></div></div>`; };
+  const add=(skill,title,ins,de,body)=>{ sec.push({skill,title,ins,de,body,from:sec._from,to:G.length}); };
+  const start=()=>{ sec._from=G.length; };
+
+  /* 1 Listening */
+  const h=E1_HOER[plan.hoer]; start(); const hb=G.length; h.items.forEach((_,i)=>G.push({ans:[String(h.sol[i])],radio:true}));
+  add("LISTENING",`Where are ${h.name}'s things?`,`Listen to ${h.name} and ${h.name==="Mia"?"her mum":"his dad"}. Tick ✓ the correct answers.`,"Hör zu: Wo sind die Sachen – zu Hause oder in der Schule? Du kannst den Text zweimal hören.",
+    paper?`<p><i>(Lass dir den Hörtext von jemandem vorlesen – er steht bei den Lösungen.)</i></p><table class="pt"><tr><th>Where is …</th><th>at home</th><th>at school</th></tr>${h.items.map((it,i)=>`<tr><td>${i+1}. ${h.her?"her":"his"} ${it}?</td><td>☐</td><td>☐</td></tr>`).join("")}</table>`
+     :`<div data-hoer>${e1HoerBox(h,{exam:true,base:hb,id:"e1x"+plan.id})}</div><details class="e1-trans" hidden><summary>📜 Hörtext anzeigen</summary>${e1Script(h)}</details>`);
+  /* 2 Vocabulary */
+  const v=E1_X.vocab[plan.vocab]; start();
+  add("VOCABULARY","At school","Put in the words. There are two extra words.","Setz die Wörter ein. Zwei Wörter bleiben übrig.",
+    `<div class="e1-bank">${M2(v.bank).map(w=>`<span>${w}</span>`).join("")}</div><div class="e1-text">${gapText(v.text)}</div>`);
+  /* 3 a / an */
+  start(); add("GRAMMAR","a or an?","Put in <b>a</b> or <b>an</b>.","Setz a oder an ein. Denk an den ersten Laut!",
+    `<div class="e1-text">${plan.aan.map((k,i)=>`${i+1}. ${gapText(E1_X.aan[k])}`).join("<br>")}</div>`);
+  /* 4 have got */
+  start(); add("GRAMMAR","What we have got and haven't got",`Put in the right forms of <b>have got</b>: ✓ = has got / have got, ✗ = hasn't got / haven't got.`,"Achte auf die Person (he/she/it → has) und nimm bei ✗ die Verneinung.",
+    `<div class="e1-text">${plan.have.map((k,i)=>`${i+1}. ${gapText(E1_X.have[k],true)}`).join("<br>")}</div>`);
+  /* 5 questions */
+  start(); add("GRAMMAR","Questions and short answers","Complete the dialogue. Use the words in brackets and the correct form of <b>have got</b>.","Fragen: Have/Has + Person + got? Kurzantworten ohne got: Yes, I have. / No, he hasn't.",
+    `<div class="e1-text">${gapText(E1_X.dialog[plan.dialog],true)}</div>`);
+  /* 6 can */
+  start(); add("GRAMMAR","can or can't?","Put in <b>can</b> or <b>can't</b>.","✓ = can, ✗ = can't. Bei Kurzantworten passt die Form zu Yes/No.",
+    `<div class="e1-text">${plan.can.map((k,i)=>`${i+1}. ${gapText(E1_X.can[k],true)}`).join("<br>")}</div>`);
+  /* 7 imperatives */
+  start(); add("MEDIATION","German signs","A new student isn't from Germany. Explain the signs in English. Use imperatives.","Erkläre die Schilder auf Englisch – mit dem Imperativ (Don't … / Please …).",
+    `<div class="e1-lines">${plan.imp.map((k,i)=>line(i+1,`<span class="lp-chips" style="margin:0"><span>🪧 ${E1_X.imp[k][0]}</span></span>`,E1_X.imp[k][1],{imp:true})).join("")}</div>`);
+  /* 8 this/that */
+  start(); add("GRAMMAR","This, that, these or those?","Choose the correct word.","Nah (here) oder weit weg (over there)? Eins oder viele?",
+    `<div class="e1-text">${plan.this.map((k,i)=>`${i+1}. ${gapText(E1_X.this[k])}`).join("<br>")}</div>`);
+  /* 9 reading */
+  const r=E1_X.read[plan.read]; start();
+  add("READING",r.title,"Read the text and write short answers to the questions.","Lies den Text und schreib Kurzantworten: Yes, it is. / No, they can't. …",
+    `<div class="e1-read">${r.text}</div><div class="e1-lines" style="margin-top:10px">${r.qs.map((q,i)=>line(i+1,q[0],q[1],{loose:true})).join("")}</div>`);
+  /* 10 writing */
+  const w=E1_X.write[plan.write];
+  sec.push({skill:"WRITING",title:w.t,ins:w.ins,de:"Schreib mindestens sechs Sätze. Lies am Ende alles noch einmal Wort für Wort.",write:w,
+    body: paper?`<div class="ln wide"></div>`.repeat(9):`<p style="margin:0 0 6px;font-size:.9rem;color:var(--muted)">Nach „Arbeit abgeben“ schaut der Text-Check nach typischen Fehlern – drei Punkte vergibst du selbst.</p><textarea class="pf-ta" rows="7" data-write placeholder="${esc(w.ph)}" spellcheck="false" autocapitalize="sentences"></textarea>
+     <div class="e1-check" data-self hidden><b>Selbst-Check (je 1 Punkt):</b>
+      <label><input type="checkbox" data-sc> Mein Text passt genau zur Aufgabe.</label>
+      <label><input type="checkbox" data-sc> Meine Sätze fangen nicht alle gleich an.</label>
+      <label><input type="checkbox" data-sc> Ich habe schwierige Wörter in der Vokabelliste nachgeschaut.</label></div><div data-wres></div>`, from:G.length, to:G.length, pts:8});
+  sec.forEach((s,i)=>{ if(s.pts==null) s.pts=s.to-s.from; s.no=i+1; });
+  return {sec,G,h,r,w,v};
+}
+function M2(a){ return [...a].sort((x,y)=>x.localeCompare(y)); }
+const E1_LINK={1:"lesen",2:"words",3:"aan",4:"havegot",5:"fragen",6:"can",7:"imperativ",8:"thisthat",9:"lesen",10:"schreiben"};
+
+function e1Exam(){
+  return wBox("", box=>{
+    let plan=pfGet("e1-plan",null), X, locked=false, offs=[];
+    if(!plan || !plan.id) { plan=e1MakeExam(); pfSet("e1-plan",plan); }
+    const hist=()=>{ const H=pfGet("e1-hist",[]); return H.length?`<div class="e1-hist"><b>Deine letzten Versuche:</b> ${H.map(x=>`<span>${new Date(x.d).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})} · ${x.r}/${x.n} P · Note ${x.g}</span>`).join("")}</div>`:""; };
+    const draw=()=>{ offs.forEach(f=>{ try{f()}catch(e){} }); offs=[]; X=e1Build(plan,false); locked=false;
+      const total=X.sec.reduce((a,s)=>a+s.pts,0);
+      box.innerHTML=`${hist()}<div class="e1-head"><span>📝 <b>Klassenarbeit Englisch Nr. 1 – Übung</b></span><span>Unit 2 · I'm new at TTS</span><span>Name: Lena</span><span>Punkte: ___ / ${total}</span></div>
+       ${pfTimer(45)}
+       ${X.sec.map(s=>`<section class="e1-sec" data-sec="${s.no}"><div class="e1-skill">${s.skill}</div><h3><span class="e1-no">${s.no}</span>${s.title}<span class="e1-pts" data-pts>__ / ${s.pts}</span></h3>
+         <p class="e1-ins">${s.ins}</p><p class="e1-de">🇩🇪 ${s.de}</p>${s.body}</section>`).join("")}
+       <div class="row" style="margin-top:14px"><button class="btn primary" data-give>✅ Arbeit abgeben</button><button class="btn" data-again>↺ Gleiche Arbeit nochmal</button><button class="btn" data-new>🎲 Neue Arbeit</button><button class="btn" data-print>🖨️ Papier-Version drucken</button></div>
+       <div data-res></div>`;
+      /* Timer-Baustein startet über lpQueue – hier selbst verdrahten */
+      const tq=lpQueue.splice(0); tq.forEach(f=>{ try{ const r=f(box); if(typeof r==="function") offs.push(r); }catch(e){} });
+      const ta=$("[data-write]",box); if(ta){ ta.value=pfGet("w-e1x-"+plan.id,""); ta.addEventListener("input",()=>pfSet("w-e1x-"+plan.id,ta.value)); }
+      const hb=$("[data-hoer]",box); if(hb) e1HoerWire(hb,X.h,2);
+    };
+    const val=(g,k)=>{ if(g.radio){ const r=box.querySelector(`[data-g="${k}"]:checked`); return r?r.value:""; } const el=box.querySelector(`[data-g="${k}"]`); return el?el.value:""; };
+    function give(){
+      let sum=0, total=0; const per=[];
+      box.querySelectorAll(".e1-sol").forEach(x=>x.remove());
+      X.sec.forEach(s=>{ let r=0;
+        if(s.write){ const ta=$("[data-write]",box), txt=ta.value.trim(), c=e1Check(txt), errs=c.hints.filter(h=>!h.tip).length;
+          const self=$("[data-self]",box); self.hidden=false;
+          const lenP=c.n>=6?2:c.n>=4?1:0, errP=!txt?0:errs===0?3:errs<=2?2:errs<=4?1:0, selfP=[...box.querySelectorAll("[data-sc]:checked")].length;
+          r=lenP+errP+selfP;
+          $("[data-wres]",box).innerHTML=txt?`${e1CheckHTML(c,6)}<p style="margin:6px 0 0"><b>Punkte:</b> Länge ${lenP}/2 · Text-Check ${errP}/3 · Selbst-Check ${selfP}/3 <small>(Häkchen setzen und nochmal „Arbeit abgeben“ tippen)</small></p><details><summary>Beispieltext ansehen</summary><div class="note">${s.write.muster}</div></details>`:`<p class="fb no">Du hast noch nichts geschrieben.</p>`;
+        } else for(let k=s.from;k<s.to;k++){ const g=X.G[k], v=val(g,k);
+          const ok = g.radio||g.sel ? g.ans.includes(v) : e1Is(g.ans,v,{loose:g.loose,imp:g.imp}); if(ok) r++;
+          if(g.radio){ box.querySelectorAll(`[data-row="${k-s.from}"]`).forEach(d=>{ d.classList.toggle("ok",ok); d.classList.toggle("no",!ok); });
+            if(!ok){ const lab=box.querySelector(`[data-row="${k-s.from}"]`); lab.insertAdjacentHTML("beforeend",` <span class="e1-sol">${g.ans[0]==="0"?"at home":"at school"}</span>`); } }
+          else { const el=box.querySelector(`[data-g="${k}"]`); el.classList.toggle("ok",ok); el.classList.toggle("no",!ok); if(!ok) el.insertAdjacentHTML("afterend",`<span class="e1-sol">✔ ${esc(g.ans[0])}</span>`); } }
+        const p=$(`[data-sec="${s.no}"] [data-pts]`,box); p.textContent=`${r} / ${s.pts}`; p.classList.add("done");
+        sum+=r; total+=s.pts; per.push({s,r}); });
+      const tr=$(".e1-trans",box); if(tr) tr.hidden=false;
+      box.classList.add("e1-locked"); locked=true;
+      const pc=sum/total, g=E1_GRADE(pc);
+      const H=pfGet("e1-hist",[]); if(!H.length || H[0].id!==plan.id || H[0].r!==sum){ if(H.length && H[0].id===plan.id) H.shift(); H.unshift({id:plan.id,d:Date.now(),r:sum,n:total,g}); pfSet("e1-hist",H.slice(0,6)); }
+      const weak=per.filter(x=>x.r/x.s.pts<.75);
+      $("[data-res]",box).innerHTML=`<div class="e1-res"><div class="e1-grade"><div class="n">${g}</div><div><div class="big">${sum} von ${total} Punkten (${Math.round(pc*100)} %)</div>
+        <div>Das wäre ungefähr ein <b>„${E1_GTXT[g]}“</b>. ${pc>=.9?"🏆 Wow – du bist bereit!":pc>=.77?"🎉 Sehr gut vorbereitet!":pc>=.63?"💪 Gut! Übe die gelben und roten Teile noch einmal.":"🌱 Übe die roten Teile in den Kapiteln – dann probier eine neue Arbeit."}</div>
+        <small style="color:var(--muted)">Jede Lehrerin hat ihre eigene Notentabelle – das ist nur eine Schätzung.</small></div></div>
+        <div class="e1-bars">${per.map(x=>{ const q=x.r/x.s.pts; return `<div class="e1-bar"><span>${x.s.no}. ${x.s.title}</span><i><b class="${q>=.75?"":q>=.5?"m":"l"}" style="width:${Math.round(q*100)}%"></b></i><span>${x.r}/${x.s.pts}${q<.75&&E1_LINK[x.s.no]?` <button data-pch="${E1_LINK[x.s.no]}" title="Kapitel üben">üben</button>`:""}</span></div>`; }).join("")}</div>
+        ${weak.length?`<p style="margin-bottom:0"><b>Tipp:</b> Die grünen ✔-Kästchen zeigen dir die richtige Lösung. Tippe bei den schwachen Teilen auf „üben“.</p>`:""}</div>`;
+      $("[data-res]",box).scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    box.addEventListener("click",e=>{
+      if(e.target.closest("[data-give]")) return give();
+      if(e.target.closest("[data-again]")){ box.classList.remove("e1-locked"); draw(); box.scrollIntoView({block:"start"}); return; }
+      if(e.target.closest("[data-new]")){ box.classList.remove("e1-locked"); plan=e1MakeExam(); pfSet("e1-plan",plan); draw(); box.scrollIntoView({block:"start"}); return; }
+      if(e.target.closest("[data-print]")) return e1Print(plan);
+    });
+    box.addEventListener("change",e=>{ if(locked && e.target.matches("[data-sc]")) give(); });
+    draw();
+    return ()=>{ offs.forEach(f=>{ try{f()}catch(e){} }); try{ speechSynthesis.cancel(); }catch(e){} };
+  }, "e1-exam");
+}
+function e1Print(plan){
+  const X=e1Build(plan,true), total=X.sec.reduce((a,s)=>a+s.pts,0);
+  const sol=X.sec.map(s=>{ if(s.write) return `<li><b>${s.no}. ${s.title}:</b> ${s.write.muster.replace(/<b>Beispiel:<\/b>/,"<i>Beispiel:</i>")}</li>`;
+    const a=X.G.slice(s.from,s.to).map(g=> g.radio ? (g.ans[0]==="0"?"at home":"at school") : g.ans[0]); return `<li><b>${s.no}. ${s.title}:</b> ${a.map((x,i)=>`${i+1}) ${esc(x)}`).join(" · ")}</li>`; }).join("");
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Englisch – Übungsklausur Unit 2</title><style>
+   body{font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.55;margin:1.6cm;color:#111}h1{font-size:18pt;margin:0 0 4px}h2{font-size:13pt;margin:18px 0 2px}
+   .sk{font-size:8pt;letter-spacing:.1em;color:#555;font-weight:bold}.pts{float:right;border:1px solid #111;padding:0 8px;font-size:10pt}.ins{font-style:italic;margin:0}.de{color:#555;font-size:9.5pt;margin:0 0 6px}
+   .ln{display:inline-block;border-bottom:1px solid #111;height:1.1em;vertical-align:bottom}.ln.wide{display:block;width:100%;height:1.9em}.ql{margin:4px 0}
+   table.pt{border-collapse:collapse}table.pt td,table.pt th{border:1px solid #111;padding:3px 12px}.bank span{border:1px solid #111;padding:0 6px;margin-right:4px;display:inline-block;margin-bottom:3px}
+   .read{border:1px solid #111;padding:8px 12px;margin:6px 0}.head{border:2px solid #111;padding:6px 10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+   section{break-inside:avoid}.sol{break-before:page}.lp-chips span{font-weight:bold}</style></head><body>
+   <div class="head"><b>Klassenarbeit Englisch Nr. 1 (Übung) · Unit 2</b><span>Name: ____________________</span><span>Datum: __________</span><span>Punkte: ____ / ${total}</span></div>
+   ${X.sec.map(s=>`<section><h2><span class="pts">___ / ${s.pts}</span><span class="sk">${s.skill}</span><br>${s.no}. ${s.title}</h2><p class="ins">${s.ins}</p><p class="de">${s.de}</p>
+    ${s.body.replace(/class="e1-bank"/g,'class="bank"').replace(/class="e1-read"/g,'class="read"')}</section>`).join("")}
+   <div class="sol"><h1>Lösungen</h1><ol style="padding-left:1em;list-style:none">${sol}</ol><h2>Hörtext (zum Vorlesen)</h2>${X.h.lines.map(l=>`<b>${l[0]}:</b> ${l[1]}`).join("<br>")}</div>
+   <script>setTimeout(function(){window.print()},400)<\/script></body></html>`;
+  const w=window.open("","_blank");
+  if(!w){ alert("Das Druckfenster wurde blockiert. Bitte Pop-ups für diese Seite erlauben."); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+/* =====================================================================
+   ERSTE ENGLISCHARBEIT · Kapitel
+   ===================================================================== */
+E1_HOER.forEach(h=>h.her = h.name==="Mia");
+const E1_HOER_UEB={name:"Sara", her:true, roles:{Grandma:0,Sara:1}, items:["schoolbag","pencil case","exercise book","planner","phone","lucky charm"], sol:[0,1,1,0,0,1], lines:[
+ ["Grandma","Sara, are you ready for school? Where's your schoolbag?"],["Sara","It's here in my room, Grandma."],
+ ["Grandma","Have you got your pencil case?"],["Sara","No, I haven't. It's at school, in my classroom."],
+ ["Grandma","And your exercise book?"],["Sara","My exercise book is at school too. My teacher has got it."],
+ ["Grandma","What about your planner?"],["Sara","My planner? It's here on the sofa."],
+ ["Grandma","And your phone?"],["Sara","My phone is in my schoolbag."],
+ ["Grandma","Have you got your lucky charm? You've got a test today!"],["Sara","Oh no! My lucky charm is at school – under my table!"]]};
+
+/* have got – Form-Maschine */
+function e1FormMaschine(){
+  const SUB=[["I","I",0],["you","you",0],["he","he",1],["she","she",1],["it","it",1],["we","we",0],["they","they",0],["Holly","she",1],["Mr Swindon","he",1],["my school","it",1],["Luke and Dave","they",0]];
+  const OBJ=["a dog","a new bike","a lucky charm","a big cafeteria","two sisters","a red pencil case"];
+  return wBox(`<p style="margin-top:0"><b>1.</b> Wer?</p><div class="lp-chips" data-s>${SUB.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join("")}</div>
+    <p><b>2.</b> Was?</p><div class="lp-chips" data-o>${OBJ.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join("")}</div><div data-out></div>`, box=>{
+    let si=7, oi=2;
+    const cap=t=>t[0].toUpperCase()+t.slice(1), low=t=>/^(I|Holly|Mr|Luke)/.test(t)?t:t;
+    const draw=()=>{ const [S,P,h]=SUB[si], O=OBJ[oi], hv=h?"has":"have", hn=h?"hasn't":"haven't";
+      const short = S==="I"?"I've got": h ? `${cap(P)}'s got` : `${cap(P)}'ve got`;
+      const ansP = P==="I"?"you":P==="you"?"I":P;
+      const rows=[["✅ Aussage",`${cap(S)} <span class="k">${hv} got</span> ${O}.`],["✂️ Kurzform",`<span class="k">${short}</span> ${O}.`],["❌ Verneinung",`${cap(S)} <span class="k">${hn} got</span> ${O}.`],
+        ["❓ Frage",`<span class="k">${cap(hv)}</span> ${low(S)} <span class="k">got</span> ${O}?`],["💬 Kurzantworten",`Yes, ${ansP} <span class="k">${hv}</span>. / No, ${ansP} <span class="k">${hn}</span>.`]];
+      box.querySelectorAll("[data-s] button").forEach((b,i)=>b.classList.toggle("on",i===si)); box.querySelectorAll("[data-o] button").forEach((b,i)=>b.classList.toggle("on",i===oi));
+      $("[data-out]",box).innerHTML=`<table class="t e1-forms">${rows.map(r=>{ const plain=r[1].replace(/<[^>]+>/g,""); return `<tr><td>${r[0]}</td><td>${r[1]} ${say(plain)}</td></tr>`; }).join("")}</table>
+        <p style="margin:6px 0 0;color:var(--muted)">${S!==P?`💡 ${cap(S)} = <b>${P}</b> → ${hv} got`:""}</p>`; };
+    box.addEventListener("click",e=>{ const b=e.target.closest("button[data-i]"); if(!b) return; if(b.closest("[data-s]")) si=+b.dataset.i; else oi=+b.dataset.i; draw(); });
+    draw();
+  }, "card");
+}
+/* this / that – Zeige-Spiel */
+function e1Zeige(){
+  const OB=[["📕","book","books","great","dieses Buch","diese Bücher","das Buch","die Bücher"],["🍎","apple","apples","red","dieser Apfel","diese Äpfel","der Apfel","die Äpfel"],["🐶","dog","dogs","sweet","dieser Hund","diese Hunde","der Hund","die Hunde"],["🍬","sweet","sweets","yummy","dieses Bonbon","diese Bonbons","das Bonbon","die Bonbons"]];
+  const POS=[["eins · nah",0,0],["viele · nah",0,1],["eins · weit weg",1,0],["viele · weit weg",1,1]];
+  return wBox(`<div class="lp-chips" data-ob>${OB.map((o,i)=>`<button type="button" data-i="${i}">${o[0]} ${o[1]}</button>`).join("")}</div>
+   <div class="lp-chips" data-pos>${POS.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join("")}</div><div data-out></div>`, box=>{
+    let oi=0, pi=0;
+    const draw=()=>{ const o=OB[oi], [_,far,pl]=POS[pi], w=far?(pl?"those":"that"):(pl?"these":"this"), W=w[0].toUpperCase()+w.slice(1);
+      const items=(pl?o[0].repeat(3):o[0]), sent=`${W} ${pl?o[2]:o[1]} ${pl?"are":"is"} ${o[3]}!`;
+      box.querySelectorAll("[data-ob] button").forEach((b,i)=>b.classList.toggle("on",i===oi)); box.querySelectorAll("[data-pos] button").forEach((b,i)=>b.classList.toggle("on",i===pi));
+      $("[data-out]",box).innerHTML=`<div class="e1-scene"><div class="e1-me">🙋‍♀️</div><div class="e1-zone ${far?"":"hi"}"><span class="it">${far?"":items}</span><small>here · hier</small></div><div class="e1-zone far ${far?"hi":""}"><span class="it">${far?items:""}</span><small>over there · dort</small></div></div>
+        <div class="e1-sent"><span class="k">${W}</span> ${pl?o[2]:o[1]} ${pl?"are":"is"} ${o[3]}! ${say(sent)}</div><div style="color:var(--muted)">= ${o[4+(far?2:0)+(pl?1:0)]} ${far?"dort":"hier"} · ${pl?"viele":"eins"} + ${far?"weit weg":"nah"} → <b>${w}</b></div>`; };
+    box.addEventListener("click",e=>{ const b=e.target.closest("button[data-i]"); if(!b) return; if(b.closest("[data-ob]")) oi=+b.dataset.i; else pi=+b.dataset.i; draw(); });
+    draw();
+  }, "card");
+}
+/* Wörter bauen: exercise + book … */
+function e1Bauen(){
+  const L=["exercise","school","pencil","lunch","class","recording","computer","tutor"], R=["book","bag","case","break","room","studio","group","shop"];
+  const OK={"exercise+book":"exercise book","school+bag":"schoolbag","pencil+case":"pencil case","lunch+break":"lunch break","class+room":"classroom","recording+studio":"recording studio","computer+room":"computer room","tutor+group":"tutor group","school+shop":"school shop"};
+  const DE={"exercise book":"Heft","schoolbag":"Schultasche","pencil case":"Federmäppchen","lunch break":"Mittagspause","classroom":"Klassenzimmer","recording studio":"Tonstudio","computer room":"Computerraum","tutor group":"Klasse (mit Klassenlehrer)","school shop":"Schulladen"};
+  return wBox(`<div class="e1-build"><div data-l>${L.map(w=>`<button type="button" data-w="${w}">${w}</button>`).join("")}</div><div data-r>${R.map(w=>`<button type="button" data-w="${w}">${w}</button>`).join("")}</div></div>
+    <div class="fb" data-fb></div><div class="e1-found" data-found></div><small data-cnt style="color:var(--muted);font-weight:700"></small>`, box=>{
+    let l=null, r=null; const found=new Set(), N=Object.keys(OK).length;
+    const upd=()=>{ $("[data-found]",box).innerHTML=[...found].map(w=>`<span>${w}</span>`).join(""); $("[data-cnt]",box).textContent=`${found.size} von ${N} Wörtern gefunden`; };
+    box.addEventListener("click",e=>{ const b=e.target.closest("button[data-w]"); if(!b) return; const side=b.closest("[data-l]")?"l":"r";
+      b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); if(side==="l") l=b.dataset.w; else r=b.dataset.w;
+      if(l&&r){ const w=OK[l+"+"+r], fb=$("[data-fb]",box);
+        if(w){ found.add(w); fb.className="fb ok"; fb.innerHTML=`✅ <b>${w}</b> = ${DE[w]} · ${w.includes(" ")?"zwei Wörter":"<u>ein</u> Wort!"} ${say(w)}`; lpSay(w); }
+        else { fb.className="fb no"; fb.textContent=`„${l} ${r}“ gibt es nicht – probier eine andere Kombination.`; }
+        l=r=null; box.querySelectorAll(".e1-build button").forEach(x=>x.classList.remove("on")); upd(); } });
+    upd();
+  }, "card");
+}
+/* Hören mit Prüfen */
+function e1HoerUebung(h){
+  return wBox(e1HoerBox(h)+`<div class="row" style="margin-top:10px"><button class="btn primary" data-chk>Prüfen</button><button class="btn" data-txt>📜 Hörtext zeigen</button></div><div class="fb" data-fb></div><div data-scr></div>`, box=>{
+    e1HoerWire(box,h);
+    box.addEventListener("click",e=>{
+      if(e.target.closest("[data-txt]")){ const s=$("[data-scr]",box); s.innerHTML=s.innerHTML?"":e1Script(h); }
+      if(e.target.closest("[data-chk]")){ let r=0; h.items.forEach((_,i)=>{ const c=box.querySelector(`input[name$="-${i}"]:checked`), ok=c&&+c.value===h.sol[i]; if(ok) r++;
+          box.querySelectorAll(`[data-row="${i}"]`).forEach(d=>{ d.classList.toggle("ok",!!ok); d.classList.toggle("no",!ok); }); });
+        const fb=$("[data-fb]",box); fb.className="fb "+(r===h.items.length?"ok":"no"); fb.innerHTML=`<span class="stars">${pfStars(r,h.items.length)}</span> ${r} von ${h.items.length} richtig. ${r===h.items.length?"🏆 Super zugehört!":"Hör noch einmal – oder lies im Hörtext nach."}`; }
+    });
+    return ()=>{ try{ speechSynthesis.cancel(); }catch(e){} };
+  }, "card pf-card");
+}
+const e1Svg=`<svg viewBox="0 0 640 250" role="img" aria-label="Zeichnung: Lehrertisch mit zwei Linealen, einem Radiergummi und einem roten Stift; Schülertisch mit grünem Mäppchen, gelbem Bleistift und drei blauen Heften" style="width:100%;max-width:640px;display:block;margin:6px auto;background:#fffdf6;border:2px solid var(--line);border-radius:12px">
+ <rect x="0" y="0" width="640" height="190" fill="#f4f1fb"/><rect x="0" y="190" width="640" height="60" fill="#e9e3d6"/>
+ <rect x="230" y="18" width="180" height="70" rx="6" fill="#2f4f3f" stroke="#8a6b43" stroke-width="5"/><text x="320" y="60" text-anchor="middle" fill="#fff" font-size="16" font-family="Comic Sans MS, cursive">Hello!</text>
+ <g><rect x="30" y="112" width="260" height="14" rx="3" fill="#b58a5a"/><rect x="40" y="126" width="10" height="70" fill="#8a6b43"/><rect x="270" y="126" width="10" height="70" fill="#8a6b43"/>
+  <rect x="44" y="96" width="112" height="12" fill="#ffd83d" stroke="#8a5a00"/>${Array.from({length:10},(_,i)=>`<line x1="${50+i*10}" y1="96" x2="${50+i*10}" y2="${i%5?101:104}" stroke="#8a5a00"/>`).join("")}
+  <rect x="58" y="82" width="112" height="12" fill="#ffd83d" stroke="#8a5a00" transform="rotate(-4 114 88)"/>
+  <rect x="182" y="94" width="36" height="18" rx="5" fill="#f59ac0" stroke="#a3416b"/><rect x="226" y="102" width="56" height="8" rx="3" fill="#d93a34"/><path d="M282 102l10 4-10 4z" fill="#333"/></g>
+ <g><rect x="350" y="112" width="260" height="14" rx="3" fill="#b58a5a"/><rect x="360" y="126" width="10" height="70" fill="#8a6b43"/><rect x="590" y="126" width="10" height="70" fill="#8a6b43"/>
+  <rect x="440" y="62" width="64" height="9" fill="#f7bd00" transform="rotate(-24 472 66)"/><path d="M499 52l12 -2-6 9z" fill="#333" transform="rotate(-2 505 55)"/>
+  <rect x="368" y="78" width="112" height="34" rx="14" fill="#2e9e4f"/><line x1="378" y1="88" x2="470" y2="88" stroke="#bfe8cb" stroke-width="3" stroke-dasharray="4 3"/>
+  <rect x="494" y="102" width="98" height="10" fill="#2a6fdb"/><rect x="498" y="92" width="98" height="10" fill="#5b93ea"/><rect x="492" y="82" width="98" height="10" fill="#2a6fdb"/></g>
+ <text x="160" y="226" text-anchor="middle" font-weight="800" font-size="16">teacher's table</text><text x="480" y="226" text-anchor="middle" font-weight="800" font-size="16">my table</text></svg>`;
+
+const PF_E_CH=[
+ {id:"start", em:"🗺️", t:"Start", html:()=>`
+  <h2>Das kommt in der Englischarbeit dran</h2>
+  <p>Alles aus <b>Unit 2 „I'm new at TTS“</b> (Schulbuch S. 39–44 und Workbook) – Station 1 und Station 2.</p>
+  <div class="pf-exam">
+   <div><b>🎒 have got / has got</b><ul><li>I've got … / she's got …</li><li>haven't got / hasn't got</li><li>Fragen: Have you got …? Has he got …?</li><li>Kurzantworten: Yes, I have. / No, she hasn't.</li></ul></div>
+   <div><b>🅰️ a / an</b><ul><li>a ruler, a question</li><li>an exercise, an idea</li><li>Falle: a uniform</li></ul></div>
+   <div><b>🛼 can / can't</b><ul><li>was man kann und darf</li><li>Can I …? – Yes, you can.</li></ul></div>
+   <div><b>🚦 Imperative & Regeln</b><ul><li>Be polite. Put away your tray.</li><li>Don't run. Don't shout.</li><li>deutsche Schilder auf Englisch erklären</li></ul></div>
+   <div><b>👉 this · that · these · those</b><ul><li>nah oder weit weg?</li><li>eins oder viele?</li></ul></div>
+   <div><b>🏫 Wörter & Texte</b><ul><li>Schulsachen, Cafeteria, Regeln</li><li>Hören: Wo sind die Sachen?</li><li>Lesen: Kurzantworten geben</li><li>Schreiben: Schule, Regeln, Zimmer</li></ul></div>
+  </div>
+  <h2>Deine Kapitel</h2>
+  <div class="pf-over" data-pover></div>
+  <h2>🔎 Stolperfallen aus deinen Arbeitsblättern</h2>
+  <p>Diese Fehler passieren ganz schnell – auch vielen anderen in deiner Klasse. Wenn du sie kennst, machst du sie in der Arbeit nicht mehr.</p>
+  <div class="e1-mist">
+   <div><s>He'se got a money.</s><br><b>He's got no money.</b><small>'s = has – ohne e. Und money ohne a.</small></div>
+   <div><s>It computer has got a problem.</s><br><b>It's got a problem.</b><small>„my computer“ wird zu <b>it</b>, dann 's got.</small></div>
+   <div><s>Pleas be quiete.</s><br><b>Please be quiet.</b><small>please mit e am Ende, quiet ohne e.</small></div>
+   <div><s>Dont eat in the computer room.</s><br><b>Don't eat in the computer room.</b><small>Apostroph: Don't = do not.</small></div>
+   <div><s>Are this your books? Over there?</s><br><b>Are those your books? Over there?</b><small>viele + weit weg = those</small></div>
+   <div><s>On my wall is a chelfs.</s><br><b>There's a shelf on my wall.</b><small>There's … on my wall. shelf = Regal</small></div>
+  </div>
+  <h2>So lernst du in 7 Tagen</h2>
+  <div class="lp-steps">
+   <div><span class="em">1️⃣</span><b>Tag 1</b>a / an und Schulwörter</div>
+   <div><span class="em">2️⃣</span><b>Tag 2</b>have got / has got und Kurzformen</div>
+   <div><span class="em">3️⃣</span><b>Tag 3</b>haven't got, Fragen, Kurzantworten</div>
+   <div><span class="em">4️⃣</span><b>Tag 4</b>can / can't und Imperative</div>
+   <div><span class="em">5️⃣</span><b>Tag 5</b>this, that, these, those</div>
+   <div><span class="em">6️⃣</span><b>Tag 6</b>Hören, Lesen, Schreiben</div>
+   <div><span class="em">7️⃣</span><b>Tag 7</b>Übungsklausur mit 45-Minuten-Uhr, dann Spickzettel</div>
+  </div>
+  <div class="note"><b>Vokabeln nicht vergessen!</b> Die Wörter aus Unit 2 übst du am besten jeden Tag 10 Minuten in der <a href="#/englisch/vokabeln">📚 Vokabel-Lernkartei</a> (Pakete „Unit 2“). Tippe überall auf 🔊 – dann hörst du, wie es klingt.</div>`},
+
+ {id:"aan", em:"🅰️", t:"a oder an", sub:"Es zählt der erste Laut", html:()=>`
+  <h2>🅰️ a oder an?</h2>
+  ${wAnim(AN.e1An)}
+  <div class="lp-two">
+   <div class="card"><div class="lp-big">a ruler · a pen · a red pen</div>vor einem <b>Konsonanten-Laut</b> ${say("a ruler, a pen, a red pen")}</div>
+   <div class="card"><div class="lp-big">an exercise · an idea · an old pen</div>vor einem <b>Vokal-Laut</b> (a, e, i, o, u) ${say("an exercise, an idea, an old pen")}</div>
+  </div>
+  <h3>Sortier-Spiel</h3>
+  ${wSort(["a","an"],[["___ ruler",0,"r ist ein Konsonant."],["___ exercise book",1,"exercise beginnt mit e."],["___ English book",1,"English beginnt mit E."],["___ idea",1,"idea beginnt mit i."],["___ pencil case",0],["___ orange pen",1,"Es zählt das Wort direkt danach: orange."],["___ red pen",0,"red beginnt mit r."],["___ uniform",0,"uniform spricht man „juniform“ – j-Laut → a."],["___ old book",1,"old beginnt mit o."],["___ interview",1],["___ question",0],["___ apple",1],["___ big apple",0,"Jetzt steht big davor – b → a."],["___ lucky charm",0],["___ art room",1,"art beginnt mit a."],["___ nice tutor",0]])}
+  <h3>Lückentext: Was ist in Lucys Schultasche?</h3>
+  ${pfCloze("Look in my schoolbag! I've got {a} ruler and {an} exercise book. I've got {an} English book and {a} pencil case. In my pencil case there's {an} orange pen, {a} red pen and {an} old rubber. Oh, and I've got {a} lucky charm – it was {an} idea from my friend Holly. We've got {a} uniform at our school, too.","gap",{win:"🏆 Perfekt – a und an sitzen!"})}
+  <div class="note"><b>Trick:</b> Sprich es laut! „a exercise“ klingt holprig – „an exercise“ fließt. Bei <b>uniform</b> hörst du am Anfang ein „ju“ – darum <b>a</b> uniform.</div>
+  ${wQuiz([["Was ist richtig?",["an English test","a English test","an Englisch test","a englisch test"],"E am Anfang → an."],["Was ist richtig?",["a uniform","an uniform","a uniforms","an uniforms"],"„juniform“ – j-Laut → a."],["Was ist richtig?",["an old pen","a old pen","an pen old","a pen old"],"old beginnt mit o → an."],["Was ist richtig?",["a great idea","an great idea","a idea great","an great ideas"],"great beginnt mit g → a."],["Was ist richtig?",["an interview","a interview","an interviews","a interviews"],"i → an."]])}`},
+
+ {id:"havegot", em:"🎒", t:"have got / has got", sub:"Formen und Kurzformen", html:()=>`
+  <h2>🎒 have got und has got</h2>
+  <p><b>have got</b> heißt <b>haben / besitzen</b>. Du brauchst es, wenn du sagst, was jemand hat: Familie, Haustiere, Sachen – oder was eine Schule hat.</p>
+  ${wAnim(AN.e1Have)}
+  <div style="overflow-x:auto"><table class="t"><tr><th>Person</th><th>Langform</th><th>Kurzform</th></tr>
+   <tr><td><b>I</b></td><td>I have got a pen.</td><td>I<b>'ve</b> got a pen. ${say("I've got a pen.")}</td></tr>
+   <tr><td><b>you</b></td><td>You have got a dog.</td><td>You<b>'ve</b> got a dog. ${say("You've got a dog.")}</td></tr>
+   <tr><td><b>he / she / it</b></td><td>She has got a bike.</td><td>She<b>'s</b> got a bike. ${say("She's got a bike.")}</td></tr>
+   <tr><td><b>we</b></td><td>We have got a test.</td><td>We<b>'ve</b> got a test. ${say("We've got a test.")}</td></tr>
+   <tr><td><b>they</b></td><td>They have got a cat.</td><td>They<b>'ve</b> got a cat. ${say("They've got a cat.")}</td></tr></table></div>
+  <h3>🛠️ Die have-got-Maschine</h3>
+  <p>Wähle eine Person und eine Sache – die Maschine baut alle Formen. Tippe auf 🔊 und sprich nach.</p>
+  ${e1FormMaschine()}
+  <h3>have got oder has got?</h3>
+  ${wSort(["have got","has got"],[["I",0],["Holly",1,"Holly = she → has got"],["Dave and Luke",0,"zwei Personen = they → have got"],["my school",1,"my school = it → has got"],["everyone",1,"everyone (jeder) zählt wie he/she → has got"],["the students",0,"they → have got"],["we",0],["it",1],["Mr Swindon",1,"he → has got"],["you",0],["my mum",1],["schools everywhere",0,"viele Schulen = they → have got"],["the school shop",1],["my friends and I",0,"= we → have got"]])}
+  <h3>Lückentext: Unsere Schule</h3>
+  ${pfCloze("Our school {has got} a big cafeteria. The students here {have got} a cool art room. Everyone at our school {has got} a planner. The teachers {have got} a nice room too. My best friend Mia {has got} a pink schoolbag. I {have got} a blue one. Mia and I {have got} the same tutor. Our tutor {has got} a funny dog!","gap",{win:"🏆 Alles richtig – du hast have/has im Griff!"})}
+  <h3>✂️ Kurzformen schreiben</h3>
+  <p>Schreib den Satz mit <b>he, she, it, we, they</b> und der Kurzform <b>'s got</b> oder <b>'ve got</b>.</p>
+  ${pfDrill({list:[
+   e1T("Tom has got a red bike. → He …",["He's got a red bike."],"Tom → he → 's got",{h:"Tom ist ein Junge → he. has → 's"}),
+   e1T("Mia has got no pets. → She …",["She's got no pets."],"'s = has – kein e und kein a vor no!",{h:"She + 's got … – genau wie im Satz: no pets."}),
+   e1T("The cafeteria has got new chairs. → It …",["It's got new chairs."],"the cafeteria → it",{h:"Eine Sache → it."}),
+   e1T("Lena and I have got a test on Friday. → We …",["We've got a test on Friday."],"Lena and I → we → 've got"),
+   e1T("Sam and Ben have got a new teacher. → They …",["They've got a new teacher."],"zwei Personen → they"),
+   e1T("I have got a lucky charm. → I …",["I've got a lucky charm."],"I have → I've"),
+   e1T("My computer has got a problem. → It …",["It's got a problem."],"my computer → it (nicht: It computer …)"),
+   e1T("My dog has got a ball. → It …",["It's got a ball."],"Tiere → meistens it"),
+   e1T("Dave has got no money. → He …",["He's got no money."],"He's – ohne e! Und kein a vor money.")], n:6})}
+  <h3>🔍 Fehler-Detektiv</h3>
+  <p>In diesem Text sind <b>7 Fehler</b>. Tippe die falschen Wörter an.</p>
+  ${pfTap("My name is Tom. I *has* got a sister. She *have* got a cat. The cat has got *a* old ball. *Have* my sister got a bike? Yes, she has. My friends *has* got bikes too. My friend Ben loves bikes. *He'se* got a red one and Max *have* got a blue one.",{tip:"Denk an: he/she/it → has, I/you/we/they → have, an vor Vokal."})}
+  <details class="lp-plan"><summary>Auflösung mit Erklärung</summary><ul><li>I <b>have</b> got (I → have)</li><li>She <b>has</b> got (she → has)</li><li><b>an</b> old ball (o → an)</li><li><b>Has</b> my sister got …? (she → Has)</li><li>My friends <b>have</b> got (they → have)</li><li><b>He's</b> got – ohne e</li><li>Max <b>has</b> got (he → has)</li></ul></details>`},
+
+ {id:"fragen", em:"❓", t:"Verneinung & Fragen", sub:"haven't got, Has he got …?", html:()=>`
+  <h2>❓ Verneinung, Fragen und Kurzantworten</h2>
+  ${wAnim(AN.e1Frage)}
+  <div style="overflow-x:auto"><table class="t"><tr><th></th><th>I / you / we / they</th><th>he / she / it</th></tr>
+   <tr><td><b>Verneinung</b></td><td>I <b>haven't got</b> a pet.</td><td>She <b>hasn't got</b> a pet.</td></tr>
+   <tr><td><b>Frage</b></td><td><b>Have</b> you <b>got</b> a pet?</td><td><b>Has</b> she <b>got</b> a pet?</td></tr>
+   <tr><td><b>Ja</b></td><td>Yes, I <b>have</b>.</td><td>Yes, she <b>has</b>.</td></tr>
+   <tr><td><b>Nein</b></td><td>No, I <b>haven't</b>.</td><td>No, she <b>hasn't</b>.</td></tr></table></div>
+  <div class="note"><b>Zwei goldene Regeln:</b> 1. In der Kurzantwort steht <b>kein got</b>: <s>Yes, I have got.</s> → Yes, I have. 2. Aus Namen werden Pronomen: Has <b>Holly</b> got …? → Yes, <b>she</b> has.<br>Und: Fragst du „Have <b>you</b> got …?“, antwortet die Person mit <b>I</b>: Yes, I have.</div>
+  <h3>Welche Antwort passt?</h3>
+  ${pfMatch([["Have you got a ruler, Tom? ✓","Yes, I have."],["Has Mia got a dog? ✗","No, she hasn't."],["Have your parents got a car? ✓","Yes, they have."],["Has Ben got a phone? ✓","Yes, he has."],["Has the school got a pool? ✗","No, it hasn't."],["Have you and Mia got homework? ✗","No, we haven't."]],{l:"Fragen",r:"Kurzantworten"})}
+  <h3>Satzbau: Bring die Wörter in die richtige Reihenfolge</h3>
+  ${pfDrill({keep:true, list:[
+   e1T("(got / you / have) … a rubber, Mia?",["Have you got"],"Frage: Have – you – got",{wide:false,w:"12em"}),
+   e1T("Mia: (no / haven't / I) …, sorry.",["No, I haven't"],"Kurzantwort: No, I haven't.",{wide:false,w:"12em"}),
+   e1T("(Ben / has / got) … a black pen?",["Has Ben got"],"Frage: Has – Ben – got",{wide:false,w:"12em"}),
+   e1T("Ben: (has / he / yes) …",["Yes, he has"],"Ben → he. Ohne got!",{wide:false,w:"12em"}),
+   e1T("(they / got / have) … a dog?",["Have they got"],"",{wide:false,w:"12em"}),
+   e1T("(haven't / they / no) …",["No, they haven't"],"",{wide:false,w:"12em"}),
+   e1T("(it / got / has) … a computer room? (it = die Schule)",["Has it got"],"",{wide:false,w:"12em"}),
+   e1T("(it / no / hasn't) …",["No, it hasn't"],"",{wide:false,w:"12em"})]})}
+  <h3>📋 Steckbrief: Sophie Miller (11)</h3>
+  <div class="e1-read"><h4>Sophie Miller, 11, from Bristol</h4>
+   <b>family:</b> mum and dad (they've got a bakery), one sister (Emma), no brother; grandma in Scotland (she's got a farm there)<br>
+   <b>pets:</b> two rabbits · <b>phone:</b> no · <b>hobbies:</b> swimming, drawing · <b>favourite colour:</b> green</div>
+  <p>Beantworte die Fragen mit einer <b>Kurzantwort</b>.</p>
+  ${pfDrill({keep:true, list:[
+   e1S("Has Sophie got a phone?",["No, she hasn't."],"Sophie → she"),
+   e1S("Have her parents got a bakery?",["Yes, they have."],"her parents → they"),
+   e1S("Has Sophie got a brother?",["No, she hasn't."],""),
+   e1S("Has her grandma got a farm?",["Yes, she has."],""),
+   e1S("Have Sophie and Emma got rabbits?",["Yes, they have."],"Sophie and Emma → they"),
+   e1S("Has Sophie got a favourite colour?",["Yes, she has."],"Ja – green!"),
+   e1S("Have you got a pet, Sophie?",["Yes, I have."],"„you“ in der Frage → Sophie antwortet mit I")]})}
+  <h3>Frag nach!</h3>
+  <p>Schreib die englische Frage mit <b>have got</b> oder <b>has got</b>.</p>
+  ${pfDrill({keep:true, list:[
+   e1T("Frag Tom, ob er einen Hund hat.",["Have you got a dog?","Have you got a dog, Tom?","Tom, have you got a dog?"],"Du sprichst Tom an → you → Have you got …?"),
+   e1T("Frag, ob Mia eine Schwester hat.",["Has Mia got a sister?"],"Mia → she → Has Mia got …?"),
+   e1T("Frag, ob die Schule eine Cafeteria hat.",["Has the school got a cafeteria?","Has your school got a cafeteria?"],"the school → it → Has"),
+   e1T("Frag, ob Ben und Sam Fahrräder haben.",["Have Ben and Sam got bikes?"],"zwei Personen → Have"),
+   e1T("Frag deine Freundin, ob sie ein Handy hat.",["Have you got a phone?","Have you got a mobile phone?","Have you got a smartphone?","Have you got a mobile?"],"Du sprichst sie an → you")]})}
+  <h3>Verneinung: haven't got oder hasn't got?</h3>
+  ${pfCloze("I've got a pen, but I {haven't got|have not got} a pencil. Mia has got a cat, but she {hasn't got|has not got} a dog. We've got a big classroom, but we {haven't got|have not got} a big art room. The school shop has got pens, but it {hasn't got|has not got} sweets. My grandparents have got a garden, but they {haven't got|have not got} a car. Jay has got a brother, but he {hasn't got|has not got} a sister.","gap")}
+  ${wQuiz([["Was ist die richtige Kurzantwort? „Has Luke got a dog?“ ✓",["Yes, he has.","Yes, he has got.","Yes, Luke has got.","Yes, he have."],"Kurzantwort ohne got – und Luke → he."],["Was ist richtig?",["Have you got a ruler?","Has you got a ruler?","You have got a ruler?","Got you a ruler?"],"you → Have; Have steht vorne."],["Was ist richtig?",["She hasn't got a pet.","She haven't got a pet.","She hasn't a pet got.","She has got not a pet."],"she → hasn't got."],["„Have the students got a uniform?“ ✗",["No, they haven't.","No, they hasn't.","No, they haven't got.","No, it hasn't."],"the students → they → haven't."],["Welche Frage passt zu „Yes, it has.“?",["Has the school got a cafeteria?","Have you got a cafeteria?","Is the school big?","Can you see the cafeteria?"],"it has → Has … got?"]])}`},
+
+ {id:"can", em:"🛼", t:"can / can't", sub:"können und dürfen", html:()=>`
+  <h2>🛼 can und can't</h2>
+  <div class="lp-two">
+   <div class="card"><h3>können</h3>Jay <b>can</b> sing and dance. ${say("Jay can sing and dance.")}<br>Fish <b>can't</b> walk. ${say("Fish can't walk.")}</div>
+   <div class="card"><h3>dürfen (Regeln!)</h3>You <b>can</b> use the computers with a teacher. ${say("You can use the computers with a teacher.")}<br>You <b>can't</b> go into the computer room alone. ${say("You can't go into the computer room alone.")}</div>
+  </div>
+  <div class="note"><b>Drei Regeln:</b> 1. can ist bei <b>allen</b> Personen gleich – he can (kein s!). 2. Danach kommt die <b>Grundform ohne to</b>: can swim. 3. can't = cannot (zusammen geschrieben).<br><b>Frage:</b> <b>Can</b> I sit here? – Yes, you <b>can</b>. / No, you <b>can't</b>.</div>
+  <h3>Lückentext: Mias Zimmer, Mias Regeln</h3>
+  ${pfCloze("Mia: OK, Ben. You {can} come into my room, but there are rules. Rule number one: you {can't|cannot} touch my guitar. Ben: OK. {Can} I sit on the bed? Mia: Yes, you {can}. But you {can't|cannot} use my computer. Ben: Mum! {Can} I use Mia's computer? Mum: Yes, you {can}. Mia, Ben {can} use the computer too – it's for you and Ben!","gap",{win:"🏆 Super – alle Regeln richtig!"})}
+  <h3>Fragen und Kurzantworten mit can</h3>
+  ${pfDrill({keep:true, list:[
+   e1T("Frage bilden: Mia / swim",["Can Mia swim?"],"Can + Person + Grundform + ?"),e1S("Mia ✓ → Kurzantwort",["Yes, she can."],"Mia → she"),
+   e1T("Frage bilden: fish / walk",["Can fish walk?"],""),e1S("fish ✗ → Kurzantwort",["No, they can't.","No, they cannot."],"fish (Mehrzahl) → they"),
+   e1T("Frage bilden: you / play the piano",["Can you play the piano?"],""),e1S("du ✗ → Kurzantwort",["No, I can't.","No, I cannot."],"you → I"),
+   e1T("Frage bilden: Tom and Ben / skate",["Can Tom and Ben skate?"],""),e1S("Tom and Ben ✓ → Kurzantwort",["Yes, they can."],"")]})}
+  <h3>Erlaubt oder verboten? (Lisas neue Schule)</h3>
+  ${wSort(["✅ can","🚫 can't"],[["Lisa kann in der Cafeteria Mittagessen kaufen.",0,"You can buy lunch in the cafeteria."],["In der Cafeteria gibt es keine Süßigkeiten.",1,"You can't buy sweets in the cafeteria."],["In den Computerraum nur mit Lehrer.",1,"You can't go into the computer room alone."],["Im Laden neben der Schule gibt es Stifte.",0,"You can buy pens in the shop."],["Handys in der Cafeteria sind verboten.",1,"You can't use your phone in the cafeteria."],["Nach dem Essen darf man nach draußen.",0,"You can go outside after lunch."]])}
+  <div class="note">Mehr zu Hobbys und can findest du im Thema <a href="#/englisch/hobbies-can">🛼 Hobbies, clothes and can / can't</a>.</div>
+  ${wQuiz([["Was ist richtig?",["He can swim.","He cans swim.","He can swims.","He can to swim."],"can bleibt immer gleich, danach die Grundform."],["„Can I use your rubber?“ ✓",["Yes, you can.","Yes, I can.","Yes, you can use.","Yes, can you."],"Gefragt mit I → Antwort mit you."],["Wie schreibt man „kann nicht“?",["can't / cannot","can not't","cann't","dont can"],"can't oder cannot (zusammen)."],["Was bedeutet „You can't run in the school building.“?",["Du darfst im Schulgebäude nicht rennen.","Du kannst nicht schnell rennen.","Renn ins Schulgebäude!","Du musst rennen."],"can't = nicht dürfen (Regel)."]])}`},
+
+ {id:"imperativ", em:"🚦", t:"Imperative & Regeln", sub:"Don't run! Be polite!", html:()=>`
+  <h2>🚦 Regeln mit dem Imperativ</h2>
+  ${wAnim(AN.e1Imp)}
+  <div class="lp-two">
+   <div class="card"><h3>✅ Tu das!</h3>Be polite. ${say("Be polite.")}<br>Put away your tray. ${say("Put away your tray.")}<br>Always use a blue pen. ${say("Always use a blue pen.")}</div>
+   <div class="card"><h3>🚫 Tu das nicht!</h3>Don't run. ${say("Don't run.")}<br>Don't shout. ${say("Don't shout.")}<br>Don't eat with your fingers. ${say("Don't eat with your fingers.")}</div>
+  </div>
+  <h3>Die Regeln in der TTS-Cafeteria</h3>
+  ${pfMatch([["📱🚫","Don't use your smartphone."],["🍴🥄","Use knives, forks and spoons."],["👆💷","Pay with your finger."],["🏃🚫","Don't run."],["📢🚫","Don't shout."],["🙂🤝","Be polite."],["🍽️➡️","Put away your tray."],["✋🍝🚫","Don't eat with your fingers."]],{l:"Bild",r:"Regel"})}
+  <h3>🪧 Deutsche Schilder auf Englisch</h3>
+  <p>Ein neuer Schüler kommt nicht aus Deutschland. Erkläre ihm die Schilder – mit dem Imperativ.</p>
+  ${pfDrill({list:E1_X.imp.map(([de,en])=>e1T(`🪧 ${de}`,en,"",{imp:true})), n:6})}
+  <h3>Vernünftig oder Quatsch?</h3>
+  ${wSort(["👍 vernünftig","🤪 Quatsch"],[["Don't run in the school building.",0],["Always sleep in maths lessons.",1],["Do your homework.",0],["Bring your hamster to school.",1],["Listen to your teacher.",0],["Always eat the teacher's biscuits.",1],["Don't forget your planner.",0],["Wear your pyjamas on Mondays.",1],["Don't be late for school.",0]])}
+  <h3>Was sagen die Lehrer?</h3>
+  ${wFlip([["✍️ Hausaufgaben","Write down your homework.","Write down your homework."],["⚽🚫 im Klassenzimmer","Don't play football in the classroom.","Don't play football in the classroom."],["📱🚫 im Unterricht","Don't use your phone in class.","Don't use your phone in class."],["🤫 alle reden","Be quiet, please.","Be quiet, please."],["👂","Listen, please.","Listen, please."],["🪑","Sit down, please.","Sit down, please."],["👀 an die Tafel","Look at the board.","Look at the board."],["📖","Open your books.","Open your books."]],"Was sagt die Lehrerin?")}
+  ${wQuiz([["Welcher Satz ist ein Verbot?",["Don't shout!","Be polite!","Sit down!","Always use a pen."],"Verbot = Don't + Grundform."],["Was ist richtig?",["Don't run!","You don't run!","Don't to run!","Not run!"],"Kein you, kein to."],["Wie schreibt man „bitte“?",["please","pleas","plese","pleace"],"p-l-e-a-s-e"],["„Bitte Ruhe!“ auf Englisch:",["Be quiet, please.","Be quiete, pleas.","Quiet you, please.","Don't quiet."],"be quiet = ruhig sein"],["Welche Regel passt in die Cafeteria?",["Put away your tray.","Open your books.","Look at the board.","Wear your pyjamas."],"tray = Tablett"]])}`},
+
+ {id:"thisthat", em:"👉", t:"this, that, these, those", sub:"nah oder weit weg?", html:()=>`
+  <h2>👉 this, that, these, those</h2>
+  ${wAnim(AN.e1This)}
+  <div style="overflow-x:auto"><table class="t"><tr><th></th><th>here = nah bei dir</th><th>(over) there = weit weg</th></tr>
+   <tr><td><b>eins</b></td><td><b>this</b> book ${say("this book")}</td><td><b>that</b> book ${say("that book")}</td></tr>
+   <tr><td><b>viele</b></td><td><b>these</b> books ${say("these books")}</td><td><b>those</b> books ${say("those books")}</td></tr></table></div>
+  <h3>Zeige-Spiel</h3>
+  <p>Wähle ein Ding und wo es ist. Achte auf das Wort und auf <b>is / are</b>.</p>
+  ${e1Zeige()}
+  <div class="note"><b>Gut zu wissen:</b> Wenn du jemanden vorstellst, der neben dir steht: <b>This is</b> Tim. Am Telefon oder bei Personen dort drüben: <b>That's</b> Sophia. Und: these und those brauchen <b>are</b> – These <b>are</b> my friends.</div>
+  <h3>Welches Wort passt?</h3>
+  ${wSort(["this","that","these","those"],[["___ book here in my hand is great.",0],["Look at ___ birds over there in the tree!",3],["Who's ___ girl over there?",1],["___ sweets here are yummy.",2],["Is ___ your schoolbag? Over there, next to the door?",1],["Are ___ your books, Holly? Over there on the floor?",3,"viele + weit weg → those (nicht this!)"],["Mmm, ___ biscuit here is nice.",0],["___ are my friends here, Mia and Tom.",2],["Hi Mum, ___ is my friend Ben. (Ben steht neben dir.)",0],["Can you see ___ dog over there?",1]])}
+  <h3>Was sagst du?</h3>
+  ${pfMatch([["Du hältst einen Apfel in der Hand.","This apple is red."],["Du hast eine Tüte Äpfel in der Hand.","These apples are red."],["Du siehst Äpfel im Laden gegenüber.","Those apples are red."],["Du siehst einen Apfel auf dem Tisch drüben.","That apple is red."]],{l:"Situation",r:"Satz"})}
+  <h3>Mini-Dialoge</h3>
+  ${pfCloze("A: What's {this} room? B: We're in the music room. Look at all the guitars! – A: Who's {that} boy over there in the cafeteria? B: {That}'s Jay. He's new. – A: Are {these} your pens here on my table? B: No, they aren't. I think {those} pens over there on the floor are my pens. – A: Mmm, {these} sweets here are great! B: And look at {those} cakes over there in the shop!","gap",{win:"🏆 Perfekt gezeigt!"})}
+  ${wQuiz([["Viele Dinge, weit weg:",["those","these","that","this"],"those = die dort"],["„___ is my sister.“ (Foto in deiner Hand)",["This","These","Those","That's"],"eins + nah → This is …"],["Was ist richtig?",["These books are new.","This books are new.","These books is new.","Those book are new."],"viele → these + are"],["„Are ___ your shoes over there?“",["those","these","this","that"],"over there + viele → those"]])}`},
+
+ {id:"words", em:"🏫", t:"Schulwörter", sub:"Wortschatz Unit 2", html:()=>`
+  <h2>🏫 Wörter rund um die Schule</h2>
+  <p>Dreh die Karten um – du hörst das Wort auch gleich.</p>
+  ${wFlip([["📏","ruler"],["Radiergummi","rubber"],["✏️","pencil"],["🖊️","pen"],["Federmäppchen","pencil case"],["📓 Heft","exercise book"],["🎒","schoolbag"],["Hausaufgabenheft","planner"],["👕 Schuluniform","uniform"],["Klassenlehrer(in)","tutor"],["Klasse (Gruppe)","tutor group"],["🍽️ Mensa","cafeteria"],["Tablett","tray"],["🍴 Messer, Gabeln …","knives, forks and spoons"],["🍬","sweets"],["🍀 Glücksbringer","lucky charm"],["💻 Computerraum","computer room"],["🎙️ Tonstudio","recording studio"],["📜 Regel","rule"],["jeder / alle","everyone"],["Gebäude","building"],["höflich","polite"],["unhöflich","rude"],["starren","stare"]].map(c=>[c[0],c[1],c[1]]),"antippen")}
+  <h3>🧩 Wörter bauen</h3>
+  <p>Tippe links ein Wort und rechts ein Wort an. Ein Wort oder zwei Wörter? Finde alle neun!</p>
+  ${e1Bauen()}
+  <div class="note"><b>Zusammen oder getrennt?</b> <b>schoolbag</b> und <b>classroom</b> schreibt man zusammen. <b>pencil case</b>, <b>exercise book</b>, <b>lunch break</b>, <b>computer room</b> schreibt man getrennt.</div>
+  <h3>Was ist im Klassenzimmer?</h3>
+  ${e1Svg}
+  <div class="e1-bank">${["building","classroom","everyone","exercise books","pen","pencil","pencil case","rubber","rulers","schoolbag","students"].map(w=>`<span>${w}</span>`).join("")}</div>
+  <p style="margin-top:0"><small>Zwei Wörter bleiben übrig.</small></p>
+  ${pfCloze("This is our {classroom}. There are no {students} in the room now – {everyone} is in the cafeteria. On my table there's a green {pencil case} with a yellow {pencil} in it. There are three blue {exercise books} next to it. On the teacher's table there are two {rulers}, a pink {rubber} and a red {pen}.","gap",{win:"🏆 Alle Wörter richtig!"})}
+  <div class="note">📚 Alle Vokabeln aus Unit 2 mit Lernkartei, Hören und Schreiben findest du unter <a href="#/englisch/vokabeln">Englisch → Vokabeln</a>.</div>`},
+
+ {id:"lesen", em:"👂", t:"Hören & Lesen", sub:"Kurzantworten geben", html:()=>`
+  <h2>👂 Hören: Where are Sara's things?</h2>
+  <p>Tippe auf ▶. Hör gut zu: Ist das Ding <b>zu Hause</b> oder <b>in der Schule</b>? In der Arbeit hörst du den Text meistens <b>zweimal</b>.</p>
+  ${e1HoerUebung(E1_HOER_UEB)}
+  <div class="note"><b>Hör-Tipp:</b> Lies <b>vorher</b> die Liste. Achte auf Wörter wie <b>here</b>, <b>in my room</b>, <b>on the sofa</b> (= zu Hause) und <b>at school</b>, <b>in my classroom</b>, <b>my teacher has got it</b> (= Schule).</div>
+  <h2>📖 Kurzantworten – so geht's</h2>
+  <div style="overflow-x:auto"><table class="t"><tr><th>Frage beginnt mit …</th><th>✅ Ja</th><th>❌ Nein</th></tr>
+   <tr><td><b>Is</b> the school big?</td><td>Yes, it <b>is</b>.</td><td>No, it <b>isn't</b>.</td></tr>
+   <tr><td><b>Are</b> the students nice?</td><td>Yes, they <b>are</b>.</td><td>No, they <b>aren't</b>.</td></tr>
+   <tr><td><b>Can</b> Ali sing?</td><td>Yes, he <b>can</b>.</td><td>No, he <b>can't</b>.</td></tr>
+   <tr><td><b>Has</b> the school got a pool?</td><td>Yes, it <b>has</b>.</td><td>No, it <b>hasn't</b>.</td></tr>
+   <tr><td><b>Have</b> the students got a uniform?</td><td>Yes, they <b>have</b>.</td><td>No, they <b>haven't</b>.</td></tr></table></div>
+  <div class="note"><b>Trick:</b> Nimm das <b>erste Wort</b> der Frage wieder auf – und mach aus dem Namen ein Pronomen. <i>Is the cafeteria small?</i> → No, <b>it isn't</b>.</div>
+  ${pfDrill({list:[e1S("Is the cafeteria big? ✓",["Yes, it is."],""),e1S("Are Luke and Dave friends? ✓",["Yes, they are."],""),e1S("Can Jay sing? ✓",["Yes, he can."],""),e1S("Has Olivia got a dog? ✗",["No, she hasn't."],""),
+   e1S("Have you got a ruler? ✗",["No, I haven't."],"you → I"),e1S("Can you swim? ✓",["Yes, I can."],"you → I"),e1S("Is Mr Swindon strict? ✗",["No, he isn't."],""),e1S("Have the students got a uniform? ✓",["Yes, they have."],""),
+   e1S("Can we use the computers alone? ✗",["No, we can't.","No, you can't."],""),e1S("Are you new at TTS? ✓",["Yes, I am."],"Are you …? → Yes, I am."),e1S("Has the school got a shop? ✓",["Yes, it has."],""),e1S("Is Holly happy? ✗",["No, she isn't."],"")], n:6, w:"11em"})}
+  <h2>📖 Lesen: Lucy's school</h2>
+  <div class="e1-read"><h4>My school in London</h4>Hello! My name is Lucy and I'm eleven. I'm at Thomas Tallis School in London. It's a big school with a great recording studio and a big cafeteria. You can pay with your finger in the cafeteria – cool! The school hasn't got a swimming pool. My tutor is Mr Swindon. He's nice, but he's got lots of rules! We can't use our phones in lessons and we can't run in the school building. I've got two good friends, Holly and Olivia. Holly has got a lucky charm. Olivia can draw really well. ${say("Hello! My name is Lucy and I'm eleven. I'm at Thomas Tallis School in London. It's a big school with a great recording studio and a big cafeteria. You can pay with your finger in the cafeteria. Cool! The school hasn't got a swimming pool. My tutor is Mr Swindon. He's nice, but he's got lots of rules! We can't use our phones in lessons and we can't run in the school building. I've got two good friends, Holly and Olivia. Holly has got a lucky charm. Olivia can draw really well.")}</div>
+  ${pfDrill({keep:true, list:[e1S("Is Lucy's school small?",["No, it isn't."],"„a big school“",{loose:true}),e1S("Has the school got a recording studio?",["Yes, it has."],"",{loose:true}),e1S("Can students pay with their finger in the cafeteria?",["Yes, they can."],"",{loose:true}),e1S("Has the school got a swimming pool?",["No, it hasn't."],"",{loose:true}),
+   e1S("Is Mr Swindon nice?",["Yes, he is."],"",{loose:true}),e1S("Can the students use their phones in lessons?",["No, they can't."],"",{loose:true}),e1S("Has Holly got a lucky charm?",["Yes, she has."],"",{loose:true}),e1S("Can Olivia draw?",["Yes, she can."],"",{loose:true})], w:"11em"})}
+  <h2>📖 Lesen: Die neue Bibliothek</h2>
+  <div class="e1-read"><h4>It's here: the NEW Hillside School Library!</h4>We've got lots of new books, ten computers and big green sofas. The green sofas are for students. The tables by the window are for teachers. You can borrow<sup>1</sup> three books for two weeks.<br><b>Rules:</b> Please don't eat or drink in the library. Don't use your phone. Be quiet – talk to your friends in the cafeteria! Please put the books back on the shelves<sup>2</sup>.<br><small><sup>1</sup> borrow = ausleihen · <sup>2</sup> shelf, shelves = Regal, Regale</small></div>
+  <p>Ergänze den Dialog mit Wörtern aus dem Text.</p>
+  ${pfCloze("Tom: Wow, our school has got a new {library}. Anna: Yes, and look – the green {sofas} are for us! Tom: Can we sit at the tables by the window? Anna: No, they're for the {teachers}. Tom: How many books can we borrow? Anna: {three|3} – for two {weeks}. Tom: Can I eat my sandwich here? Anna: No! You can't eat or {drink} in the library. Tom: And can I use my {phone}? Anna: No, you can't. And be {quiet}, Tom!","gap",{win:"🏆 Super gelesen!"})}`},
+
+ {id:"schreiben", em:"✍️", t:"Schreiben", sub:"Schule, Regeln, Zimmer", html:()=>`
+  <h2>✍️ Schreiben</h2>
+  <p>In der Arbeit musst du vielleicht ein paar Sätze selbst schreiben. Übe hier – dein Text wird gespeichert. Tippe danach auf <b>🔍 Text prüfen</b>: Der Check findet typische Fehler.</p>
+  <div class="pf-spick">
+   <div><b>🏫 Meine Schule</b><br>Our school has got … / hasn't got …<br>We've got … too, but we haven't got …<br>Students at our school can … / can't …<br>Teachers at our school have got …</div>
+   <div><b>📜 Regeln</b><br>Don't run in the classroom.<br>Please be quiet in lessons.<br>Always bring your books.<br>You can … / You can't …</div>
+   <div><b>🛏️ Mein Zimmer</b><br>My room is big / small / nice.<br>The walls are grey and white.<br>There's a shelf on my wall.<br>There are two posters on the walls.<br>I've got a bed, a chair and a wardrobe.</div>
+  </div>
+  <h3>1 · My school</h3>
+  <p><i>Write six sentences about your school. Use has got / hasn't got, can / can't and We've got …</i></p>
+  ${e1Write("e1-schule","Our school has got …",6,E1_X.write[0].muster)}
+  <h3>2 · Rules for our classroom</h3>
+  <p><i>Make a poster with six rules for your class and your classroom. Use imperatives.</i></p>
+  ${e1Write("e1-regeln","Don't run in the classroom.",6,E1_X.write[1].muster)}
+  <h3>3 · My bedroom</h3>
+  <p><i>Is your room big or small? What colours are there? What is there on the walls? Is there a bed, a chair, a sofa and a wardrobe? Where is the bed? Write eight sentences.</i></p>
+  ${e1Write("e1-zimmer","My room is …",8,E1_X.write[2].muster+" My room is great!")}
+  <div class="note"><b>There's oder There are?</b> Ein Ding: <b>There's</b> a shelf. Mehrere Dinge: <b>There are</b> two posters. Und mit <b>on my wall</b> hinten: There's a shelf on my wall. (nicht: <s>On my wall is a shelf.</s>)</div>
+  <div class="note"><b>Schreib-Checkliste:</b> ✔ jeder Satz groß anfangen und mit Punkt enden ✔ he/she/it → has got ✔ Apostroph bei don't, can't, hasn't ✔ please, quiet, school richtig schreiben ✔ am Ende alles noch einmal Wort für Wort lesen.</div>`},
+
+ {id:"probe", em:"📝", t:"Übungsklausur", sub:"wie eine echte Arbeit – mit Uhr", html:()=>`
+  <h2>📝 Übungsklausur</h2>
+  <p>So eine Arbeit kann drankommen: <b>Hören, Wörter, a/an, have got, Fragen, can, Imperative, this/that, Lesen und Schreiben</b>. Arbeite allein, ohne nachzuschauen – wie in der echten Arbeit. Starte die 45-Minuten-Uhr. Am Ende tippst du auf <b>„Arbeit abgeben“</b> und bekommst Punkte und eine ungefähre Note.</p>
+  <div class="note">🎲 <b>Jede Arbeit ist anders:</b> Mit „Neue Arbeit“ werden die Aufgaben neu gemischt. Mit „🖨️ Papier-Version drucken“ bekommst du die Arbeit zum Ausfüllen auf Papier – mit Lösungsblatt am Ende.</div>
+  ${e1Exam()}`},
+
+ {id:"spick", em:"📋", t:"Spickzettel & Test", sub:"Alles auf einen Blick", html:()=>`
+  <h2>📋 Spickzettel Englisch – Unit 2</h2>
+  <div class="pf-spick">
+   <div><b>🅰️ a / an</b><br>a + Konsonanten-Laut: a ruler, a red pen<br>an + Vokal-Laut: an idea, an old pen<br>⚠️ a uniform („ju“)</div>
+   <div><b>🎒 have got / has got</b><br>I, you, we, they → have got ('ve got)<br>he, she, it → has got ('s got)<br>Holly → she · my school → it · everyone → has</div>
+   <div><b>❌ Verneinung</b><br>I haven't got a pet.<br>She hasn't got a pet.<br><i>got</i> bleibt drin!</div>
+   <div><b>❓ Fragen & Kurzantworten</b><br>Have you got …? – Yes, I have. / No, I haven't.<br>Has he got …? – Yes, he has. / No, he hasn't.<br>Kurzantwort <b>ohne got</b>!</div>
+   <div><b>🛼 can / can't</b><br>gleich für alle: he can (kein s)<br>can + Grundform (kein to)<br>Can I …? – Yes, you can. / No, you can't.</div>
+   <div><b>🚦 Imperativ</b><br>Be polite. Sit down. Listen.<br>Don't run. Don't shout. (Don't = do not)<br>Please be quiet. / Be quiet, please.<br>Always use a blue pen.</div>
+   <div><b>👉 this, that, these, those</b><br>nah: this (eins) · these (viele)<br>weit weg: that (eins) · those (viele)<br>h<b>ie</b>r – d<b>a</b> – d<b>o</b>rt · these/those + are</div>
+   <div><b>📖 Kurzantworten</b><br>Is …? → Yes, it is. / No, it isn't.<br>Are …? → Yes, they are. / No, they aren't.<br>Can …? → Yes, she can. / No, she can't.</div>
+  </div>
+  <div class="row"><button class="btn" onclick="window.print()">🖨️ Spickzettel drucken</button></div>
+  <h2>🏆 Abschlusstest</h2>
+  ${wQuiz([
+   ["Was ist richtig?",["an exercise book","a exercise book","an exercise books","exercise an book"],"e → an"],
+   ["Was ist richtig?",["a uniform","an uniform","uniform a","an uniforms"],"„juniform“ → a"],
+   ["Holly ___ a lucky charm.",["has got","have got","is got","haves got"],"Holly = she → has got"],
+   ["Kurzform von „He has got a bike.“",["He's got a bike.","He'se got a bike.","He've got a bike.","Hes got a bike."],"'s – ohne e"],
+   ["Everyone at TTS ___ a planner.",["has got","have got","are got","haven got"],"everyone → has got"],
+   ["Wie verneinst du „We have got a pool.“?",["We haven't got a pool.","We hasn't got a pool.","We don't got a pool.","We haven't a pool got."],"we → haven't got"],
+   ["„Has Dave got a dog?“ ✗",["No, he hasn't.","No, he hasn't got.","No, Dave hasn't got.","No, he haven't."],"ohne got, Dave → he"],
+   ["„Have you got a pen?“ ✓",["Yes, I have.","Yes, you have.","Yes, I have got.","Yes, I has."],"you → I"],
+   ["Was ist richtig?",["She can swim.","She cans swim.","She can swims.","She can to swim."],"can + Grundform"],
+   ["„Rennen verboten!“ auf Englisch:",["Don't run!","You don't run!","Not run!","Don't to run!"],"Don't + Grundform"],
+   ["„Bitte Ruhe!“ – richtig geschrieben:",["Please be quiet.","Pleas be quiete.","Please be quite.","Plese be quiet."],"please · quiet"],
+   ["„Are ___ your books? Over there on the floor?“",["those","this","these","that"],"viele + weit weg"],
+   ["„___ sweets here are yummy!“",["These","This","Those","That"],"viele + nah"],
+   ["„Is the cafeteria small?“ ✗",["No, it isn't.","No, it hasn't.","No, she isn't.","No, it is."],"Is …? → it isn't"]])}`}
+];
+
+/* ---------- Eigener Reiter „Erste Englischarbeit“ + Link im Englisch-Heft ---------- */
+(function(){
+  const i=SUBJECTS.findIndex(s=>s.id==="englisch");
+  SUBJECTS.splice(i+1,0,{id:"englischarbeit", name:"Erste Englischarbeit", c:"#5b2d9e", on:"#ffffff", soft:"#efe8fb", icon:"📝", topics:[], pill:"Englisch · Unit 2 „I'm new at TTS“",
+    direct:pfTrainer({key:"e1", title:"📝 Erste Englischarbeit", lead:"Alles für deine erste Englischarbeit: have got, a/an, can, Regeln, this/that, Wörter, Hören, Lesen und Schreiben – mit Erklärfilmen, Musterübungen und einer Übungsklausur, die jedes Mal neu gemischt wird.", chapters:PF_E_CH})});
+  lpMore("englisch",[{id:"englischarbeit", title:"Erste Englischarbeit: Training & Übungsklausur", em:"📝", href:"#/englischarbeit",
+    desc:"Unit 2: have got, a/an, can, Imperative, this/that, Wörter, Hören, Lesen, Schreiben – mit Übungsklausur und Spickzettel.",
+    render:()=>{ location.replace("#/englischarbeit"); }}], true);
+})();
 
 
 route();
