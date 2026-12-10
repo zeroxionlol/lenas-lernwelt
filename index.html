@@ -561,6 +561,63 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 @media print{.e1-sec{break-inside:avoid}}
 @media(max-width:600px){.e1-listen{grid-template-columns:minmax(0,1fr) 62px 62px}.e1-listen .h{font-size:.8rem}}
 
+/* ===== NEU: Symmetrie & Vierecke ===== */
+.sy-svg{width:100%;height:auto;display:block;background:#fff;border:2px solid var(--line);border-radius:14px}
+.sy-click{cursor:crosshair;touch-action:manipulation;max-width:560px}
+.sy-task{font-family:var(--head);font-weight:700;font-size:1.08rem;margin-bottom:6px}
+.sy-score{font-weight:800;color:var(--muted)}
+.sy-h{font-family:var(--head);font-weight:800;margin:.9em 0 .3em}
+.sy-det{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.sy-det{grid-template-columns:minmax(0,1fr)}}
+.sy-det .sy-svg{max-width:400px}
+.sy-det .btn{font-size:.9rem;padding:5px 10px}
+.sy-figs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sy-figs button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:3px 8px 3px 4px;cursor:pointer;display:flex;align-items:center;gap:4px;font-weight:700;font-size:.85rem}
+.sy-figs button.on{border-color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 2px var(--c)}
+.sy-ans{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.sy-ans button{min-width:42px;min-height:38px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-family:var(--head);font-weight:800;font-size:1rem;cursor:pointer;padding:2px 10px}
+.sy-ans button.on{background:var(--ink);color:#fff}
+.sy-ans button.ok{background:#e3f6e7;border-color:#2e9e4f;color:#1c7a39}
+.sy-ans button.no{background:#fde7e5;border-color:#d93a34;color:#a52520}
+.sy-letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;max-width:760px}
+.sy-letters button{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:3px;cursor:pointer}
+.sy-letters button.on{background:#fff5d1;box-shadow:inset 0 0 0 3px #f7bd00}
+.sy-letters button.ok{background:#e3f6e7;border-color:#2e9e4f}
+.sy-letters button.no{background:#fde7e5;border-color:#d93a34}
+.sy-letters button.miss{outline:3px dashed #2e9e4f;outline-offset:1px}
+.sy-letters svg,.sy-word svg{width:100%;height:auto;display:block}
+.sy-word{max-width:640px;margin:8px 0}
+.sy-ff{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.sy-ff{grid-template-columns:minmax(0,1fr)}}
+.sy-ff .q{border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.sy-ff .q b{font-family:var(--head)}
+.sy-ff .q .btn{font-size:.88rem;padding:4px 10px}
+.sy-ff .q .btn.ok{background:#e3f6e7;border-color:#2e9e4f;color:#1c7a39}
+.sy-ff .q .btn.no{background:#fde7e5;border-color:#d93a34;color:#a52520}
+.sy-ws{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.sy-ws{grid-template-columns:minmax(0,1fr)}}
+.sy-ws svg{touch-action:none;max-width:560px}
+.sy-ws label{font-weight:700;font-size:.92rem;display:flex;gap:4px;align-items:center}
+.sy-handle{cursor:grab}
+.sy-names{display:grid;gap:4px;margin:6px 0}
+.sy-names div{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:3px 10px;font-weight:700;line-height:1.25;transition:background .2s}
+.sy-names div.yes{background:#e3f6e7;border-color:#2e9e4f}
+.sy-names .i{width:22px;text-align:center;flex:0 0 22px}
+.sy-ch{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px}
+.sy-ch li{border:2px dashed var(--line);border-radius:10px;padding:4px 10px;font-size:.93rem}
+.sy-ch li.done{border-style:solid;border-color:#2e9e4f;background:#f1faf3}
+.sy-ch li.done::before{content:"✅ "}
+.sy-pts{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.sy-pts span{border:2px solid var(--line);border-radius:8px;padding:1px 6px;font-weight:700;font-size:.88rem}
+.sy-pts span.on{border-color:#d93a34;background:#fde7e5}
+.sy-pts span.done{color:#1c7a39;border-color:#9fd9ae}
+.sy-box{border:3px solid #1f4e8c;border-radius:14px;padding:10px 16px;background:#f5f9ff;margin:12px 0}
+.sy-box b.t{font-family:var(--head);display:block;font-size:1.1rem;margin-bottom:4px}
+.sy-box ul,.sy-box ol{margin:.3em 0;padding-left:1.3em}.sy-box li{margin:.2em 0}
+.sy-spick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.sy-spick>div{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;line-height:1.45}
+.sy-spick b{font-family:var(--head)}
+.sy-spick svg{width:100%;max-width:170px;height:auto;display:block;margin:4px 0}
 </style>
 </head>
 <body>
@@ -641,6 +698,7 @@ function renderHome(){
   page.innerHTML = `<div class="sheet"><h1>Hallo Lena! 👋</h1>
   <p class="lead">Hier findest du für jedes Fach ein eigenes Heft. Such dir eins aus und leg los.</p>
   <div class="pf-banner"><a href="#/deutsch/deutsch-fit" style="--tc:#2a6fdb"><span class="em">🎯</span><span><b>Deutscharbeit-Trainer</b>Zeitformen, wörtliche Rede, Märchen fortsetzen</span></a>
+   <a href="#/mathe/symmetrie" style="--tc:#f7bd00"><span class="em">🦋</span><span><b>Neu in Mathe: Symmetrie</b>Spiegeln, Drehen, besondere Vierecke – mit Erklärfilmen</span></a>
    <a href="#/mathe/mathe-fit" style="--tc:#f7bd00"><span class="em">🎯</span><span><b>Mathearbeit-Trainer</b>Größen, Zeit, Zahlen und Geodreieck</span></a>
    <a href="#/englischarbeit" style="--tc:#5b2d9e"><span class="em">📝</span><span><b>Erste Englischarbeit</b>have got, a/an, can, Regeln, this/that – mit Übungsklausur</span></a></div>
   <div class="hefte">${SUBJECTS.filter(s=>!s.direct).map(s=>`<a class="heft" style="--tc:${s.c};--to:${s.on}" href="#/${s.id}">
@@ -9202,6 +9260,1166 @@ const PF_E_CH=[
     desc:"Unit 2: have got, a/an, can, Imperative, this/that, Wörter, Hören, Lesen, Schreiben – mit Übungsklausur und Spickzettel.",
     render:()=>{ location.replace("#/englischarbeit"); }}], true);
 })();
+
+
+/* =====================================================================
+   MATHE · Symmetrie & Vierecke (Mathebuch Kapitel II, S. 58–77)
+   Werkzeuge: Spiegel-Labor, Symmetrie-Detektiv, Buchstaben, Fehler-Finder,
+   Viereck-Werkstatt, Sortierer, Erklärfilme. Alle Lösungen werden berechnet.
+   ===================================================================== */
+const syR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const syPick=a=>a[Math.floor(Math.random()*a.length)];
+const syPt=p=>`(${p[0]}|${p[1]})`.replace(/-/g,"−");
+const syCm=n=>(Math.round(n*10)/10).toFixed(1).replace(".",",");
+/* Koordinaten-Eingabe lesen: "(8|6)", "A'(8|6)", "8|6", "8;6", "8 6", "8,6" */
+function syParse(s){
+  const t=String(s).replace(/[−–]/g,"-").replace(/[A-Za-zÄÖÜäöüß'’´`′″"=:]/g," ").replace(/[()\[\]{}]/g," ").trim();
+  const parts=t.split(/\s*[|;\/,]\s*|\s+/).filter(Boolean);
+  if(parts.length!==2||!parts.every(x=>/^-?\d+$/.test(x))) return null;
+  return [+parts[0],+parts[1]];
+}
+const syIs=want=>v=>{ const p=syParse(v); return !!p&&p[0]===want[0]&&p[1]===want[1]; };
+
+/* ---------- Geometrie ---------- */
+const sySame=(p,q)=>Math.abs(p[0]-q[0])<1e-6&&Math.abs(p[1]-q[1])<1e-6;
+function syRefl(p,a,b){ const dx=b[0]-a[0], dy=b[1]-a[1], t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy);
+  return [2*(a[0]+t*dx)-p[0], 2*(a[1]+t*dy)-p[1]]; }
+function sySimplify(P){ const Q=P.map(p=>p.slice()); let ch=true;
+  while(ch&&Q.length>3){ ch=false; for(let i=0;i<Q.length;i++){ const a=Q[(i-1+Q.length)%Q.length], b=Q[i], c=Q[(i+1)%Q.length];
+    if(sySame(a,b)||Math.abs((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]))<1e-9){ Q.splice(i,1); ch=true; break; } } }
+  return Q; }
+/* bildet die Abbildung f das Vieleck P genau auf sich selbst ab? */
+function syMaps(P,f){ const n=P.length, perm=[];
+  for(let i=0;i<n;i++){ const q=f(P[i]), j=P.findIndex(p=>sySame(p,q)); if(j<0) return false; perm.push(j); }
+  for(let i=0;i<n;i++){ const d=Math.abs(perm[i]-perm[(i+1)%n]); if(d!==1&&d!==n-1) return false; }
+  return true; }
+/* alle Symmetrieachsen: jede Achse ist Mittelsenkrechte von zwei Eckpunkten */
+function syAxes(P){ const out=[], seen=[];
+  for(let i=0;i<P.length;i++) for(let j=i+1;j<P.length;j++){
+    const m=[(P[i][0]+P[j][0])/2,(P[i][1]+P[j][1])/2], dx=P[j][0]-P[i][0], dy=P[j][1]-P[i][1], L=Math.hypot(dx,dy);
+    let nx=dx/L, ny=dy/L; if(nx<-1e-9||(Math.abs(nx)<1e-9&&ny<0)){ nx=-nx; ny=-ny; }
+    const k=[nx,ny,nx*m[0]+ny*m[1]];
+    if(seen.some(s=>Math.abs(s[0]-k[0])<1e-6&&Math.abs(s[1]-k[1])<1e-6&&Math.abs(s[2]-k[2])<1e-6)) continue;
+    seen.push(k); const a=m, b=[m[0]-dy,m[1]+dx];
+    if(syMaps(P,p=>syRefl(p,a,b))) out.push([a,b]); }
+  return out; }
+const syCenter=P=>[P.reduce((s,p)=>s+p[0],0)/P.length, P.reduce((s,p)=>s+p[1],0)/P.length];
+function syPointSym(P){ const c=syCenter(P); return syMaps(P,p=>[2*c[0]-p[0],2*c[1]-p[1]])?c:null; }
+const syCr=(u,w)=>u[0]*w[1]-u[1]*w[0], syDt=(u,w)=>u[0]*w[0]+u[1]*w[1], syL2=u=>u[0]*u[0]+u[1]*u[1];
+const syEq=(a,b)=>Math.abs(a-b)<1e-6*Math.max(1,Math.abs(a));
+/* Seiten schneiden sich echt? */
+function syX(p1,p2,p3,p4){ const d=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  const d1=d(p3,p4,p1), d2=d(p3,p4,p2), d3=d(p1,p2,p3), d4=d(p1,p2,p4);
+  return ((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0)); }
+/* Viereck ABCD untersuchen (Definitionen wie im Buch S. 69) */
+function syQuad(P){
+  const S=[0,1,2,3].map(i=>[P[(i+1)%4][0]-P[i][0],P[(i+1)%4][1]-P[i][1]]);
+  let ok=true; for(let i=0;i<4;i++){ if(syL2(S[i])<1e-9||Math.abs(syCr(S[i],S[(i+1)%4]))<1e-9) ok=false; }
+  if(ok&&(syX(P[0],P[1],P[2],P[3])||syX(P[1],P[2],P[3],P[0]))) ok=false;
+  if(!ok) return {ok:false};
+  const par=(i,j)=>Math.abs(syCr(S[i],S[j]))<1e-9*Math.max(1,syL2(S[i])*syL2(S[j]));
+  const p02=par(0,2), p13=par(1,3), L=S.map(syL2);
+  const right=[0,1,2,3].map(i=>Math.abs(syDt(S[(i+3)%4],S[i]))<1e-9*Math.max(1,L[i]*L[(i+3)%4]));
+  const allEq=syEq(L[0],L[1])&&syEq(L[1],L[2])&&syEq(L[2],L[3]);
+  const trapez=p02||p13, parallelogramm=p02&&p13, raute=allEq, rechteck=right.every(Boolean), quadrat=raute&&rechteck;
+  const ax=syAxes(P).length, pt=!!syPointSym(P);
+  return {ok:true,S,L,p02,p13,right,trapez,parallelogramm,raute,rechteck,quadrat,ax,pt,
+    names:[quadrat&&"Quadrat",rechteck&&"Rechteck",raute&&"Raute",parallelogramm&&"Parallelogramm",trapez&&"Trapez"].filter(Boolean)};
+}
+function syTri(P){
+  const S=[0,1,2].map(i=>[P[(i+1)%3][0]-P[i][0],P[(i+1)%3][1]-P[i][1]]), L=S.map(syL2);
+  if(Math.abs(syCr(S[0],S[1]))<1e-9) return {ok:false};
+  const e01=syEq(L[0],L[1]), e12=syEq(L[1],L[2]), e02=syEq(L[0],L[2]);
+  const right=[0,1,2].map(i=>Math.abs(syDt(S[(i+2)%3],S[i]))<1e-9*Math.max(1,L[i]*L[(i+2)%3]));
+  return {ok:true,S,L,right,gs:e01||e12||e02,gl:e01&&e12,rw:right.some(Boolean)};
+}
+
+/* ---------- Zeichen-Helfer ---------- */
+const syT=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-weight="800" font-size="${o.s||15}" fill="${o.f||"#1f2433"}" stroke="#fff" stroke-width="${o.h==null?4:o.h}" paint-order="stroke"${o.x||""}>${t}</text>`;
+function syGrid(o){ const {W,H,U,OX,OY}=o; let s="";
+  for(let i=0;i<=W;i++) s+=`<line x1="${OX+i*U}" y1="${OY}" x2="${OX+i*U}" y2="${OY+H*U}" stroke="#e1e7f2" stroke-width="1"/>`;
+  for(let j=0;j<=H;j++) s+=`<line x1="${OX}" y1="${OY+j*U}" x2="${OX+W*U}" y2="${OY+j*U}" stroke="#e1e7f2" stroke-width="1"/>`;
+  if(o.axes){ const y0=OY+H*U;
+    s+=`<line x1="${OX}" y1="${y0}" x2="${OX+W*U+12}" y2="${y0}" stroke="#1f2433" stroke-width="2"/><path d="M${OX+W*U+15} ${y0}l-10 -5v10z" fill="#1f2433"/>
+     <line x1="${OX}" y1="${y0}" x2="${OX}" y2="${OY-12}" stroke="#1f2433" stroke-width="2"/><path d="M${OX} ${OY-15}l-5 10h10z" fill="#1f2433"/>
+     <text x="${OX+W*U+10}" y="${y0+17}" font-size="13" font-weight="800">x</text><text x="${OX+8}" y="${OY-6}" font-size="13" font-weight="800">y</text>`;
+    for(let i=0;i<=W;i++) s+=`<text x="${OX+i*U}" y="${y0+15}" text-anchor="middle" font-size="11" font-weight="700" fill="#5d6475">${i}</text>`;
+    for(let j=1;j<=H;j++) s+=`<text x="${OX-6}" y="${OY+(H-j)*U+4}" text-anchor="end" font-size="11" font-weight="700" fill="#5d6475">${j}</text>`; }
+  return s; }
+/* Markierungen: rechte Winkel, gleich lange Seiten, parallele Seiten (P in Pixeln, info aus syQuad/syTri) */
+function syMarks(P,info,o={}){ const n=P.length; let s="";
+  const unit=(a,b)=>{ const dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy); return [dx/l,dy/l]; };
+  if(o.right!==false) info.right.forEach((r,i)=>{ if(!r) return; const V=P[i], u=unit(V,P[(i+1)%n]), w=unit(V,P[(i-1+n)%n]), k=13;
+    s+=`<path d="M${V[0]+u[0]*k} ${V[1]+u[1]*k}L${V[0]+u[0]*k+w[0]*k} ${V[1]+u[1]*k+w[1]*k}L${V[0]+w[0]*k} ${V[1]+w[1]*k}" fill="none" stroke="#2e9e4f" stroke-width="2.5"/>
+     <circle cx="${V[0]+(u[0]+w[0])*k*.5}" cy="${V[1]+(u[1]+w[1])*k*.5}" r="2" fill="#2e9e4f"/>`; });
+  if(o.eq!==false){ const grp=[], L=info.L; L.forEach((l,i)=>{ let g=grp.findIndex(x=>syEq(x.l,l)); if(g<0){ grp.push({l,m:[i]}); } else grp[g].m.push(i); });
+    let c=0; grp.filter(g=>g.m.length>1).forEach(g=>{ c++; g.m.forEach(i=>{ const a=P[i], b=P[(i+1)%n], u=unit(a,b), nn=[-u[1],u[0]], mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+      for(let t=0;t<c;t++){ const off=(t-(c-1)/2)*6; s+=`<line x1="${mx+u[0]*off-nn[0]*7}" y1="${my+u[1]*off-nn[1]*7}" x2="${mx+u[0]*off+nn[0]*7}" y2="${my+u[1]*off+nn[1]*7}" stroke="#7b3fb3" stroke-width="2.5"/>`; } }); }); }
+  if(o.par!==false&&n===4){ const chev=(i,cnt,dir)=>{ const a=P[i], b=P[(i+1)%4]; let u=unit(a,b); if(dir) u=[-u[0],-u[1]]; const nn=[-u[1],u[0]], mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2; let r="";
+        for(let t=0;t<cnt;t++){ const o2=(t-(cnt-1)/2)*7+ (o.eq!==false?14:0); const cx=mx+u[0]*o2, cy=my+u[1]*o2;
+          r+=`<path d="M${cx-u[0]*5+nn[0]*5} ${cy-u[1]*5+nn[1]*5}L${cx+u[0]*3} ${cy+u[1]*3}L${cx-u[0]*5-nn[0]*5} ${cy-u[1]*5-nn[1]*5}" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`; } return r; };
+    if(info.p02) s+=chev(0,1,false)+chev(2,1,true);
+    if(info.p13) s+=chev(1,2,false)+chev(3,2,true); }
+  return s; }
+/* Strecke einer Geraden im Rechteck [x0,x1]×[y0,y1] */
+function syClip(a,b,x0,y0,x1,y1){ const dx=b[0]-a[0], dy=b[1]-a[1]; let t0=-1e9, t1=1e9;
+  [[-dx,a[0]-x0],[dx,x1-a[0]],[-dy,a[1]-y0],[dy,y1-a[1]]].forEach(([p,q])=>{ if(Math.abs(p)<1e-12){ if(q<0){ t0=1; t1=0; } } else { const r=q/p; if(p<0) t0=Math.max(t0,r); else t1=Math.min(t1,r); } });
+  return t0>t1?null:[[a[0]+t0*dx,a[1]+t0*dy],[a[0]+t1*dx,a[1]+t1*dy]]; }
+let syN=0;
+function syAnimate(ms,f,done,alive){ const t0=performance.now(); const step=t=>{ if(alive&&!alive()) return; const k=Math.min(1,(t-t0)/ms), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; f(e); if(k<1) requestAnimationFrame(step); else if(done) done(); };
+  if(anReduced()){ f(1); if(done) done(); } else requestAnimationFrame(step); }
+const sySvgPt=(svg,e)=>{ const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const m=svg.getScreenCTM(); return m?pt.matrixTransform(m.inverse()):null; };
+
+/* =====================================================================
+   SPIEGEL-LABOR: Spiegelpunkte antippen (an einer Achse oder an Z)
+   ===================================================================== */
+function syLabor(kind){
+  const W=12,H=10,U=30,OX=30,OY=20, X=x=>OX+x*U, Y=y=>OY+(H-y)*U, N=["A","B","C"], P=kind==="punkt";
+  return wBox(`<div class="sy-task" data-task></div>
+    <svg class="sy-svg sy-click" viewBox="0 0 ${OX+W*U+26} ${OY+H*U+28}" role="img" aria-label="Koordinatensystem mit Dreieck und ${P?"Punkt Z":"Spiegelachse g"}"></svg>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn" data-tip>💡 Tipp</button><button type="button" class="btn" data-sol>👀 Lösung</button><button type="button" class="btn primary" data-new>🎲 Neue Aufgabe</button><span class="sy-score" data-sc></span></div>
+    <div class="fb" data-fb aria-live="polite"></div>`, box=>{
+    const svg=$("svg",box), fb=$("[data-fb]",box), task=$("[data-task]",box);
+    let T=null, placed=[], cur=0, wrong=0, tip=false, sol=false, score=0, miss=null;
+    const img=p=>{ const a=T.ax; if(P) return [2*a[0]-p[0],2*a[1]-p[1]];
+      if(a.t==="v") return [2*a.k-p[0],p[1]]; if(a.t==="h") return [p[0],2*a.k-p[1]];
+      if(a.t==="d") return [p[1]-a.k,p[0]+a.k]; return [a.k-p[1],a.k-p[0]]; };
+    const side=p=>{ const a=T.ax; return a.t==="v"?p[0]-a.k : a.t==="h"?p[1]-a.k : a.t==="d"?p[1]-p[0]-a.k : p[0]+p[1]-a.k; };
+    const axPts=()=>{ const a=T.ax; return a.t==="v"?[[a.k,0],[a.k,1]] : a.t==="h"?[[0,a.k],[1,a.k]] : a.t==="d"?[[0,a.k],[1,1+a.k]] : [[0,a.k],[1,a.k-1]]; };
+    function gen(){ for(let g=0;g<4000;g++){
+        let ax; if(P) ax=[syR(4,8),syR(3,7)];
+        else { const t=syPick(["v","v","h","h","d","a"]); ax={t,k:t==="v"?syR(4,8):t==="h"?syR(3,7):t==="d"?syR(-3,3):syR(9,13)}; }
+        T={ax, pts:[0,1,2].map(()=>[syR(0,W),syR(0,H)])};
+        const im=T.pts.map(img);
+        if(im.some(q=>q[0]<0||q[0]>W||q[1]<0||q[1]>H)) continue;
+        if(new Set(T.pts.concat(im).map(p=>p+"")).size<6) continue;
+        const ar=Math.abs(syCr([T.pts[1][0]-T.pts[0][0],T.pts[1][1]-T.pts[0][1]],[T.pts[2][0]-T.pts[0][0],T.pts[2][1]-T.pts[0][1]]));
+        if(ar<6||ar>40) continue;
+        if(!P){ const s=T.pts.map(side); if(!(s.every(v=>v>0)||s.every(v=>v<0))) continue;
+          if((ax.t==="d"||ax.t==="a")&&s.some(v=>Math.abs(v)%2)) continue; }
+        else { const z=ax; if(T.pts.some(p=>Math.abs(p[0]-z[0])+Math.abs(p[1]-z[1])<3)) continue;
+          if(!(T.pts.every(p=>p[0]<z[0])||T.pts.every(p=>p[0]>z[0])||T.pts.every(p=>p[1]<z[1])||T.pts.every(p=>p[1]>z[1]))) continue; }
+        break; }
+      placed=[]; cur=0; wrong=0; tip=false; sol=false; miss=null; fb.className="fb"; fb.textContent=""; draw(); }
+    const dirX=d=>d>0?`${d} nach rechts`:d<0?`${-d} nach links`:"0 nach links oder rechts";
+    const dirY=d=>d>0?`${d} nach oben`:d<0?`${-d} nach unten`:"0 nach oben oder unten";
+    function explain(i){ const p=T.pts[i], n=N[i], a=T.ax;
+      if(P){ const dx=a[0]-p[0], dy=a[1]-p[1]; return `Von ${n} bis Z gehst du <b>${dirX(dx)}</b> und <b>${dirY(dy)}</b>. Von Z aus gehst du noch einmal genauso weit: ${dirX(dx)} und ${dirY(dy)}. Dort liegt ${n}'.`; }
+      if(a.t==="v"){ const d=Math.abs(p[0]-a.k), l=p[0]<a.k; return `${n} liegt <b>${d} Kästchen ${l?"links":"rechts"}</b> von g. Also liegt ${n}' auf derselben Höhe <b>${d} Kästchen ${l?"rechts":"links"}</b> von g.`; }
+      if(a.t==="h"){ const d=Math.abs(p[1]-a.k), u=p[1]<a.k; return `${n} liegt <b>${d} Kästchen ${u?"unter":"über"}</b> g. Also liegt ${n}' genau senkrecht ${u?"darüber":"darunter"}, <b>${d} Kästchen ${u?"über":"unter"}</b> g.`; }
+      const st=Math.abs(side(p))/2; return `Die Hilfslinie ist senkrecht zu g – hier läuft sie <b>schräg durch die Kästchenecken</b>. Von ${n} bis g sind es <b>${st} Kästchendiagonale${st===1?"":"n"}</b>. Gehe hinter g noch einmal ${st} weiter.`; }
+    function draw(){ const a=T.ax; let s=syGrid({W,H,U,OX,OY,axes:true});
+      s+=`<defs><clipPath id="syc${box.id}"><rect x="${OX}" y="${OY}" width="${W*U}" height="${H*U}"/></clipPath></defs>`;
+      if(P){ s+=`<path d="M${X(a[0])-7} ${Y(a[1])-7}l14 14M${X(a[0])+7} ${Y(a[1])-7}l-14 14" stroke="#d93a34" stroke-width="3.5" stroke-linecap="round"/>${syT(X(a[0])+14,Y(a[1])+18,"Z",{f:"#c22d27",s:16,a:"start"})}`; }
+      else { const [p1,p2]=axPts(), seg=syClip(p1,p2,0,0,W,H); s+=`<line x1="${X(seg[0][0])}" y1="${Y(seg[0][1])}" x2="${X(seg[1][0])}" y2="${Y(seg[1][1])}" stroke="#d93a34" stroke-width="3.5"/>`;
+        const top=seg[0][1]>seg[1][1]?seg[0]:seg[1]; s+=syT(X(top[0])+(a.t==="h"?-12:12),Y(top[1])+(a.t==="h"?-8:16),"g",{f:"#c22d27",s:17}); }
+      const showTip=(tip||wrong>=2)&&cur<3&&!sol;
+      if(showTip){ const p=T.pts[cur], q=img(p), d=[q[0]-p[0],q[1]-p[1]], l=Math.hypot(d[0],d[1]), e=[d[0]/l*.7,d[1]/l*.7];
+        s+=`<line x1="${X(p[0]-e[0])}" y1="${Y(p[1]-e[1])}" x2="${X(q[0]+e[0])}" y2="${Y(q[1]+e[1])}" stroke="#2a6fdb" stroke-width="2.5" stroke-dasharray="7 6"/>`;
+        if(!P){ const f=[(p[0]+q[0])/2,(p[1]+q[1])/2], u=[d[0]/l,d[1]/l], [a1,a2]=axPts(), v0=[a2[0]-a1[0],a2[1]-a1[1]], vl=Math.hypot(v0[0],v0[1]), v=[v0[0]/vl,v0[1]/vl], k=.4;
+          s+=`<path d="M${X(f[0]+u[0]*k)} ${Y(f[1]+u[1]*k)}L${X(f[0]+u[0]*k+v[0]*k)} ${Y(f[1]+u[1]*k+v[1]*k)}L${X(f[0]+v[0]*k)} ${Y(f[1]+v[1]*k)}" fill="none" stroke="#2a6fdb" stroke-width="2"/>`; } }
+      s+=`<polygon points="${T.pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}" fill="rgba(42,111,219,.16)" stroke="#1f4e8c" stroke-width="2.5" stroke-linejoin="round"/>`;
+      T.pts.forEach((p,i)=>{ s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#1f4e8c"/>${syT(X(p[0])-10,Y(p[1])-9,N[i],{f:"#1f4e8c",s:16})}`; });
+      const shown=sol?T.pts.map(img):placed;
+      if(shown.length===3) s+=`<polygon points="${shown.map(p=>X(p[0])+","+Y(p[1])).join(" ")}" fill="rgba(247,189,0,.32)" stroke="#e67700" stroke-width="2.5" stroke-linejoin="round"/>`;
+      shown.forEach((p,i)=>{ s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="#2e9e4f"/>${syT(X(p[0])+12,Y(p[1])-9,N[i]+"'",{f:"#1c7a39",s:16})}`; });
+      if(miss) s+=`<path d="M${X(miss[0])-7} ${Y(miss[1])-7}l14 14M${X(miss[0])+7} ${Y(miss[1])-7}l-14 14" stroke="#d93a34" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+      svg.innerHTML=s;
+      const zt=P?` am Punkt <b>Z${syPt(T.ax)}</b>`:` an der roten Achse <b>g</b>`;
+      task.innerHTML = cur<3&&!sol ? `Spiegle das Dreieck ABC${zt}. Tippe auf die Stelle, wo <b style="color:#1c7a39">${N[cur]}'</b> hingehört.` : `Spiegle das Dreieck ABC${zt}.`;
+      $("[data-sc]",box).textContent=score?`⭐ ${score} geschafft`:""; }
+    svg.addEventListener("click",e=>{ if(!T||cur>=3||sol) return; const p=sySvgPt(svg,e); if(!p) return;
+      const gx=(p.x-OX)/U, gy=H-(p.y-OY)/U, rx=Math.round(gx), ry=Math.round(gy);
+      if(Math.hypot(gx-rx,gy-ry)>.45||rx<0||ry<0||rx>W||ry>H) return;
+      const want=img(T.pts[cur]);
+      if(rx===want[0]&&ry===want[1]){ placed.push(want); cur++; wrong=0; tip=false; miss=null; lpTone(660+cur*90,.12,.05);
+        if(cur===3){ score++; const im=T.pts.map(img); fb.className="fb ok";
+          fb.innerHTML=`🎉 Super, das Spiegelbild ist fertig: ${im.map((q,i)=>`${N[i]}'${syPt(q)}`).join(", ")}.<br>${P?"Probe: Dreh das Dreieck ABC in Gedanken eine halbe Drehung um Z – es landet genau auf A'B'C'.":"Probe: Falte in Gedanken an g – beide Dreiecke liegen genau aufeinander."}`; }
+        else { fb.className="fb ok"; fb.innerHTML=`✅ Richtig! ${N[cur-1]}'${syPt(want)}. Jetzt ${N[cur]}'.`; } }
+      else { wrong++; miss=[rx,ry]; fb.className="fb no"; fb.innerHTML=`Noch nicht. ${explain(cur)}${wrong>=2?" <br>Die blaue Hilfslinie zeigt dir den Weg.":""}`; lpTone(220,.15,.04); }
+      draw(); });
+    box.addEventListener("click",e=>{
+      if(e.target.closest("[data-new]")) gen();
+      if(e.target.closest("[data-tip]")&&cur<3&&!sol){ tip=true; fb.className="fb"; fb.innerHTML=`💡 ${explain(cur)}`; draw(); }
+      if(e.target.closest("[data-sol]")){ sol=true; miss=null; const im=T.pts.map(img); fb.className="fb"; fb.innerHTML=`Lösung: ${im.map((q,i)=>`${N[i]}'${syPt(q)}`).join(", ")}. Versuch danach eine neue Aufgabe!`; draw(); } });
+    gen();
+  }, "card pf-card");
+}
+
+/* =====================================================================
+   SYMMETRIE-DETEKTIV: Falten und Drehen ausprobieren
+   ===================================================================== */
+const SY_FIGS=(()=>{
+  const star=(n,R,r,cx,cy)=>{ const p=[]; for(let i=0;i<2*n;i++){ const a=-Math.PI/2+i*Math.PI/n, rr=i%2?r:R; p.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)]); } return p; };
+  const tri=[0,1,2].map(i=>{ const a=-Math.PI/2+i*2*Math.PI/3; return [5+4.8*Math.cos(a),5.8+4.8*Math.sin(a)]; });
+  return {
+   itraeger:{n:"I-Träger", p:[[0,0],[6,0],[6,2],[4,2],[4,6],[6,6],[6,8],[0,8],[0,6],[2,6],[2,2],[0,2]]},
+   pfeil:{n:"Pfeil", p:[[3,0],[6,3],[4,3],[4,9],[2,9],[2,3],[0,3]]},
+   stern5:{n:"Stern", p:star(5,4.8,1.9,5,5.3)},
+   stern4:{n:"Vierzack", p:[[0,4],[4,3],[5,1],[6,3],[10,4],[6,5],[5,7],[4,5]]},
+   quadrat:{n:"Quadrat", p:[[1,1],[7,1],[7,7],[1,7]]},
+   rechteck:{n:"Rechteck", p:[[0,2],[8,2],[8,6],[0,6]]},
+   raute:{n:"Raute", p:[[4,0],[8,3],[4,6],[0,3]]},
+   parallelogramm:{n:"Parallelogramm", p:[[0,6],[6,6],[8,2],[2,2]]},
+   trapez:{n:"Trapez", p:[[2,1],[6,1],[8,6],[0,6]]},
+   dreieck:{n:"gleichseitiges Dreieck", p:tri},
+   lform:{n:"L-Form", p:[[0,0],[2,0],[2,4],[6,4],[6,6],[0,6]]},
+   sform:{n:"S-Form", p:[[2,0],[6,0],[6,2],[4,2],[4,4],[0,4],[0,2],[2,2]]},
+   windrad:{n:"Windrad", p:[[0,-1],[0,-3],[1,-3],[1,0],[3,0],[3,1],[0,1],[0,3],[-1,3],[-1,0],[-3,0],[-3,-1]]},
+   kreis:{n:"Kreis", circle:true}
+  };
+})();
+function syFigInfo(f){ if(f.circle) return {axes:Infinity, point:true, c:[5,5]};
+  const P=sySimplify(f.p); return {P, axes:syAxes(P).length, axList:syAxes(P), point:!!syPointSym(P), c:syCenter(P)}; }
+function syDetektiv(o){
+  const ids=o.figs, S=340;
+  return wBox(`<div class="sy-figs" role="group" aria-label="Figur auswählen">${ids.map((k,i)=>`<button type="button" data-f="${k}">${syFigIcon(SY_FIGS[k])}<span>${SY_FIGS[k].n}</span></button>`).join("")}</div>
+   <div class="sy-det"><svg class="sy-svg" viewBox="0 0 ${S} ${S}" role="img" aria-label="Figur zum Untersuchen"></svg>
+   <div>
+    ${o.axes?`<p class="sy-h">1 · Falten: Passt die Figur auf sich selbst?</p>
+    <div class="row">${[["90","| senkrecht"],["0","— waagerecht"],["-45","╱ schräg"],["45","╲ schräg"]].map(a=>`<button type="button" class="btn" data-fold="${a[0]}">${a[1]}</button>`).join("")}</div>`:""}
+    ${o.point?`<p class="sy-h">${o.axes?"2":"1"} · Drehen: Passt die Figur nach einer halben Drehung?</p>
+    <div class="row"><button type="button" class="btn" data-rot>↻ Halbe Drehung um die Mitte</button></div>`:""}
+    <div class="fb" data-tfb aria-live="polite"></div>
+    <p class="sy-h">Deine Antwort</p>
+    ${o.axes?`<div style="font-weight:700">Wie viele Symmetrieachsen?</div><div class="sy-ans" data-q="ax">${[0,1,2,3,4,5,6].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join("")}<button type="button" data-v="inf">unendlich viele</button></div>`:""}
+    ${o.point?`<div style="font-weight:700">Punktsymmetrisch?</div><div class="sy-ans" data-q="pt"><button type="button" data-v="1">ja</button><button type="button" data-v="0">nein</button></div>`:""}
+    <div class="row"><button type="button" class="btn primary" data-chk>Prüfen</button><button type="button" class="btn" data-all>👀 Lösung zeigen</button></div>
+    <div class="fb" data-fb aria-live="polite"></div>
+   </div></div>`, box=>{
+    const svg=$(".sy-det > svg",box); let k=ids[0], F, I, sc, ox, oy, alive=true, busy=false;
+    const px=p=>[ox+p[0]*sc, oy+p[1]*sc];
+    function setup(){ F=SY_FIGS[k]; I=syFigInfo(F);
+      if(F.circle){ sc=30; ox=S/2-5*sc; oy=S/2-5*sc; }
+      else { const xs=I.P.map(p=>p[0]), ys=I.P.map(p=>p[1]), w=Math.max(...xs)-Math.min(...xs), h=Math.max(...ys)-Math.min(...ys);
+        sc=Math.min(34,250/Math.max(w,h)); ox=S/2-(Math.min(...xs)+w/2)*sc; oy=S/2-(Math.min(...ys)+h/2)*sc; }
+      box.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===k));
+      box.querySelectorAll(".sy-ans button").forEach(b=>b.classList.remove("on","ok","no"));
+      $("[data-fb]",box).className="fb"; $("[data-fb]",box).textContent=""; $("[data-tfb]",box).className="fb"; $("[data-tfb]",box).textContent="";
+      draw(); }
+    const shape=(attrs)=>F.circle?`<circle cx="${S/2}" cy="${S/2}" r="${4*sc}" ${attrs}/>`:`<polygon points="${I.P.map(p=>px(p).join(",")).join(" ")}" ${attrs}/>`;
+    function draw(extra){ let g=""; const sp=sc; for(let x=((ox%sp)+sp)%sp;x<=S;x+=sp) g+=`<line x1="${x}" y1="0" x2="${x}" y2="${S}" stroke="#eef1f6"/>`; for(let y=((oy%sp)+sp)%sp;y<=S;y+=sp) g+=`<line x1="0" y1="${y}" x2="${S}" y2="${y}" stroke="#eef1f6"/>`;
+      svg.innerHTML=`${g}${shape(`fill="#ffe27a" stroke="#1f2433" stroke-width="3" stroke-linejoin="round"`)}<g data-extra>${extra||""}</g><g data-copy>${shape(`fill="rgba(217,58,52,.18)" stroke="#d93a34" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round" opacity="0"`)}</g>`; }
+    const center=()=>F.circle?[S/2,S/2]:px(I.c);
+    function fold(deg){ if(busy) return; busy=true; const c=center(), r=deg*Math.PI/180, d=[Math.cos(r),Math.sin(r)];
+      const seg=[[c[0]-d[0]*400,c[1]-d[1]*400],[c[0]+d[0]*400,c[1]+d[1]*400]];
+      draw(`<line x1="${seg[0][0]}" y1="${seg[0][1]}" x2="${seg[1][0]}" y2="${seg[1][1]}" stroke="#1f2433" stroke-width="2.5" stroke-dasharray="10 7"/>`);
+      const cp=$("[data-copy]",svg), sh=cp.firstElementChild; sh.setAttribute("opacity","1");
+      const match=F.circle?true:syMaps(I.P,p=>syRefl(p,I.c,[I.c[0]+d[0],I.c[1]+d[1]]));
+      const tfb=$("[data-tfb]",box); tfb.className="fb"; tfb.textContent="Falten …";
+      syAnimate(1400,e=>{ cp.setAttribute("transform",`translate(${c[0]} ${c[1]}) rotate(${deg}) scale(1 ${1-2*e}) rotate(${-deg}) translate(${-c[0]} ${-c[1]})`); }, ()=>{ busy=false;
+        tfb.className="fb "+(match?"ok":"no"); tfb.innerHTML=match?"✅ Passt genau! Diese Faltlinie ist eine <b>Symmetrieachse</b>.":"❌ Passt nicht – die rot gestrichelte Figur liegt daneben. Hier ist <b>keine</b> Symmetrieachse."; lpTone(match?700:240,.14,.05); }, ()=>alive); }
+    function rot(){ if(busy) return; busy=true; const c=center(); draw(`<g><path d="M${c[0]-7} ${c[1]-7}l14 14M${c[0]+7} ${c[1]-7}l-14 14" stroke="#1f2433" stroke-width="3" stroke-linecap="round"/></g>`);
+      const cp=$("[data-copy]",svg); cp.firstElementChild.setAttribute("opacity","1"); const match=I.point; const tfb=$("[data-tfb]",box); tfb.className="fb"; tfb.textContent="Drehen …";
+      syAnimate(1600,e=>{ cp.setAttribute("transform",`rotate(${180*e} ${c[0]} ${c[1]})`); }, ()=>{ busy=false;
+        tfb.className="fb "+(match?"ok":"no"); tfb.innerHTML=match?"✅ Passt genau! Die Figur ist <b>punktsymmetrisch</b>. Der Drehpunkt ist das Symmetriezentrum Z.":"❌ Passt nicht – nach einer halben Drehung sieht die Figur anders aus. Sie ist <b>nicht punktsymmetrisch</b>."; lpTone(match?700:240,.14,.05); }, ()=>alive); }
+    function showAll(){ let ex=""; const c=center();
+      if(o.axes){ if(F.circle){ for(let i=0;i<8;i++){ const r=i*Math.PI/8; ex+=`<line x1="${c[0]-Math.cos(r)*160}" y1="${c[1]-Math.sin(r)*160}" x2="${c[0]+Math.cos(r)*160}" y2="${c[1]+Math.sin(r)*160}" stroke="#d93a34" stroke-width="2.5" stroke-dasharray="9 6"/>`; } }
+        else I.axList.forEach(([a,b])=>{ const A=px(a), B=px(b), sg=syClip(A,B,4,4,S-4,S-4); if(sg) ex+=`<line x1="${sg[0][0]}" y1="${sg[0][1]}" x2="${sg[1][0]}" y2="${sg[1][1]}" stroke="#d93a34" stroke-width="3" stroke-dasharray="9 6"/>`; }); }
+      if(o.point&&I.point) ex+=`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="#d93a34"/>${syT(c[0]+14,c[1]-10,"Z",{f:"#c22d27",s:17})}`;
+      draw(ex);
+      const ax=I.axes===Infinity?"unendlich viele Symmetrieachsen (jede Gerade durch den Mittelpunkt)":I.axes===0?"keine Symmetrieachse":I.axes===1?"genau eine Symmetrieachse":`${I.axes} Symmetrieachsen`;
+      const fb=$("[data-fb]",box); fb.className="fb"; fb.innerHTML=`<b>${F.n}:</b> ${o.axes?ax:""}${o.axes&&o.point?" · ":""}${o.point?(I.point?"punktsymmetrisch (rotes Z = Symmetriezentrum)":"nicht punktsymmetrisch"):""}.`; }
+    box.addEventListener("click",e=>{ const b=e.target;
+      const f=b.closest("[data-f]"); if(f){ k=f.dataset.f; setup(); return; }
+      const fo=b.closest("[data-fold]"); if(fo) return fold(+fo.dataset.fold);
+      if(b.closest("[data-rot]")) return rot();
+      const an=b.closest(".sy-ans button"); if(an){ an.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on","ok","no")); an.classList.add("on"); return; }
+      if(b.closest("[data-all]")) return showAll();
+      if(b.closest("[data-chk]")){ const fb=$("[data-fb]",box); const msgs=[]; let good=true, miss=false;
+        if(o.axes){ const s=$('[data-q="ax"] .on',box); if(!s) miss=true; else { const v=s.dataset.v==="inf"?Infinity:+s.dataset.v, ok=v===I.axes; s.classList.add(ok?"ok":"no"); if(!ok){ good=false; msgs.push("Die Zahl der Symmetrieachsen stimmt noch nicht – probiere das Falten in alle Richtungen."); } } }
+        if(o.point){ const s=$('[data-q="pt"] .on',box); if(!s) miss=true; else { const ok=(s.dataset.v==="1")===I.point; s.classList.add(ok?"ok":"no"); if(!ok){ good=false; msgs.push("Das mit der Punktsymmetrie stimmt noch nicht – probiere die halbe Drehung."); } } }
+        if(miss){ fb.className="fb no"; fb.textContent="Wähle zuerst deine Antwort aus."; return; }
+        fb.className="fb "+(good?"ok":"no"); fb.innerHTML=good?"🏆 Richtig! Tippe oben auf die nächste Figur.":msgs.join(" "); lpTone(good?780:220,.15,.05); } });
+    setup(); return ()=>{ alive=false; };
+  }, "card pf-card");
+}
+function syFigIcon(f){ if(f.circle) return `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffe27a" stroke="#1f2433" stroke-width="2"/></svg>`;
+  const xs=f.p.map(p=>p[0]), ys=f.p.map(p=>p[1]), mnx=Math.min(...xs), mny=Math.min(...ys), w=Math.max(...xs)-mnx, h=Math.max(...ys)-mny, s=20/Math.max(w,h);
+  return `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><polygon points="${f.p.map(p=>`${2+(p[0]-mnx)*s+(20-w*s)/2},${2+(p[1]-mny)*s+(20-h*s)/2}`).join(" ")}" fill="#ffe27a" stroke="#1f2433" stroke-width="1.6" stroke-linejoin="round"/></svg>`; }
+
+/* =====================================================================
+   BUCHSTABEN & WÖRTER (eigene Druckschrift: exakt symmetrisch gezeichnet)
+   v = senkrechte Achse, h = waagerechte Achse, p = punktsymmetrisch
+   ===================================================================== */
+const SY_ABC={
+ A:["M3 70L25 0L47 70M11 45H39","v"], B:["M6 0V70M6 0H28A17.5 17.5 0 0 1 28 35H6M6 35H28A17.5 17.5 0 0 1 28 70H6","h"],
+ C:["M42.56 10.25A22 35 0 1 0 42.56 59.75","h"], D:["M6 0V70H20A24 35 0 0 0 20 0Z","h"], E:["M44 0H6V70H44M6 35H36","h"],
+ F:["M44 0H6V70M6 35H36",""], G:["M42.56 10.25A22 35 0 1 0 49 35H30",""], H:["M6 0V70M44 0V70M6 35H44","vhp"],
+ I:["M25 0V70M13 0H37M13 70H37","vhp"], J:["M38 0V50A13 13 0 0 1 12 50",""], K:["M6 0V70M44 0L6 35L44 70","h"],
+ L:["M6 0V70H44",""], M:["M5 70V0L25 42L45 0V70","v"], N:["M6 70V0L44 70V0","p"],
+ O:["M25 0A21 35 0 1 0 25 70A21 35 0 1 0 25 0Z","vhp"], P:["M6 70V0H28A17.5 17.5 0 0 1 28 35H6",""],
+ Q:["M25 0A21 35 0 1 0 25 70A21 35 0 1 0 25 0ZM30 52L47 72",""], R:["M6 70V0H28A17.5 17.5 0 0 1 28 35H6M24 35L44 70",""],
+ S:["M40.16 8.75A17.5 17.5 0 1 0 25 35A17.5 17.5 0 1 1 9.84 61.25","p"], T:["M4 0H46M25 0V70","v"],
+ U:["M6 0V48A19 22 0 0 0 44 48V0","v"], V:["M4 0L25 70L46 0","v"], W:["M2 0L13 70L25 18L37 70L48 0","v"],
+ X:["M5 0L45 70M45 0L5 70","vhp"], Y:["M4 0L25 35L46 0M25 35V70","v"], Z:["M5 0H45L5 70H45","p"]
+};
+const syGlyph=(ch,x,col)=>`<path d="${SY_ABC[ch][0]}" transform="translate(${x} 0)" fill="none" stroke="${col||"#1f2433"}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+function syLetters(mode){ /* mode: "achse" | "punkt" */
+  const L=Object.keys(SY_ABC), need=L.filter(c=>mode==="punkt"?SY_ABC[c][1].includes("p"):/[vh]/.test(SY_ABC[c][1]));
+  return wBox(`<p style="margin-top:0">${mode==="punkt"?"Tippe alle Buchstaben an, die <b>punktsymmetrisch</b> sind – die also nach einer halben Drehung gleich aussehen.":"Tippe alle Buchstaben an, die <b>mindestens eine Symmetrieachse</b> haben."}</p>
+    <div class="sy-letters">${L.map(c=>`<button type="button" data-c="${c}" aria-label="Buchstabe ${c}"><svg viewBox="-12 -12 74 94" aria-hidden="true"><g data-ax></g>${syGlyph(c,0)}</svg></button>`).join("")}</div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn primary" data-chk>Prüfen</button><button type="button" class="btn" data-sol>👀 Lösung zeigen</button><button type="button" class="btn" data-rst>↺ Von vorn</button><span class="sy-score" data-cnt></span></div>
+    <div class="fb" data-fb aria-live="polite"></div>`, box=>{
+    const bs=[...box.querySelectorAll("[data-c]")], fb=$("[data-fb]",box);
+    const cnt=()=>{ $("[data-cnt]",box).textContent=`${bs.filter(b=>b.classList.contains("on")).length} markiert`; };
+    const clear=()=>bs.forEach(b=>{ b.classList.remove("ok","no","miss"); $("[data-ax]",b).innerHTML=""; });
+    const axes=c=>{ const s=SY_ABC[c][1]; let r="";
+      if(mode!=="punkt"&&s.includes("v")) r+=`<line x1="25" y1="-10" x2="25" y2="80" stroke="#d93a34" stroke-width="3" stroke-dasharray="6 5"/>`;
+      if(mode!=="punkt"&&s.includes("h")) r+=`<line x1="-10" y1="35" x2="60" y2="35" stroke="#d93a34" stroke-width="3" stroke-dasharray="6 5"/>`;
+      if(mode==="punkt"&&s.includes("p")) r+=`<circle cx="25" cy="35" r="5" fill="#d93a34"/>`; return r; };
+    box.addEventListener("click",e=>{ const b=e.target.closest("[data-c]");
+      if(b){ clear(); b.classList.toggle("on"); cnt(); fb.className="fb"; fb.textContent=""; return; }
+      if(e.target.closest("[data-chk]")){ let hit=0, wrong=0; bs.forEach(x=>{ const c=x.dataset.c, on=x.classList.contains("on"), ok=need.includes(c);
+          x.classList.toggle("ok",on&&ok); x.classList.toggle("no",on&&!ok); x.classList.toggle("miss",!on&&ok); if(on&&ok){ hit++; $("[data-ax]",x).innerHTML=axes(c); } if(on&&!ok) wrong++; });
+        const all=hit===need.length&&!wrong; fb.className="fb "+(all?"ok":"no");
+        fb.innerHTML=all?`🏆 Alle ${need.length} gefunden! ${mode==="punkt"?"":"Mehr als eine Achse haben <b>H, I, O</b> und <b>X</b>."}`:`${hit} von ${need.length} richtig${wrong?`, ${wrong} zu viel (rot)`:""}. Grün gestrichelt = noch nicht gefunden.`; }
+      if(e.target.closest("[data-sol]")){ bs.forEach(x=>{ const ok=need.includes(x.dataset.c); x.classList.toggle("on",ok); x.classList.remove("no","miss"); x.classList.toggle("ok",ok); $("[data-ax]",x).innerHTML=ok?axes(x.dataset.c):""; }); cnt();
+        fb.className="fb"; fb.innerHTML=mode==="punkt"?`Punktsymmetrisch sind: <b>${need.join(", ")}</b>. Der rote Punkt ist das Symmetriezentrum.`:`Eine Symmetrieachse haben: <b>${need.join(", ")}</b>. Mehr als eine Achse haben <b>H, I, O</b> und <b>X</b> (je zwei).`; }
+      if(e.target.closest("[data-rst]")){ bs.forEach(x=>x.classList.remove("on")); clear(); cnt(); fb.className="fb"; fb.textContent=""; } });
+    cnt();
+  }, "card pf-card");
+}
+function syWord(start){
+  return wBox(`<label style="font-weight:700">Dein Wort (nur A–Z): <input class="pf-in" data-w maxlength="9" value="${start||"OTTO"}" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:9em;text-transform:uppercase"></label>
+    <div class="lp-chips" style="margin-top:8px">${["OTTO","UHU","TAT","BOX","KOCH","DECKE","SOS","NOON","MATHE"].map(w=>`<button type="button" data-ex="${w}">${w}</button>`).join("")}</div>
+    <div class="sy-word"><svg viewBox="0 0 100 100" role="img" aria-label="Wort mit Symmetrieachsen"></svg></div><div class="fb" data-fb aria-live="polite"></div>`, box=>{
+    const inp=$("[data-w]",box), svg=$("svg",box), fb=$("[data-fb]",box);
+    function upd(){ const w=inp.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,9); if(!w){ svg.innerHTML=""; fb.className="fb"; fb.textContent="Tippe ein Wort ein."; return; }
+      const n=w.length, step=64, Wd=n*step-14, rev=w.split("").reverse().join("");
+      const v=w===rev&&[...w].every(c=>SY_ABC[c][1].includes("v")), h=[...w].every(c=>SY_ABC[c][1].includes("h")), p=w===rev&&[...w].every(c=>SY_ABC[c][1].includes("p"));
+      svg.setAttribute("viewBox",`-20 -20 ${Wd+40} 110`);
+      svg.innerHTML=[...w].map((c,i)=>syGlyph(c,i*step)).join("")
+        +(v?`<line x1="${Wd/2}" y1="-16" x2="${Wd/2}" y2="86" stroke="#d93a34" stroke-width="3.5" stroke-dasharray="8 6"/>`:"")
+        +(h?`<line x1="-16" y1="35" x2="${Wd+16}" y2="35" stroke="#d93a34" stroke-width="3.5" stroke-dasharray="8 6"/>`:"")
+        +(p?`<circle cx="${Wd/2}" cy="35" r="6" fill="#1d4ed8"/>`:"");
+      const parts=[]; if(v) parts.push("eine <b>senkrechte</b> Symmetrieachse"); if(h) parts.push("eine <b>waagerechte</b> Symmetrieachse");
+      fb.className="fb "+(v||h||p?"ok":"");
+      fb.innerHTML=(v||h?`✅ <b>${w}</b> hat ${parts.join(" und ")}.`:`<b>${w}</b> ist nicht achsensymmetrisch.`)+(p?` Außerdem ist es <b>punktsymmetrisch</b> (blauer Punkt = Zentrum).`:"")
+        +(!v&&!h&&!p?" Tipp: Für eine senkrechte Achse muss das Wort rückwärts gleich sein, und jeder Buchstabe braucht selbst eine senkrechte Achse.":""); }
+    inp.addEventListener("input",upd);
+    box.addEventListener("click",e=>{ const b=e.target.closest("[data-ex]"); if(b){ inp.value=b.dataset.ex; upd(); } });
+    upd();
+  }, "card pf-card");
+}
+
+/* =====================================================================
+   FINDE DEN FEHLER: Sind P' und Q' richtig gespiegelt?
+   ===================================================================== */
+function syFehler(kind){
+  const W=12,H=8,U=30,OX=14,OY=14, X=x=>OX+x*U, Y=y=>OY+(H-y)*U, P=kind==="punkt";
+  const ERR=P?[["ok","✅ richtig"],["line","❌ nicht auf einer Geraden durch Z"],["dist","❌ Abstand zu Z falsch"]]
+             :[["ok","✅ richtig"],["perp","❌ nicht senkrecht zur Achse"],["dist","❌ Abstand zur Achse falsch"]];
+  return wBox(`<div class="sy-ff"><svg class="sy-svg" viewBox="0 0 ${OX*2+W*U} ${OY*2+H*U}" role="img" aria-label="Punkte und ihre Spiegelpunkte"></svg><div data-qs></div></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn primary" data-new>🎲 Neue Aufgabe</button><span class="sy-score" data-sc></span></div>`, box=>{
+    const svg=$("svg",box), qs=$("[data-qs]",box); let T, score=0;
+    const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+    function mk(){ for(let g=0;g<5000;g++){
+        let ax, img, side, dir, nrm;
+        if(P){ ax=[syR(4,8),syR(3,5)]; img=p=>[2*ax[0]-p[0],2*ax[1]-p[1]]; }
+        else { const t=syPick(["v","h","d"]); ax={t,k:t==="v"?syR(5,7):t==="h"?syR(3,5):syR(-2,2)};
+          img=t==="v"?p=>[2*ax.k-p[0],p[1]]:t==="h"?p=>[p[0],2*ax.k-p[1]]:p=>[p[1]-ax.k,p[0]+ax.k];
+          side=t==="v"?p=>p[0]-ax.k:t==="h"?p=>p[1]-ax.k:p=>p[1]-p[0]-ax.k;
+          dir=t==="v"?[0,1]:t==="h"?[1,0]:[1,1]; nrm=t==="v"?[1,0]:t==="h"?[0,1]:[-1,1]; }
+        const errs=[syPick(ERR)[0],syPick(ERR)[0]]; if(errs[0]==="ok"&&errs[1]==="ok") errs[1]=ERR[1+syR(0,1)][0];
+        const pts=[], prs=[]; let bad=false;
+        for(let i=0;i<2;i++){ const p=[syR(1,W-1),syR(1,H-1)]; let q=img(p);
+          if(!P){ const s=side(p); if(s===0||(ax.t==="d"&&Math.abs(s)%2)) { bad=true; break; }
+            if(errs[i]==="perp"){ const t=syPick([-2,-1,1,2]); q=[q[0]+dir[0]*t,q[1]+dir[1]*t]; }
+            if(errs[i]==="dist"){ const sg=Math.sign(side(q)), t=syPick([1,-1]); if(t<0&&Math.abs(side(q))<(ax.t==="d"?4:2)){ bad=true; break; } q=[q[0]+nrm[0]*sg*t*(ax.t==="d"?1:1),q[1]+nrm[1]*sg*t]; } }
+          else { if(p[0]===ax[0]&&p[1]===ax[1]){ bad=true; break; }
+            const d=[q[0]-ax[0],q[1]-ax[1]], gg=gcd(d[0],d[1]), st=[d[0]/gg,d[1]/gg];
+            if(errs[i]==="dist"){ const t=syPick([1,-1]); if(t<0&&gg<2){ bad=true; break; } q=[q[0]+st[0]*t,q[1]+st[1]*t]; }
+            if(errs[i]==="line"){ const o=syPick([[1,0],[0,1],[-1,0],[0,-1]]); q=[q[0]+o[0],q[1]+o[1]]; if(syCr([q[0]-ax[0],q[1]-ax[1]],[p[0]-ax[0],p[1]-ax[1]])===0){ bad=true; break; } } }
+          if(q[0]<1||q[0]>W-1||q[1]<1||q[1]>H-1){ bad=true; break; } pts.push(p); prs.push(q); }
+        if(bad) continue;
+        const all=pts.concat(prs); if(new Set(all.map(p=>p+"")).size<4) continue;
+        if(!P&&ax.t==="d"&&errs.includes("dist")){ /* Abstand muss sichtbar anders sein */ }
+        T={ax,pts,prs,errs,ans:[null,null]}; return; } }
+    function draw(){ const a=T.ax; let s=syGrid({W,H,U,OX,OY});
+      if(P) s+=`<path d="M${X(a[0])-7} ${Y(a[1])-7}l14 14M${X(a[0])+7} ${Y(a[1])-7}l-14 14" stroke="#d93a34" stroke-width="3.5" stroke-linecap="round"/>${syT(X(a[0])+13,Y(a[1])+18,"Z",{f:"#c22d27",s:16,a:"start"})}`;
+      else { const p1=a.t==="v"?[a.k,0]:a.t==="h"?[0,a.k]:[0,a.k], p2=a.t==="v"?[a.k,1]:a.t==="h"?[1,a.k]:[1,1+a.k], sg=syClip(p1,p2,0,0,W,H);
+        s+=`<line x1="${X(sg[0][0])}" y1="${Y(sg[0][1])}" x2="${X(sg[1][0])}" y2="${Y(sg[1][1])}" stroke="#d93a34" stroke-width="3.5"/>`;
+        const top=sg[0][1]>sg[1][1]?sg[0]:sg[1]; s+=syT(X(top[0])+(a.t==="h"?-12:13),Y(top[1])+(a.t==="h"?-8:16),"g",{f:"#c22d27",s:17}); }
+      const nm=["P","Q"], col=["#1f4e8c","#7b3fb3"];
+      T.pts.forEach((p,i)=>{ const q=T.prs[i];
+        s+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="${col[i]}" stroke-width="1.6" stroke-dasharray="5 5" opacity=".7"/>`;
+        [[p,nm[i]],[q,nm[i]+"'"]].forEach(([r,t])=>{ s+=`<path d="M${X(r[0])-6} ${Y(r[1])-6}l12 12M${X(r[0])+6} ${Y(r[1])-6}l-12 12" stroke="${col[i]}" stroke-width="3" stroke-linecap="round"/>${syT(X(r[0])+9,Y(r[1])-8,t,{f:col[i],s:15,a:"start"})}`; }); });
+      svg.innerHTML=s;
+      qs.innerHTML=["P","Q"].map((n,i)=>`<div class="q" data-i="${i}"><b>Ist ${n}' richtig gespiegelt?</b><div class="row" style="margin-top:4px">${ERR.map(e=>`<button type="button" class="btn" data-e="${e[0]}">${e[1]}</button>`).join("")}</div><div class="fb" data-f></div></div>`).join(""); }
+    function why(i){ const e=T.errs[i], n=["P","Q"][i];
+      if(e==="ok") return P?`${n}' liegt auf der Geraden durch ${n} und Z, und Z liegt genau in der Mitte.`:`Die Strecke ${n}${n}' steht senkrecht auf g, und g liegt genau in der Mitte.`;
+      if(e==="perp") return `${n} und ${n}' sind zwar gleich weit von g entfernt, aber die Strecke ${n}${n}' steht <b>nicht senkrecht</b> auf g.`;
+      if(e==="line") return `${n}' liegt <b>nicht</b> auf der Geraden durch ${n} und Z. Die Hilfslinie muss genau durch Z gehen.`;
+      return P?`${n}' liegt zwar auf der Geraden durch Z, aber ${n} und ${n}' sind <b>nicht gleich weit</b> von Z entfernt.`:`Die Strecke ${n}${n}' steht zwar senkrecht auf g, aber ${n} und ${n}' sind <b>nicht gleich weit</b> von g entfernt.`; }
+    box.addEventListener("click",e=>{ const b=e.target.closest("[data-e]");
+      if(b){ const q=b.closest(".q"), i=+q.dataset.i; if(T.ans[i]) return; const ok=b.dataset.e===T.errs[i]; T.ans[i]=ok?"ok":"no";
+        b.classList.add(ok?"ok":"no"); if(!ok) $(`[data-e="${T.errs[i]}"]`,q).classList.add("ok");
+        const f=$("[data-f]",q); f.className="fb "+(ok?"ok":"no"); f.innerHTML=(ok?"Richtig! ":"Nicht ganz. ")+why(i);
+        if(T.ans.every(Boolean)&&T.ans.every(x=>x==="ok")){ score++; $("[data-sc]",box).textContent=`⭐ ${score}`; } return; }
+      if(e.target.closest("[data-new]")){ mk(); draw(); } });
+    mk(); draw();
+  }, "card pf-card");
+}
+
+/* =====================================================================
+   VIERECK-WERKSTATT: Ecken ziehen – Namen und Symmetrie live
+   ===================================================================== */
+const SY_CHAL=[
+ ["tz","ein Trapez, das <b>kein</b> Parallelogramm ist",q=>q.trapez&&!q.parallelogramm],
+ ["pa","ein Parallelogramm, das weder Rechteck noch Raute ist",q=>q.parallelogramm&&!q.rechteck&&!q.raute],
+ ["ra","eine Raute, die <b>kein</b> Quadrat ist",q=>q.raute&&!q.quadrat],
+ ["re","ein Rechteck, das <b>kein</b> Quadrat ist",q=>q.rechteck&&!q.quadrat],
+ ["qs","ein <b>schräg</b> liegendes Quadrat (keine Seite auf einer Kästchenlinie)",q=>q.quadrat&&q.S.every(v=>v[0]!==0&&v[1]!==0)],
+ ["gt","ein Trapez mit genau <b>einer</b> Symmetrieachse",q=>q.trapez&&!q.parallelogramm&&q.ax===1],
+ ["pn","ein Viereck, das punktsymmetrisch, aber <b>nicht</b> achsensymmetrisch ist",q=>q.pt&&q.ax===0],
+ ["e1","ein Viereck mit genau einer Symmetrieachse, das <b>kein</b> Trapez ist",q=>q.ax===1&&!q.trapez]
+];
+function syWerkstatt(){
+  const W=13,H=10,U=30,OX=16,OY=16, X=x=>OX+x*U, Y=y=>OY+y*U, N=["A","B","C","D"];
+  return wBox(`<div class="sy-ws"><div><svg class="sy-svg" viewBox="0 0 ${OX*2+W*U} ${OY*2+H*U}" role="img" aria-label="Viereck mit verschiebbaren Ecken A, B, C, D"></svg>
+     <div class="row" style="margin-top:6px"><label><input type="checkbox" data-o="mk" checked> Markierungen</label><label><input type="checkbox" data-o="dg"> Diagonalen</label><label><input type="checkbox" data-o="ax"> Symmetrieachsen</label></div>
+     <div class="lp-chips" style="margin-top:6px">${[["Quadrat",[[3,8],[8,8],[8,3],[3,3]]],["Rechteck",[[2,8],[10,8],[10,4],[2,4]]],["Raute",[[2,7],[7,7],[10,3],[5,3]]],["Parallelogramm",[[2,8],[9,8],[11,4],[4,4]]],["Trapez",[[2,8],[11,8],[8,3],[4,3]]],["Viereck",[[2,8],[9,9],[11,3],[3,3]]]].map(v=>`<button type="button" data-start='${JSON.stringify(v[1])}'>${v[0]}</button>`).join("")}</div></div>
+    <div><p class="sy-h" style="margin-top:0">Welche Namen passen?</p><div class="sy-names" data-names></div><div data-sym style="font-weight:700;margin:6px 0"></div>
+     <p class="sy-h">Baue …</p><ul class="sy-ch" data-ch></ul><small style="color:var(--muted)">Ziehe die Ecken mit dem Finger oder der Maus. Sie rasten auf den Kästchenecken ein.</small></div></div>`, box=>{
+    const svg=$("svg",box); let P=[[2,8],[9,8],[11,4],[4,4]], drag=-1; const opt={mk:true,dg:false,ax:false};
+    const done=new Set(pfGet("sy-ws",[]));
+    function draw(){ const q=syQuad(P), Pp=P.map(p=>[X(p[0]),Y(p[1])]); let s=syGrid({W,H,U,OX,OY});
+      s+=`<polygon points="${Pp.map(p=>p.join(",")).join(" ")}" fill="${q.ok?"#ffe27a":"#fde7e5"}" fill-opacity=".85" stroke="#1f2433" stroke-width="3" stroke-linejoin="round"/>`;
+      if(q.ok){ if(opt.dg) s+=`<line x1="${Pp[0][0]}" y1="${Pp[0][1]}" x2="${Pp[2][0]}" y2="${Pp[2][1]}" stroke="#5d6475" stroke-width="2" stroke-dasharray="6 5"/><line x1="${Pp[1][0]}" y1="${Pp[1][1]}" x2="${Pp[3][0]}" y2="${Pp[3][1]}" stroke="#5d6475" stroke-width="2" stroke-dasharray="6 5"/>`;
+        if(opt.ax){ syAxes(P).forEach(([a,b])=>{ const sg=syClip([X(a[0]),Y(a[1])],[X(b[0]),Y(b[1])],OX,OY,OX+W*U,OY+H*U); if(sg) s+=`<line x1="${sg[0][0]}" y1="${sg[0][1]}" x2="${sg[1][0]}" y2="${sg[1][1]}" stroke="#d93a34" stroke-width="2.5" stroke-dasharray="9 6"/>`; });
+          const z=syPointSym(P); if(z) s+=`<circle cx="${X(z[0])}" cy="${Y(z[1])}" r="5" fill="#d93a34"/>`; }
+        if(opt.mk) s+=syMarks(Pp,q); }
+      const sl=["a","b","c","d"]; Pp.forEach((p,i)=>{ const n=Pp[(i+1)%4], mx=(p[0]+n[0])/2, my=(p[1]+n[1])/2, c=[(Pp[0][0]+Pp[2][0])/2,(Pp[0][1]+Pp[2][1])/2], d=[mx-c[0],my-c[1]], l=Math.hypot(d[0],d[1])||1;
+        s+=syT(mx+d[0]/l*16,my+d[1]/l*16+5,sl[i],{s:14,f:"#5d6475",x:' font-style="italic"'}); });
+      Pp.forEach((p,i)=>{ const c=[(Pp[0][0]+Pp[2][0])/2,(Pp[0][1]+Pp[2][1])/2], d=[p[0]-c[0],p[1]-c[1]], l=Math.hypot(d[0],d[1])||1;
+        s+=`<circle class="sy-handle" data-h="${i}" cx="${p[0]}" cy="${p[1]}" r="14" fill="#fff" stroke="#1f2433" stroke-width="3"/>${syT(p[0],p[1]+5,N[i],{s:14,h:0,x:' pointer-events="none"'})}`; });
+      svg.innerHTML=s;
+      const nm=$("[data-names]",box);
+      if(!q.ok){ nm.innerHTML=`<div>⚠️ Das ist kein richtiges Viereck – Seiten kreuzen oder berühren sich, oder drei Ecken liegen auf einer Linie.</div>`; $("[data-sym]",box).textContent=""; }
+      else { nm.innerHTML=[["Trapez","trapez","zwei gegenüberliegende Seiten parallel"],["Parallelogramm","parallelogramm","beide Paare gegenüberliegender Seiten parallel"],["Raute","raute","vier gleich lange Seiten"],["Rechteck","rechteck","benachbarte Seiten senkrecht"],["Quadrat","quadrat","vier gleich lange Seiten und rechte Winkel"]]
+          .map(([n,k,t])=>`<div class="${q[k]?"yes":""}"><span class="i">${q[k]?"✅":"–"}</span><span>${n}<br><small style="font-weight:400;color:var(--muted)">${t}</small></span></div>`).join("");
+        $("[data-sym]",box).innerHTML=`${q.ax===0?"keine Symmetrieachse":q.ax===1?"1 Symmetrieachse":q.ax+" Symmetrieachsen"} · ${q.pt?"punktsymmetrisch":"nicht punktsymmetrisch"}`;
+        SY_CHAL.forEach(c=>{ if(c[2](q)) done.add(c[0]); }); pfSet("sy-ws",[...done]); }
+      $("[data-ch]",box).innerHTML=SY_CHAL.map(c=>`<li class="${done.has(c[0])?"done":""}">${c[1]}</li>`).join("")+(done.size?`<li style="border:0;padding:0"><button type="button" class="btn" data-reset style="font-size:.85rem;padding:2px 10px">Aufgaben zurücksetzen</button></li>`:""); }
+    svg.addEventListener("pointerdown",e=>{ const h=e.target.closest("[data-h]"); if(!h) return; drag=+h.dataset.h; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+    svg.addEventListener("pointermove",e=>{ if(drag<0) return; const p=sySvgPt(svg,e); if(!p) return;
+      const x=Math.max(0,Math.min(W,Math.round((p.x-OX)/U))), y=Math.max(0,Math.min(H,Math.round((p.y-OY)/U)));
+      if(P[drag][0]===x&&P[drag][1]===y) return; if(P.some((q,i)=>i!==drag&&q[0]===x&&q[1]===y)) return; P[drag]=[x,y]; draw(); });
+    const end=()=>{ drag=-1; }; svg.addEventListener("pointerup",end); svg.addEventListener("pointercancel",end);
+    box.addEventListener("change",e=>{ const c=e.target.closest("[data-o]"); if(c){ opt[c.dataset.o]=c.checked; draw(); } });
+    box.addEventListener("click",e=>{ const b=e.target.closest("[data-start]"); if(b){ P=JSON.parse(b.dataset.start); draw(); }
+      if(e.target.closest("[data-reset]")){ done.clear(); pfSet("sy-ws",[]); draw(); } });
+    draw();
+  }, "card pf-card");
+}
+
+/* =====================================================================
+   SORTIERER: Welche Namen passen? (Dreiecke / Vierecke auf dem Gitter)
+   ===================================================================== */
+function syGenQuad(){ const vecs=[]; for(let a=-5;a<=5;a++) for(let b=-5;b<=5;b++) if(a||b) vecs.push([a,b]);
+  const types=["allg","trapez","parallelogramm","raute","rechteck","quadrat"];
+  const t=syPick(types);
+  for(let g=0;g<20000;g++){ let v,w,P;
+    if(t==="quadrat"){ v=syPick(vecs.filter(u=>syL2(u)>=9&&syL2(u)<=25)); w=[-v[1],v[0]]; }
+    else if(t==="rechteck"){ v=syPick(vecs.filter(u=>syL2(u)>=4&&syL2(u)<=25)); const k=syPick([2,1/2]); w=[-v[1]*k,v[0]*k]; if(!Number.isInteger(w[0])||!Number.isInteger(w[1])) continue; }
+    else if(t==="raute"){ const L=syPick([5,10,13,17,25]); const c=vecs.filter(u=>syL2(u)===L); v=syPick(c); w=syPick(c); }
+    else { v=syPick(vecs.filter(u=>syL2(u)>=9)); w=syPick(vecs.filter(u=>syL2(u)>=9)); }
+    if(t==="trapez"){ const g0=(a,b)=>b?g0(b,a%b):Math.abs(a); const gg=g0(v[0],v[1]), u=[v[0]/gg,v[1]/gg], m=gg+syPick([-2,-1,1,2]); if(m<1) continue; P=[[0,0],v,[w[0]+u[0]*m,w[1]+u[1]*m],w]; }
+    else if(t==="allg"){ P=[[0,0],v,[v[0]+w[0]+syR(-2,2),v[1]+w[1]+syR(-2,2)],w]; }
+    else P=[[0,0],v,[v[0]+w[0],v[1]+w[1]],w];
+    const xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), mx=Math.min(...xs), my=Math.min(...ys); P=P.map(p=>[p[0]-mx+1,p[1]-my+1]);
+    if(Math.max(...P.map(p=>p[0]))>11||Math.max(...P.map(p=>p[1]))>8) continue;
+    const q=syQuad(P); if(!q.ok) continue;
+    const L=q.L.map(Math.sqrt); let close=false; for(let i=0;i<4;i++) for(let j=i+1;j<4;j++) if(!syEq(q.L[i],q.L[j])&&Math.abs(L[i]-L[j])<.4) close=true; if(close) continue;
+    let fuzzy=false; [[0,2],[1,3]].forEach(([i,j])=>{ const sn=Math.abs(syCr(q.S[i],q.S[j]))/Math.sqrt(q.L[i]*q.L[j]); if(sn>1e-9&&sn<.16) fuzzy=true; });
+    for(let i=0;i<4;i++){ const cs=Math.abs(syDt(q.S[(i+3)%4],q.S[i]))/Math.sqrt(q.L[i]*q.L[(i+3)%4]); if(cs>1e-9&&cs<.14) fuzzy=true; } if(fuzzy) continue;
+    if(t==="allg"&&q.trapez) continue; if(t==="parallelogramm"&&(q.raute||q.rechteck)) continue;
+    const want={trapez:q.trapez&&!q.parallelogramm,parallelogramm:q.parallelogramm&&!q.raute&&!q.rechteck,raute:q.raute&&!q.quadrat,rechteck:q.rechteck&&!q.quadrat,quadrat:q.quadrat,allg:!q.trapez};
+    if(!want[t]) continue; return P; } return [[1,1],[6,1],[6,5],[1,5]]; }
+function syGenTri(){ const vecs=[]; for(let a=-6;a<=6;a++) for(let b=-6;b<=6;b++) if(a||b) vecs.push([a,b]);
+  const t=syPick(["gs","rw","gsrw","allg"]);
+  for(let g=0;g<20000;g++){ let v,w;
+    if(t==="gs"){ const L=syPick([10,13,17,20,25,26,29]); const c=vecs.filter(u=>syL2(u)===L); v=syPick(c); w=syPick(c); }
+    else if(t==="rw"){ v=syPick(vecs.filter(u=>syL2(u)>=4&&syL2(u)<=36)); const k=syPick([2,1/2,3/2,2/3]); w=[-v[1]*k,v[0]*k]; if(!Number.isInteger(w[0])||!Number.isInteger(w[1])) continue; }
+    else if(t==="gsrw"){ v=syPick(vecs.filter(u=>syL2(u)>=9&&syL2(u)<=36)); w=[-v[1],v[0]]; }
+    else { v=syPick(vecs.filter(u=>syL2(u)>=9)); w=syPick(vecs.filter(u=>syL2(u)>=9)); }
+    let P=[[0,0],v,w]; const xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), mx=Math.min(...xs), my=Math.min(...ys); P=P.map(p=>[p[0]-mx+1,p[1]-my+1]);
+    if(Math.max(...P.map(p=>p[0]))>11||Math.max(...P.map(p=>p[1]))>8) continue;
+    const q=syTri(P); if(!q.ok) continue; const ar=Math.abs(syCr(q.S[0],q.S[1])); if(ar<8) continue;
+    const L=q.L.map(Math.sqrt); let close=false; for(let i=0;i<3;i++) for(let j=i+1;j<3;j++) if(!syEq(q.L[i],q.L[j])&&Math.abs(L[i]-L[j])<.4) close=true; if(close) continue;
+    const ok={gs:q.gs&&!q.rw,rw:q.rw&&!q.gs,gsrw:q.gs&&q.rw,allg:!q.gs&&!q.rw}[t]; if(!ok) continue;
+    /* kein fast-rechter Winkel, der nur knapp daneben liegt */
+    let near=false; for(let i=0;i<3;i++){ const a=q.S[(i+2)%3], b=q.S[i], cs=-syDt(a,b)/Math.sqrt(syL2(a)*syL2(b)); if(!q.right[i]&&Math.abs(cs)<.12) near=true; } if(near) continue;
+    return P; } return [[1,1],[7,1],[1,6]]; }
+function sySort(kind){ /* "drei" | "vier" */
+  const W=12,H=9,U=30,OX=14,OY=14, X=x=>OX+x*U, Y=y=>OY+y*U, V=kind==="vier";
+  const OPTS=V?[["trapez","Trapez"],["parallelogramm","Parallelogramm"],["raute","Raute"],["rechteck","Rechteck"],["quadrat","Quadrat"],["none","nichts davon"]]
+              :[["gs","gleichschenklig"],["gl","gleichseitig"],["rw","rechtwinklig"],["none","nichts davon"]];
+  return wBox(`<p style="margin-top:0">${V?"Welche Namen passen zu diesem Viereck? Tippe <b>alle</b> passenden an.":"Welche Namen passen zu diesem Dreieck? Tippe <b>alle</b> passenden an."} Mit 📏 kannst du nachmessen wie mit dem Geodreieck (1 Kästchen = 5 mm).</p>
+    <svg class="sy-svg" viewBox="0 0 ${OX*2+W*U} ${OY*2+H*U}" style="max-width:520px" role="img" aria-label="${V?"Viereck":"Dreieck"} auf Kästchenpapier"></svg>
+    <div class="sy-ans" data-q style="margin-top:8px">${OPTS.map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>
+    <div class="row"><button type="button" class="btn primary" data-chk>Prüfen</button><button type="button" class="btn" data-ms>📏 Messen</button><button type="button" class="btn" data-new>🎲 Nächste Figur</button><span class="sy-score" data-sc></span></div>
+    <div class="fb" data-fb aria-live="polite"></div>`, box=>{
+    const svg=$("svg",box), fb=$("[data-fb]",box); let P, info, meas=false, done=false, r=0, n=0;
+    const truth=()=>{ if(V){ const t=["trapez","parallelogramm","raute","rechteck","quadrat"].filter(k=>info[k]); return t.length?t:["none"]; }
+      const t=[]; if(info.gs) t.push("gs"); if(info.gl) t.push("gl"); if(info.rw) t.push("rw"); return t.length?t:["none"]; };
+    function draw(){ const Pp=P.map(p=>[X(p[0]),Y(p[1])]); let s=syGrid({W,H,U,OX,OY});
+      s+=`<polygon points="${Pp.map(p=>p.join(",")).join(" ")}" fill="${V?"#cfe3ff":"#ffe1c2"}" stroke="#1f2433" stroke-width="3" stroke-linejoin="round"/>`;
+      if(meas){ s+=syMarks(Pp,info,{par:false,eq:false});
+        Pp.forEach((p,i)=>{ const nx=Pp[(i+1)%Pp.length], mx=(p[0]+nx[0])/2, my=(p[1]+nx[1])/2, c=syCenter(Pp), d=[mx-c[0],my-c[1]], l=Math.hypot(d[0],d[1])||1;
+          s+=syT(mx+d[0]/l*20,my+d[1]/l*20+5,syCm(Math.sqrt(info.L[i])*.5)+" cm",{s:13,f:"#7b3fb3"}); }); }
+      svg.innerHTML=s; }
+    function next(){ P=V?syGenQuad():syGenTri(); info=V?syQuad(P):syTri(P); meas=false; done=false; box.querySelectorAll("[data-q] button").forEach(b=>b.classList.remove("on","ok","no")); fb.className="fb"; fb.textContent=""; draw(); }
+    box.addEventListener("click",e=>{ const b=e.target.closest("[data-q] button");
+      if(b&&!done){ if(b.dataset.v==="none") box.querySelectorAll("[data-q] button").forEach(x=>x.classList.remove("on")); else $('[data-v="none"]',box).classList.remove("on"); b.classList.toggle("on"); return; }
+      if(e.target.closest("[data-ms]")){ meas=!meas; draw(); return; }
+      if(e.target.closest("[data-new]")) return next();
+      if(e.target.closest("[data-chk]")&&!done){ const sel=[...box.querySelectorAll("[data-q] .on")].map(x=>x.dataset.v); if(!sel.length){ fb.className="fb no"; fb.textContent="Tippe zuerst die passenden Namen an."; return; }
+        const t=truth(), ok=sel.length===t.length&&sel.every(x=>t.includes(x)); done=true; n++; if(ok) r++;
+        box.querySelectorAll("[data-q] button").forEach(x=>{ const yes=t.includes(x.dataset.v); if(yes) x.classList.add("ok"); else if(x.classList.contains("on")) x.classList.add("no"); });
+        const lab=Object.fromEntries(OPTS); let why="";
+        if(V){ why=info.quadrat?"Vier gleich lange Seiten und vier rechte Winkel – darum passen alle fünf Namen.":info.rechteck?"Alle Winkel sind rechte Winkel, aber die Seiten sind nicht alle gleich lang.":info.raute?"Alle vier Seiten sind gleich lang, aber es gibt keine rechten Winkel.":info.parallelogramm?"Beide Paare gegenüberliegender Seiten sind parallel – aber keine rechten Winkel und nicht alle Seiten gleich lang.":info.trapez?"Nur <b>ein</b> Paar gegenüberliegender Seiten ist parallel.":"Keine zwei gegenüberliegenden Seiten sind parallel."; }
+        else { why=(info.gs?"Zwei Seiten sind gleich lang. ":"Alle drei Seiten sind verschieden lang. ")+(info.rw?"Zwei Seiten stehen senkrecht aufeinander (rechter Winkel). ":"Es gibt keinen rechten Winkel. ")+"Gleichseitig ist es nicht: Auf Kästchen-Ecken kann man gar kein gleichseitiges Dreieck genau zeichnen."; }
+        fb.className="fb "+(ok?"ok":"no"); fb.innerHTML=`${ok?"✅ Richtig!":"❌ Nicht ganz."} Richtig ist: <b>${t.map(x=>lab[x]).join(", ")}</b>. ${why}`;
+        meas=true; draw(); $("[data-sc]",box).textContent=`${r} von ${n} richtig`; lpTone(ok?760:220,.14,.05); } });
+    next();
+  }, "card pf-card");
+}
+
+/* =====================================================================
+   PUNKTE VERBINDEN (Buch S. 73 Nr. 1)
+   ===================================================================== */
+function syMalen(){
+  const pts=[["A",4,8],["B",2,6],["C",3,6],["D",1,4],["E",3,4],["F",0,1],["G",3,1],["H",3,0],["K",5,0],["L",5,1],["M",8,1],["N",5,4],["P",7,4],["Q",5,6],["R",6,6]];
+  const W=9,H=9,U=30,OX=30,OY=20, X=x=>OX+x*U, Y=y=>OY+(H-y)*U;
+  return wBox(`<p style="margin-top:0">Trage die Punkte ein und verbinde sie der Reihe nach. Verbinde zum Schluss <b>R</b> mit <b>A</b>. Welches Bild entsteht?</p>
+    <div class="sy-pts">${pts.map((p,i)=>`<span data-i="${i}">${p[0]}(${p[1]}|${p[2]})</span>`).join("")}</div>
+    <svg class="sy-svg" viewBox="0 0 ${OX+W*U+26} ${OY+H*U+28}" style="max-width:420px" role="img" aria-label="Koordinatensystem zum Punkte-Verbinden"></svg>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn primary" data-n>▶ Nächster Punkt</button><button type="button" class="btn" data-all>Alle Punkte</button><button type="button" class="btn" data-ax>Symmetrieachse zeigen</button><button type="button" class="btn" data-r>↺</button></div>
+    <div class="fb" data-fb aria-live="polite"></div>`, box=>{
+    const svg=$("svg",box), fb=$("[data-fb]",box); let k=0, ax=false;
+    function draw(){ let s=syGrid({W,H,U,OX,OY,axes:true}); const sh=pts.slice(0,k);
+      if(k>1) s+=`<polyline points="${sh.map(p=>X(p[1])+","+Y(p[2])).join(" ")}${k===pts.length?" "+X(pts[0][1])+","+Y(pts[0][2]):""}" fill="${k===pts.length?"rgba(46,158,79,.35)":"none"}" stroke="#1c7a39" stroke-width="3" stroke-linejoin="round"/>`;
+      if(ax&&k===pts.length) s+=`<line x1="${X(4)}" y1="${Y(-.3)}" x2="${X(4)}" y2="${Y(9)}" stroke="#d93a34" stroke-width="3" stroke-dasharray="9 6"/>`;
+      sh.forEach((p,i)=>{ s+=`<circle cx="${X(p[1])}" cy="${Y(p[2])}" r="${i===k-1?6:4}" fill="${i===k-1?"#d93a34":"#1f2433"}"/>${syT(X(p[1])+(p[1]<4?-9:9),Y(p[2])-7,p[0],{s:13,a:p[1]<4?"end":"start"})}`; });
+      svg.innerHTML=s; box.querySelectorAll(".sy-pts span").forEach((el,i)=>{ el.classList.toggle("done",i<k-1); el.classList.toggle("on",i===k-1); });
+      if(k===pts.length){ fb.className="fb ok"; fb.innerHTML="🎄 Ein <b>Tannenbaum</b>! Er ist <b>achsensymmetrisch</b>: Die Symmetrieachse ist die Senkrechte durch A(4|8) und (4|0). Zum Beispiel sind B(2|6) und R(6|6) Spiegelpunkte – beide sind 2 Kästchen von der Achse entfernt."; }
+      else { fb.className="fb"; fb.textContent=k?`Punkt ${pts[k-1][0]}(${pts[k-1][1]}|${pts[k-1][2]}): erst ${pts[k-1][1]} nach rechts, dann ${pts[k-1][2]} nach oben.`:""; } }
+    box.addEventListener("click",e=>{ if(e.target.closest("[data-n]")&&k<pts.length){ k++; draw(); }
+      if(e.target.closest("[data-all]")){ k=pts.length; draw(); }
+      if(e.target.closest("[data-ax]")){ k=pts.length; ax=true; draw(); }
+      if(e.target.closest("[data-r]")){ k=0; ax=false; draw(); } });
+    draw();
+  }, "card pf-card");
+}
+
+/* =====================================================================
+   AUFGABEN-GENERATOREN: Spiegeln mit Koordinaten
+   ===================================================================== */
+const syDX=d=>d>0?`${d} nach rechts`:`${-d} nach links`, syDY=d=>d>0?`${d} nach oben`:`${-d} nach unten`;
+function syGenAchse(){ const nm=syPick(["P","Q","R","S"]);
+  if(Math.random()<.5){ const a=syR(3,7), c=syR(0,6); let x; do{ x=syR(Math.max(0,2*a-12),2*a); }while(x===a); const y=syR(0,9), x2=2*a-x, d=Math.abs(x-a);
+    return {q:`Spiegle ${nm}${syPt([x,y])} an der Parallelen zur y-Achse durch ${syPt([a,c])}.`, a:syIs([x2,y]), s:`${nm}'${syPt([x2,y])}`, ph:"x|y", w:"6.5em", wide:true,
+      e:`Die Achse geht senkrecht durch alle Punkte mit x = ${a}. ${nm} liegt ${d} Kästchen ${x<a?"links":"rechts"} davon, also liegt ${nm}' ${d} Kästchen ${x<a?"rechts":"links"} davon: x = ${x2}. Die y-Koordinate bleibt ${y}.`}; }
+  const b=syR(3,6), c=syR(0,8); let y; do{ y=syR(Math.max(0,2*b-10),2*b); }while(y===b); const x=syR(0,9), y2=2*b-y, d=Math.abs(y-b);
+  return {q:`Spiegle ${nm}${syPt([x,y])} an der Parallelen zur x-Achse durch ${syPt([c,b])}.`, a:syIs([x,y2]), s:`${nm}'${syPt([x,y2])}`, ph:"x|y", w:"6.5em", wide:true,
+    e:`Die Achse geht waagerecht durch alle Punkte mit y = ${b}. ${nm} liegt ${d} Kästchen ${y<b?"darunter":"darüber"}, also liegt ${nm}' ${d} Kästchen ${y<b?"darüber":"darunter"}: y = ${y2}. Die x-Koordinate bleibt ${x}.`}; }
+function syGenPunkt(){ const nm=syPick(["P","Q","R","S"]); let z,p,q;
+  do{ z=[syR(2,7),syR(2,6)]; p=[syR(0,9),syR(0,9)]; q=[2*z[0]-p[0],2*z[1]-p[1]]; }while(q[0]<0||q[1]<0||(p[0]===z[0]&&p[1]===z[1])||(p[0]===z[0]||p[1]===z[1])&&Math.random()<.7);
+  const dx=z[0]-p[0], dy=z[1]-p[1];
+  return {q:`Spiegle ${nm}${syPt(p)} am Punkt Z${syPt(z)}.`, a:syIs(q), s:`${nm}'${syPt(q)}`, ph:"x|y", w:"6.5em", wide:true,
+    e:`Von ${nm} nach Z: ${dx?syDX(dx):"0 nach rechts"} und ${dy?syDY(dy):"0 nach oben"}. Von Z aus noch einmal genauso: ${nm}'${syPt(q)}.`}; }
+
+/* =====================================================================
+   ERKLÄRFILME
+   ===================================================================== */
+/* Geodreieck mit Skala von −6 cm bis 6 cm (4 px pro mm, Nullpunkt im Ursprung, Grundlinie auf der y-Achse) */
+function syGeo(){ const L=240;
+  let s=`<path d="M0 ${-L}L0 ${L}L${L} 0Z" fill="#cfe8ff" fill-opacity=".72" stroke="#1f4e8c" stroke-width="2.5" stroke-linejoin="round"/>`;
+  for(let x=20;x<L;x+=20) s+=`<line x1="${x}" y1="${-(L-x)}" x2="${x}" y2="${L-x}" stroke="#6b9bd1" stroke-width="${x%40?0.8:1.2}"/>`;
+  s+=`<path d="M0 -150A150 150 0 0 1 0 150" fill="none" stroke="#f7bd00" stroke-width="12" stroke-opacity=".5"/><line x1="0" y1="0" x2="${L}" y2="0" stroke="#1f4e8c" stroke-width="2.2"/>`;
+  for(let k=-58;k<=58;k++){ const y=k*4, l=k%10===0?14:k%5===0?9:5; s+=`<line x1="0" y1="${y}" x2="${l}" y2="${y}" stroke="#1f2433" stroke-width="${k%10?1:1.6}"/>`;
+    if(k%10===0) s+=`<text x="20" y="${y+4}" font-size="11" font-weight="800" fill="#1f2433">${Math.abs(k/10)}</text>`; }
+  return s; }
+const SY_AN={};
+const syGridPx=(W,H,U,OX,OY,c)=>{ let s=""; for(let i=0;i<=W;i++) s+=`<line x1="${OX+i*U}" y1="${OY}" x2="${OX+i*U}" y2="${OY+H*U}" stroke="${c||"#e6ecf7"}"/>`; for(let j=0;j<=H;j++) s+=`<line x1="${OX}" y1="${OY+j*U}" x2="${OX+W*U}" y2="${OY+j*U}" stroke="${c||"#e6ecf7"}"/>`; return s; };
+const syBullet=(x,y,s,t,col)=>`<g data-s="${s}" data-fx="left">${syT(x,y,t,{a:"start",s:16,f:col||"#1f2433"})}</g>`;
+
+/* 1 · Falten und Schneiden (S. 58) */
+SY_AN.falten=(()=>{ const half="M200 40 L140 105 L168 105 L108 170 L144 170 L76 240 L182 240 L182 268 L200 268 Z";
+  const s=`<rect width="760" height="300" fill="#fff"/>${syGridPx(19,7,40,0,10,"#f0f3f9")}
+   <rect data-paper class="fade" x="40" y="20" width="160" height="262" fill="#fffdf6" stroke="#b9c3d6" stroke-width="2"/>
+   <path data-s="3" d="${half}" fill="#7fd39a" stroke="#1c7a39" stroke-width="3" stroke-linejoin="round"/>
+   <g data-fold class="mv" style="transform-box:view-box;transform-origin:200px 0">
+     <rect data-paper class="fade" x="200" y="20" width="160" height="262" fill="#fbf6e6" stroke="#b9c3d6" stroke-width="2"/>
+     <path data-s="3" d="${half}" transform="translate(400 0) scale(-1 1)" fill="#7fd39a" stroke="#1c7a39" stroke-width="3" stroke-linejoin="round"/></g>
+   <path data-o="2" d="${half}" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-dasharray="7 5"/>
+   <g data-o="2"><text font-size="30">✂️<animateMotion dur="4s" repeatCount="indefinite" path="${half}"/></text></g>
+   <line x1="200" y1="10" x2="200" y2="292" stroke="#d93a34" stroke-width="3" stroke-dasharray="9 7"/>
+   <g data-s="4" data-fx="up">${syT(200,298,"Symmetrieachse",{f:"#c22d27",s:14})}</g>
+   <g data-s="5" data-fx="pop"><circle cx="120" cy="214" r="6" fill="#1d4ed8"/><circle cx="280" cy="214" r="6" fill="#1d4ed8"/>${syT(112,204,"P",{f:"#1d4ed8",s:17})}${syT(290,204,"P'",{f:"#1d4ed8",s:17})}</g>
+   <g data-s="6"><line x1="120" y1="214" x2="280" y2="214" stroke="#1d4ed8" stroke-width="3"/><path d="M200 214h14v-14h-14" fill="none" stroke="#2e9e4f" stroke-width="2.5"/>
+     <line x1="160" y1="222" x2="160" y2="232" stroke="#7b3fb3" stroke-width="3"/><line x1="240" y1="222" x2="240" y2="232" stroke="#7b3fb3" stroke-width="3"/>${syT(160,250,"gleich",{s:13,f:"#7b3fb3"})}${syT(240,250,"weit",{s:13,f:"#7b3fb3"})}</g>
+   <g data-s="4" data-fx="left"><rect x="400" y="24" width="345" height="254" rx="16" fill="#f5f9ff" stroke="#9bb8e6" stroke-width="2"/></g>
+   ${syBullet(420,60,4,"✓ achsensymmetrisch")}${syBullet(420,92,4,"✓ Faltlinie = Symmetrieachse")}
+   ${syBullet(420,140,5,"Zu jedem Punkt P gibt es","#1d4ed8")}${syBullet(420,162,5,"einen Spiegelpunkt P'.","#1d4ed8")}
+   ${syBullet(420,208,6,"PP' steht senkrecht auf der Achse.","#1c7a39")}${syBullet(420,236,6,"Die Achse halbiert PP'.","#7b3fb3")}`;
+  const fold=v=>q=>{ q("[data-fold]").style.transform=`scaleX(${v})`; };
+  return {title:"Falten, schneiden, aufklappen", vb:"0 0 760 300", label:"Erklärfilm: Ein gefaltetes Blatt wird ausgeschnitten und aufgeklappt – es entsteht eine achsensymmetrische Figur", svg:s, steps:[
+   {c:"Ein Blatt Papier wird einmal gefaltet. Die rote Linie ist die Faltlinie.",d:3400,go:q=>{ fold(1)(q); q.set("[data-paper]","opacity","1"); }},
+   {c:"Zusammenklappen: Die rechte Hälfte liegt jetzt <b>genau</b> auf der linken.",d:3000,go:fold(-1)},
+   {c:"Mit der Schere schneiden wir eine Figur aus – direkt an der Faltkante entlang.",d:4400,go:fold(-1)},
+   {c:"Aufklappen! Die Figur besteht aus zwei <b>spiegelbildlichen</b> Hälften.",d:3600,go:q=>{ fold(1)(q); q.set("[data-paper]","opacity",".15"); }},
+   {c:"Solche Figuren heißen <b>achsensymmetrisch</b>. Die Faltlinie heißt <b>Symmetrieachse</b>.",d:4200},
+   {c:"Sticht man mit einer Nadel durch das gefaltete Papier, entstehen zwei Löcher: Zu jedem Punkt P gibt es einen <b>Spiegelpunkt P'</b>.",d:4800},
+   {c:"Die Verbindungsstrecke PP' steht <b>senkrecht</b> auf der Symmetrieachse. Die Achse <b>halbiert</b> sie: P und P' sind gleich weit von der Achse entfernt.",d:5200}]};
+})();
+
+/* 2 · An einer Achse spiegeln mit dem Geodreieck (S. 59) – Achse mit Steigung 3 : 4, Abstände 2,5 cm und 5 cm */
+SY_AN.achse=(()=>{ const U=14, OX=18, OY=16, px=p=>[OX+p[0]*U,OY+p[1]*U], ang=-36.87;
+  const A=[3,11],B=[8,1],C=[15,2], A2=[9,19],B2=[20,17],C2=[21,10], F=[[6,15],[14,9],[18,6]];
+  const g1=px([2,18]), g2=px([22,3]), poly=(Q,a)=>`<polygon points="${Q.map(q=>px(q).join(",")).join(" ")}" ${a}/>`;
+  const lbl=(p,t,c,dx,dy)=>{ const q=px(p); return syT(q[0]+dx,q[1]+dy,t,{f:c,s:16}); };
+  const hl=(P1,P2,st)=>{ const a=px(P1), b=px(P2); return `<path data-s="${st}" data-fx="draw" pathLength="1" d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#2a6fdb" stroke-width="2.5" fill="none"/>`; };
+  const geo=(f)=>{ const q=px(f); return `translate(${q[0]}px,${q[1]}px) rotate(${ang}deg) scale(.7)`; };
+  const len=(P1,f,t,st)=>{ const a=px(P1), b=px(f), m=[(a[0]+b[0])/2,(a[1]+b[1])/2]; return `<g data-o="${st}" data-fx="pop">${syT(m[0]+14,m[1]+2,t,{f:"#1d4ed8",s:13})}</g>`; };
+  const s=`<rect width="760" height="320" fill="#fff"/>${syGridPx(23,20,U,OX,OY)}
+   <line x1="${g1[0]-40}" y1="${g1[1]+30}" x2="${g2[0]+12}" y2="${g2[1]-9}" stroke="#d93a34" stroke-width="3.5"/>${syT(g2[0]+4,g2[1]+18,"g",{f:"#c22d27",s:18})}
+   ${poly([A,B,C],'fill="rgba(42,111,219,.18)" stroke="#1f4e8c" stroke-width="2.5" stroke-linejoin="round"')}
+   ${hl(A,A2,1)}${hl(B,B2,3)}${hl(C,C2,4)}
+   <g data-o="1-4"><g data-geo class="mv" style="transform:${geo(F[0])}">${syGeo()}</g></g>
+   ${len(A,F[0],"2,5 cm",2)}${len(A2,F[0],"2,5 cm",2)}${len(B,F[1],"5 cm",3)}${len(B2,F[1],"5 cm",3)}${len(C,F[2],"2,5 cm",4)}${len(C2,F[2],"2,5 cm",4)}
+   <path data-s="5" data-fx="draw" pathLength="1" d="M${px(A2).join(" ")}L${px(B2).join(" ")}L${px(C2).join(" ")}Z" fill="none" stroke="#e67700" stroke-width="3" stroke-linejoin="round"/>
+   <g data-s="5">${poly([A2,B2,C2],'fill="rgba(247,189,0,.3)" stroke="none"')}</g>
+   <g data-o="6-7"><g data-flip class="mv" style="transform-box:view-box;transform-origin:${px(F[1]).map(v=>v+"px").join(" ")};transform:rotate(${ang}deg) scaleY(1) rotate(${-ang}deg)">${poly([A,B,C],'fill="rgba(217,58,52,.15)" stroke="#d93a34" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round"')}</g></g>
+   ${[[A,"A",-12,-6],[B,"B",-12,-4],[C,"C",4,-10]].map(([p,t,dx,dy])=>`<circle cx="${px(p)[0]}" cy="${px(p)[1]}" r="5" fill="#1f4e8c"/>${lbl(p,t,"#1f4e8c",dx,dy)}`).join("")}
+   ${[[A2,"A'",2,3],[B2,"B'",4,4],[C2,"C'",5,4]].map(([p,t,dx,dy],i)=>`<g data-s="${[2,3,4][i]}" data-fx="pop"><circle cx="${px(p)[0]}" cy="${px(p)[1]}" r="6" fill="#2e9e4f"/>${lbl(p,t,"#1c7a39",dx+12,dy+14)}</g>`).join("")}
+   <g data-s="7" data-fx="up"><rect x="385" y="70" width="360" height="150" rx="16" fill="#e3f6e7" stroke="#2e9e4f" stroke-width="3"/>
+     ${syT(565,108,"Merke",{s:20,h:0})}${syT(400,142,"P und P' liegen auf einer Senkrechten",{a:"start",s:16,h:0})}${syT(400,166,"zu g und sind gleich weit von g",{a:"start",s:16,h:0})}${syT(400,190,"entfernt.",{a:"start",s:16,h:0})}</g>`;
+  const at=i=>q=>{ q("[data-geo]").style.transform=geo(F[i]); };
+  const flip=v=>q=>{ q("[data-flip]").style.transform=`rotate(${ang}deg) scaleY(${v}) rotate(${-ang}deg)`; };
+  return {title:"An einer Achse spiegeln – mit dem Geodreieck", vb:"0 0 760 320", label:"Erklärfilm: Das Dreieck ABC wird mit dem Geodreieck an der schrägen Achse g gespiegelt", svg:s, steps:[
+   {c:"Aufgabe: Spiegle das Dreieck ABC an der Spiegelachse <b>g</b>.",d:3400,go:q=>{ at(0)(q); flip(1)(q); }},
+   {c:"<b>Schritt 1:</b> Lege die <b>Mittellinie</b> des Geodreiecks auf g. Schiebe es, bis die lange Kante durch A geht. Zeichne dort die Hilfslinie – sie ist <b>senkrecht</b> zu g.",d:5600,go:at(0)},
+   {c:"<b>Schritt 2:</b> A ist <b>2,5 cm</b> von g entfernt. Miss auf der anderen Seite auch 2,5 cm ab. Dort liegt <b>A'</b>.",d:4600,go:at(0)},
+   {c:"<b>Schritt 3:</b> Genauso mit B: Abstand <b>5 cm</b> – also liegt B' 5 cm hinter g.",d:4400,go:at(1)},
+   {c:"… und mit C: Abstand <b>2,5 cm</b> → C'.",d:3800,go:at(2)},
+   {c:"<b>Schritt 4:</b> Verbinde A', B' und C' in der richtigen Reihenfolge. Fertig ist das Spiegelbild!",d:3800},
+   {c:"Probe: Falte entlang g – das Dreieck ABC klappt <b>genau</b> auf A'B'C'.",d:4200,go:q=>setTimeout(()=>flip(-1)(q),60)},
+   {c:"<b>Merke:</b> Punkt und Spiegelpunkt liegen auf einer Senkrechten zu g und sind gleich weit von g entfernt.",d:4600,go:flip(-1)}]};
+})();
+
+/* 3 · Punktsymmetrie prüfen (S. 64, Beispiel 1) */
+SY_AN.zentrum=(()=>{ const U=16, OX=20, OY=14, px=p=>[OX+p[0]*U,OY+p[1]*U];
+  const Pa=[[2,12],[10,12],[14,4],[6,4]], Tr=[[24,12],[36,12],[33,4],[27,4]], Z=[8,8], S=[30,20/3], nm=["A","B","C","D"];
+  const poly=(Q,a)=>`<polygon points="${Q.map(q=>px(q).join(",")).join(" ")}" ${a}/>`, dl=(a,b,st,c)=>`<path data-s="${st}" data-fx="draw" pathLength="1" d="M${px(a).join(" ")}L${px(b).join(" ")}" stroke="${c}" stroke-width="2.5" fill="none" stroke-dasharray="1"/>`;
+  const lab=(Q,c)=>Q.map((p,i)=>{ const q=px(p); return syT(q[0]+(i===0||i===3?-12:12),q[1]+(i<2?18:-6),nm[i],{f:c,s:15}); }).join("");
+  const m=(a,b)=>px([(a[0]+b[0])/2,(a[1]+b[1])/2]);
+  const s=`<rect width="760" height="290" fill="#fff"/>${syGridPx(45,16,U,OX,OY-8)}
+   ${poly(Pa,'fill="#ffe27a" stroke="#1f2433" stroke-width="3" stroke-linejoin="round"')}${poly(Tr,'fill="#cfe3ff" stroke="#1f2433" stroke-width="3" stroke-linejoin="round"')}
+   ${lab(Pa,"#1f2433")}${lab(Tr,"#1f2433")}
+   ${dl(Pa[0],Pa[2],1,"#1d4ed8")}${dl(Pa[1],Pa[3],1,"#7b3fb3")}
+   <g data-s="2" data-fx="pop"><circle cx="${px(Z)[0]}" cy="${px(Z)[1]}" r="6" fill="#d93a34"/>${syT(px(Z)[0]+2,px(Z)[1]-12,"Z",{f:"#c22d27",s:17})}
+     ${syT(m(Pa[0],Z)[0]-14,m(Pa[0],Z)[1]+4,"3,6",{f:"#1d4ed8",s:13})}${syT(m(Pa[2],Z)[0]+16,m(Pa[2],Z)[1]+4,"3,6",{f:"#1d4ed8",s:13})}
+     ${syT(m(Pa[1],Z)[0]+18,m(Pa[1],Z)[1]+2,"2,2",{f:"#7b3fb3",s:13})}${syT(m(Pa[3],Z)[0]-18,m(Pa[3],Z)[1]+2,"2,2",{f:"#7b3fb3",s:13})}</g>
+   <g data-o="3"><g data-rp class="mv" style="transform-box:view-box;transform-origin:${px(Z).map(v=>v+"px").join(" ")};transform:rotate(0deg)">${poly(Pa,'fill="rgba(217,58,52,.15)" stroke="#d93a34" stroke-width="3" stroke-dasharray="8 6"')}</g></g>
+   ${dl(Tr[0],Tr[2],4,"#1d4ed8")}${dl(Tr[1],Tr[3],4,"#7b3fb3")}
+   <g data-s="5" data-fx="pop"><circle cx="${px(S)[0]}" cy="${px(S)[1]}" r="6" fill="#d93a34"/>${syT(px(S)[0],px(S)[1]-12,"S",{f:"#c22d27",s:17})}
+     ${syT(m(Tr[0],S)[0]-6,m(Tr[0],S)[1]+18,"4 cm",{f:"#c22d27",s:13})}${syT(m(Tr[2],S)[0]+22,m(Tr[2],S)[1]+4,"2 cm",{f:"#c22d27",s:13})}</g>
+   <g data-o="6"><g data-rt class="mv" style="transform-box:view-box;transform-origin:${px(S).map(v=>v+"px").join(" ")};transform:rotate(0deg)">${poly(Tr,'fill="rgba(217,58,52,.15)" stroke="#d93a34" stroke-width="3" stroke-dasharray="8 6"')}</g></g>
+   <g data-s="3" data-fx="up">${syT(px(Z)[0],282,"✓ punktsymmetrisch",{f:"#1c7a39",s:16})}</g><g data-s="5" data-fx="up">${syT(px(S)[0],282,"✗ nicht punktsymmetrisch",{f:"#c22d27",s:16})}</g>`;
+  const r=(sel,v)=>q=>{ q(sel).style.transform=`rotate(${v}deg)`; };
+  return {title:"Ist das Viereck punktsymmetrisch?", vb:"0 0 760 290", label:"Erklärfilm: Bei einem Parallelogramm und einem Trapez werden die Verbindungsstrecken gegenüberliegender Ecken untersucht", svg:s, steps:[
+   {c:"Sind diese Vierecke punktsymmetrisch? Links ein Parallelogramm, rechts ein Trapez.",d:3400,go:q=>{ r("[data-rp]",0)(q); r("[data-rt]",0)(q); }},
+   {c:"Verbinde je zwei <b>gegenüberliegende</b> Ecken: A mit C und B mit D.",d:3800},
+   {c:"Die Strecken schneiden sich im Punkt <b>Z</b>. Miss: A und C sind beide etwa <b>3,6 cm</b> von Z entfernt, B und D beide etwa <b>2,2 cm</b>.",d:5200},
+   {c:"Z halbiert also beide Strecken: Das Parallelogramm ist <b>punktsymmetrisch</b>, Z ist das <b>Symmetriezentrum</b>. Probe: Nach einer halben Drehung um Z passt es genau.",d:5200,go:q=>setTimeout(()=>r("[data-rp]",180)(q),60)},
+   {c:"Jetzt das Trapez: Wieder A mit C und B mit D verbinden.",d:3600,go:r("[data-rp]",180)},
+   {c:"Der Schnittpunkt S ist von A etwa <b>4 cm</b> entfernt, von C nur etwa <b>2 cm</b>. S halbiert die Strecke nicht – das Trapez ist <b>nicht punktsymmetrisch</b>.",d:5600},
+   {c:"Probe: Nach einer halben Drehung um S liegt das Trapez daneben.",d:4400,go:q=>setTimeout(()=>r("[data-rt]",180)(q),60)}]};
+})();
+
+/* 4 · An einem Punkt spiegeln (S. 63) – Abstände 4 cm, 2,5 cm, 2,5 cm */
+SY_AN.punkt=(()=>{ const U=16, OX=18, OY=10, px=p=>[OX+p[0]*U,OY+p[1]*U];
+  const Z=[11,9], A=[3,9],B=[8,5],C=[7,12], A2=[19,9],B2=[14,13],C2=[15,6];
+  const rot={A:-90,B:-36.87,C:-126.87}, geo=k=>`translate(${px(Z)[0]}px,${px(Z)[1]}px) rotate(${rot[k]}deg) scale(.8)`;
+  const poly=(Q,a)=>`<polygon points="${Q.map(q=>px(q).join(",")).join(" ")}" ${a}/>`;
+  const hl=(P1,P2,st)=>`<path data-s="${st}" data-fx="draw" pathLength="1" d="M${px(P1).join(" ")}L${px(P2).join(" ")}" stroke="#2a6fdb" stroke-width="2.5" fill="none"/>`;
+  const len=(P1,t,st)=>{ const m=px([(P1[0]+Z[0])/2,(P1[1]+Z[1])/2]); return `<g data-o="${st}" data-fx="pop">${syT(m[0],m[1]-9,t,{f:"#1d4ed8",s:13})}</g>`; };
+  const s=`<rect width="760" height="310" fill="#fff"/>${syGridPx(22,18,U,OX,OY)}
+   ${poly([A,B,C],'fill="rgba(42,111,219,.18)" stroke="#1f4e8c" stroke-width="2.5" stroke-linejoin="round"')}
+   ${hl(A,A2,1)}${hl(B,B2,3)}${hl(C,C2,4)}
+   <g data-o="1-4"><g data-geo class="mv" style="transform:${geo("A")}">${syGeo()}</g></g>
+   ${len(A,"4 cm",2)}${len(A2,"4 cm",2)}${len(B,"2,5 cm",3)}${len(B2,"2,5 cm",3)}${len(C,"2,5 cm",4)}${len(C2,"2,5 cm",4)}
+   <path data-s="5" data-fx="draw" pathLength="1" d="M${px(A2).join(" ")}L${px(B2).join(" ")}L${px(C2).join(" ")}Z" fill="none" stroke="#e67700" stroke-width="3" stroke-linejoin="round"/>
+   <g data-s="5">${poly([A2,B2,C2],'fill="rgba(247,189,0,.3)" stroke="none"')}</g>
+   <g data-o="6-7"><g data-rot class="mv" style="transform-box:view-box;transform-origin:${px(Z).map(v=>v+"px").join(" ")};transform:rotate(0deg)">${poly([A,B,C],'fill="rgba(217,58,52,.15)" stroke="#d93a34" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round"')}</g></g>
+   <path d="M${px(Z)[0]-7} ${px(Z)[1]-7}l14 14M${px(Z)[0]+7} ${px(Z)[1]-7}l-14 14" stroke="#d93a34" stroke-width="3.5" stroke-linecap="round"/>${syT(px(Z)[0]+4,px(Z)[1]+24,"Z",{f:"#c22d27",s:17})}
+   ${[[A,"A",-12,-6],[B,"B",-6,-10],[C,"C",-10,16]].map(([p,t,dx,dy])=>`<circle cx="${px(p)[0]}" cy="${px(p)[1]}" r="5" fill="#1f4e8c"/>${syT(px(p)[0]+dx,px(p)[1]+dy,t,{f:"#1f4e8c",s:16})}`).join("")}
+   ${[[A2,"A'",14,-6],[B2,"B'",10,18],[C2,"C'",12,-8]].map(([p,t,dx,dy],i)=>`<g data-s="${[2,3,4][i]}" data-fx="pop"><circle cx="${px(p)[0]}" cy="${px(p)[1]}" r="6" fill="#2e9e4f"/>${syT(px(p)[0]+dx,px(p)[1]+dy,t,{f:"#1c7a39",s:16})}</g>`).join("")}
+   <g data-s="7" data-fx="up"><rect x="400" y="80" width="345" height="140" rx="16" fill="#e3f6e7" stroke="#2e9e4f" stroke-width="3"/>
+     ${syT(572,116,"Merke",{s:20,h:0})}${syT(415,150,"Die Strecke von P nach P' geht",{a:"start",s:16,h:0})}${syT(415,174,"durch Z. Z liegt genau in der Mitte:",{a:"start",s:16,h:0})}${syT(415,198,"Z halbiert die Strecke.",{a:"start",s:16,h:0})}</g>`;
+  const at=k=>q=>{ q("[data-geo]").style.transform=geo(k); }, rt=v=>q=>{ q("[data-rot]").style.transform=`rotate(${v}deg)`; };
+  return {title:"An einem Punkt spiegeln", vb:"0 0 760 310", label:"Erklärfilm: Das Dreieck ABC wird am Punkt Z gespiegelt", svg:s, steps:[
+   {c:"Aufgabe: Spiegle das Dreieck ABC am Punkt <b>Z</b>.",d:3200,go:q=>{ at("A")(q); rt(0)(q); }},
+   {c:"<b>Schritt 1:</b> Lege das Geodreieck so an, dass die lange Kante durch A und durch Z geht. Zeichne die Hilfslinie <b>durch Z hindurch</b>.",d:5200,go:at("A")},
+   {c:"<b>Schritt 2:</b> A ist <b>4 cm</b> von Z entfernt. Miss hinter Z noch einmal 4 cm ab. Dort liegt <b>A'</b>.",d:4600,go:at("A")},
+   {c:"<b>Schritt 3:</b> Genauso mit B: B ist <b>2,5 cm</b> von Z entfernt → B' liegt 2,5 cm hinter Z.",d:4400,go:at("B")},
+   {c:"… und mit C: auch <b>2,5 cm</b> → C'.",d:3600,go:at("C")},
+   {c:"<b>Schritt 4:</b> Verbinde A', B' und C'. Das Spiegelbild steht auf dem Kopf!",d:3800},
+   {c:"Probe: Eine <b>halbe Drehung</b> um Z bringt ABC genau auf A'B'C'. Spiegeln an einem Punkt ist dasselbe wie eine halbe Drehung.",d:5000,go:q=>setTimeout(()=>rt(180)(q),60)},
+   {c:"<b>Merke:</b> Punkt und Spiegelpunkt liegen auf einer Geraden durch Z. Z halbiert ihre Verbindungsstrecke.",d:4600,go:rt(180)}]};
+})();
+
+/* 5 · Das Haus der Vierecke (S. 69) – Viereck verwandelt sich */
+SY_AN.haus=(()=>{ const SH=[[[70,250],[300,270],[350,110],[150,70]],[[60,250],[360,250],[290,100],[140,100]],[[60,250],[290,250],[360,100],[130,100]],[[60,250],[340,250],[340,110],[60,110]],[[120,255],[290,255],[290,85],[120,85]],[[70,250],[240,250],[342,114],[172,114]],[[120,255],[290,255],[290,85],[120,85]]];
+  const node=(x,y,t,k)=>`${String(k).split(" ").map(kk=>`<g data-o="${kk}"><rect x="${x-72}" y="${y-18}" width="144" height="36" rx="11" fill="#f7bd00"/></g>`).join("")}<rect x="${x-72}" y="${y-18}" width="144" height="36" rx="11" fill="none" stroke="#1f2433" stroke-width="2.5"/>${syT(x,y+6,t,{s:15,h:0})}`;
+  const arr=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5d6475" stroke-width="2.5" marker-end="url(#syHA)"/>`;
+  const s=`<defs><marker id="syHA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6475"/></marker></defs>
+   <rect width="760" height="310" fill="#fff"/>${syGridPx(21,15,20,0,5,"#f0f3f9")}
+   <polygon data-shape points="${SH[0].map(p=>p.join(",")).join(" ")}" fill="#ffe27a" stroke="#1f2433" stroke-width="3.5" stroke-linejoin="round"/>
+   <g data-mk class="fade"></g>${syT(12,300,"",{s:13,a:"start",x:' data-nm'})}
+   <rect x="440" y="10" width="310" height="290" rx="16" fill="#fbfcfe" stroke="#dfe5f0" stroke-width="2"/>${syT(595,36,"Haus der Vierecke",{s:15,f:"#5d6475",h:0})}
+   ${arr(595,80,595,106)}${arr(560,142,520,170)}${arr(630,142,670,170)}${arr(520,206,560,234)}${arr(670,206,630,234)}
+   ${node(595,62,"Trapez","1")}${node(595,124,"Parallelogramm","2")}${node(520,188,"Rechteck","3")}${node(670,188,"Raute","5")}${node(595,252,"Quadrat","4 6")}`;
+  const morph=i=>(q,live,svg)=>{ const el=q("[data-shape]"), mk=q("[data-mk]"), to=SH[i], from=svg._sh||SH[0], info=syQuad(to);
+    const fin=()=>{ svg._sh=to; el.setAttribute("points",to.map(p=>p.join(",")).join(" ")); mk.innerHTML=i?syMarks(to,info):""; mk.style.opacity="1"; q.set("[data-nm]","text",i?"Namen: "+info.names.join(", "):"ein Viereck ohne besondere Eigenschaften"); };
+    if(!live){ fin(); return; } mk.style.opacity="0";
+    syAnimate(1100,e=>{ el.setAttribute("points",from.map((p,k)=>[p[0]+(to[k][0]-p[0])*e,p[1]+(to[k][1]-p[1])*e].join(",")).join(" ")); }, fin); };
+  return {title:"Das Haus der Vierecke", vb:"0 0 760 310", label:"Erklärfilm: Ein Viereck verwandelt sich in Trapez, Parallelogramm, Rechteck, Quadrat und Raute", svg:s, steps:[
+   {c:"Ein <b>Viereck</b> hat 4 Ecken und 4 Seiten. Dieses hier hat nichts Besonderes.",d:3800,go:morph(0)},
+   {c:"Zwei <b>gegenüberliegende</b> Seiten werden parallel (blaue Pfeile): Das ist ein <b>Trapez</b>.",d:4400,go:morph(1)},
+   {c:"Jetzt sind <b>jeweils</b> die gegenüberliegenden Seiten parallel: ein <b>Parallelogramm</b>. Es ist auch ein Trapez!",d:5000,go:morph(2)},
+   {c:"Stehen die benachbarten Seiten jeweils <b>senkrecht</b> aufeinander, ist es ein <b>Rechteck</b>. Es ist auch ein Parallelogramm und ein Trapez.",d:5200,go:morph(3)},
+   {c:"Sind außerdem alle vier Seiten <b>gleich lang</b>, ist es ein <b>Quadrat</b>.",d:4400,go:morph(4)},
+   {c:"Der andere Weg im Haus: Ein Viereck mit vier <b>gleich langen</b> Seiten heißt <b>Raute</b>. Jede Raute ist auch ein Parallelogramm und ein Trapez.",d:5600,go:morph(5)},
+   {c:"Bekommt die Raute rechte Winkel, ist sie ein <b>Quadrat</b>. Das Quadrat hat also <b>5 Namen</b>: Quadrat, Rechteck, Raute, Parallelogramm und Trapez!",d:6000,go:morph(6)}]};
+})();
+
+/* 6 · Parallelogramm zeichnen (S. 70, Beispiel 2) – 1 Kästchen = 5 mm = 20 px */
+SY_AN.para=(()=>{ const A=[60,250],B=[260,250], c60=[320,146.08], d60=[120,146.08], c35=[358.3,181.17], d35=[158.3,181.17];
+  const s=`<rect width="760" height="290" fill="#fff"/>${syGridPx(38,14,20,0,5)}
+   <path data-s="1" data-fx="draw" pathLength="1" d="M60 250H260" stroke="#1f2433" stroke-width="3.5" fill="none"/>
+   <g data-s="1" data-fx="up">${syT(160,276,"a = 5 cm",{s:15,f:"#1d4ed8"})}</g>
+   <path data-s="2" data-fx="draw" pathLength="1" d="M260 250L320 146.08" stroke="#1f2433" stroke-width="3.5" fill="none"/>
+   <g data-s="2" data-fx="pop">${syT(296,186,"b = 3 cm",{s:15,f:"#7b3fb3",a:"end"})}</g>
+   <path data-s="3" data-fx="draw" pathLength="1" d="M20 146.08H430" stroke="#2a6fdb" stroke-width="2.2" stroke-dasharray="1" fill="none"/>
+   <g data-s="3">${syT(440,150,"∥ AB",{s:14,f:"#2a6fdb",a:"start"})}</g>
+   <path data-s="4" data-fx="draw" pathLength="1" d="M35 293.3L140 111.4" stroke="#2a6fdb" stroke-width="2.2" fill="none"/>
+   <g data-s="4">${syT(146,104,"∥ BC",{s:14,f:"#2a6fdb",a:"start"})}</g>
+   <g data-s="5"><polygon points="60,250 260,250 320,146.08 120,146.08" fill="rgba(247,189,0,.35)" stroke="#1f2433" stroke-width="3.5" stroke-linejoin="round"/></g>
+   <g data-s="6"><polygon points="60,250 260,250 358.3,181.17 158.3,181.17" fill="rgba(123,63,179,.12)" stroke="#7b3fb3" stroke-width="3" stroke-dasharray="9 6" stroke-linejoin="round"/>${syT(372,186,"C",{s:15,f:"#7b3fb3",a:"start"})}${syT(150,174,"D",{s:15,f:"#7b3fb3"})}</g>
+   ${syT(48,262,"A",{s:16})}${syT(272,264,"B",{s:16})}<g data-s="2">${syT(330,140,"C",{s:16})}</g><g data-s="5" data-fx="pop">${syT(108,140,"D",{s:16})}</g>
+   <g data-s="5" data-fx="left"><rect x="492" y="40" width="256" height="160" rx="16" fill="#f5f9ff" stroke="#9bb8e6" stroke-width="2"/>
+    ${syT(508,76,"Gegen den Uhrzeigersinn:",{a:"start",s:15,h:0})}${syT(508,102,"A → B → C → D",{a:"start",s:18,h:0,f:"#1d4ed8"})}
+    ${syT(508,140,"Seiten: a = AB, b = BC,",{a:"start",s:15,h:0})}${syT(508,164,"c = CD, d = DA",{a:"start",s:15,h:0})}</g>`;
+  return {title:"Ein Parallelogramm zeichnen", vb:"0 0 760 290", label:"Erklärfilm: Ein Parallelogramm mit a = 5 cm und b = 3 cm wird mit Parallelen konstruiert", svg:s, steps:[
+   {c:"Aufgabe: Zeichne ein Parallelogramm mit den Seitenlängen <b>a = 5 cm</b> und <b>b = 3 cm</b>.",d:3600},
+   {c:"Zeichne zuerst die Strecke <b>AB</b> mit a = 5 cm – das sind 10 Kästchen.",d:3600},
+   {c:"Zeichne von B aus schräg nach oben die Strecke <b>BC</b> mit b = 3 cm. Die Richtung darfst du selbst wählen!",d:4600},
+   {c:"Zeichne mit dem Geodreieck durch C eine <b>Parallele zu AB</b> …",d:3800},
+   {c:"… und durch A eine <b>Parallele zu BC</b>.",d:3600},
+   {c:"Wo sich die beiden Parallelen schneiden, liegt <b>D</b>. Beschrifte gegen den Uhrzeigersinn: A, B, C, D. Fertig!",d:4800},
+   {c:"Mit einer anderen Richtung für BC entsteht ein <b>anderes</b> Parallelogramm (lila) – mit denselben Seitenlängen. Es gibt viele Lösungen!",d:5200}]};
+})();
+
+/* 7 · Schatzsuche S. 61 Nr. 11 und S. 66 Nr. 14 im Koordinatensystem */
+function sySchatzFilm(o){ const U=30, OX=34, OY=18, H=9, X=x=>OX+x*U, Y=y=>OY+(H-y)*U;
+  const poly=(Q,st,c,f,dash)=>`<g data-s="${st}" data-fx="pop"><polygon points="${Q.map(p=>X(p[0])+","+Y(p[1])).join(" ")}" fill="${f}" stroke="${c}" stroke-width="3" stroke-linejoin="round"${dash?' stroke-dasharray="8 5"':""}/>${Q.map((p,i)=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${c}"/>`).join("")}</g>`;
+  const line=(a,b,st,c,t)=>{ const sg=syClip(a,b,-.4,-.4,9.4,9.4); return `<path data-s="${st}" data-fx="draw" pathLength="1" d="M${X(sg[0][0])} ${Y(sg[0][1])}L${X(sg[1][0])} ${Y(sg[1][1])}" stroke="${c}" stroke-width="3" fill="none"/><g data-s="${st}">${syT(X(sg[1][0])+(t[1]||8),Y(sg[1][1])+(t[2]||14),t[0],{f:c,s:16,a:"start"})}</g>`; };
+  let s=`<rect width="760" height="330" fill="#fff"/>${syGrid({W:9,H:9,U,OX,OY,axes:true})}`;
+  o.lines.forEach(l=>{ s+=line(l[0],l[1],l[2],l[3],l[4]); });
+  o.polys.forEach(p=>{ s+=poly(p[0],p[1],p[2],p[3],p[4]); });
+  (o.extra||[]).forEach(e=>{ s+=e(X,Y); });
+  s+=`<g data-s="${o.steps.length-1}" data-fx="pop"><circle cx="${X(o.gem[0])}" cy="${Y(o.gem[1])}" r="16" fill="#fff5d1" stroke="#f7bd00" stroke-width="3"/><text x="${X(o.gem[0])}" y="${Y(o.gem[1])+7}" text-anchor="middle" font-size="20">💎</text></g>
+   <rect x="350" y="14" width="398" height="304" rx="16" fill="#fbfcfe" stroke="#dfe5f0" stroke-width="2"/>`;
+  o.notes.forEach((n,i)=>{ s+=`<g data-s="${n[0]}" data-fx="left">${syT(368,46+i*27,n[1],{a:"start",s:15,f:n[2]||"#1f2433",h:0})}</g>`; });
+  return {title:o.title, vb:"0 0 760 330", label:o.label, svg:s, steps:o.steps.map((c,i)=>({c,d:i===0?3600:5000}))};
+}
+SY_AN.schatz1=sySchatzFilm({title:"Lösung: Finde den Schatz! (S. 61 Nr. 11)", label:"Erklärfilm: Schatzsuche mit zwei Achsenspiegelungen",
+  lines:[[[1,1],[5,5],1,"#d93a34",["g",-22,12]],[[0,8],[8,0],3,"#7b3fb3",["h",-4,14]]],
+  polys:[[[[2,6],[1,3],[2,4],[4,4]],0,"#1f4e8c","rgba(42,111,219,.2)"],[[[6,2],[3,1],[4,2],[4,4]],2,"#e67700","rgba(247,189,0,.3)"],[[[6,2],[7,5],[6,4],[4,4]],4,"#1c7a39","rgba(46,158,79,.25)"]],
+  extra:[(X,Y)=>`<g data-s="3"><path d="M${X(4)} ${Y(4)}m${-.35*30} ${-.35*30}l${.35*30} ${-.35*30}l${.35*30} ${.35*30}" fill="none" stroke="#2e9e4f" stroke-width="2.5"/></g>`],
+  gem:[7,5],
+  notes:[[0,"1. A(2|6), B(1|3), C(2|4), D(4|4)","#1f4e8c"],[1,"2. g durch E(5|5) und F(1|1)","#c22d27"],[2,"3. A'(6|2), B'(3|1), C'(4|2), D'(4|4)","#b35900"],[2,"    D liegt auf g → D' = D","#b35900"],[3,"4. h senkrecht zu g durch D(4|4)","#7b3fb3"],[4,"5. A''(6|2), B''(7|5), C''(6|4), D''(4|4)","#1c7a39"],[4,"    A' liegt auf h → A'' = A'","#1c7a39"],[5,"6. Schatz bei B''(7|5) 💎","#1f2433"]],
+  steps:["Zeichne A(2|6), B(1|3), C(2|4) und D(4|4) ein. Verbinde der Reihe nach und dann D mit A.","Zeichne die Gerade <b>g</b> durch E(5|5) und F(1|1).","Spiegle die Figur an g. Jeder Punkt springt senkrecht über g, gleich weit. <b>D liegt auf g</b> und bleibt deshalb, wo er ist.","Zeichne die Senkrechte <b>h</b> zu g durch D(4|4). Sie geht z. B. auch durch (8|0) und (0|8).","Spiegle die neue Figur an h. <b>A' liegt auf h</b> und bleibt liegen.","Bei <b>B''(7|5)</b> liegt der Schatz! 💎"]});
+SY_AN.schatz2=sySchatzFilm({title:"Lösung: Finde den Schatz! (S. 66 Nr. 14)", label:"Erklärfilm: Schatzsuche mit Achsenspiegelung und Punktspiegelung",
+  lines:[[[6,0],[6,1],1,"#d93a34",["g",6,10]],[[0,5],[1,5],2,"#7b3fb3",["h",-14,-8]]],
+  polys:[[[[7,2],[6,4],[5,2]],0,"#1f4e8c","rgba(42,111,219,.2)"],[[[7,8],[6,6],[5,8]],3,"#e67700","rgba(247,189,0,.3)"],[[[1,0],[2,2],[3,0]],4,"#1c7a39","rgba(46,158,79,.25)"]],
+  extra:[(X,Y)=>`<g data-s="2"><circle cx="${X(3)}" cy="${Y(5)}" r="5" fill="#7b3fb3"/>${syT(X(3)-4,Y(5)-10,"P",{f:"#7b3fb3",s:15})}</g>`,
+    (X,Y)=>`<g data-s="4"><path d="M${X(4)-7} ${Y(4)-7}l14 14M${X(4)+7} ${Y(4)-7}l-14 14" stroke="#d93a34" stroke-width="3.5" stroke-linecap="round"/>${syT(X(4)+12,Y(4)+4,"Z",{f:"#c22d27",s:15,a:"start"})}
+      ${[[7,8,1,0],[6,6,2,2],[5,8,3,0]].map(a=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(a[2])}" y2="${Y(a[3])}" stroke="#1c7a39" stroke-width="1.8" stroke-dasharray="5 5"/>`).join("")}</g>`],
+  gem:[1,0],
+  notes:[[0,"1. A(7|2), B(6|4), C(5|2)","#1f4e8c"],[1,"2. Symmetrieachse g: senkrecht durch B","#c22d27"],[2,"3. h senkrecht zu g durch P(3|5)","#7b3fb3"],[3,"4. A'(7|8), B'(6|6), C'(5|8)","#b35900"],[4,"5. Am Punkt Z(4|4) spiegeln:","#1c7a39"],[4,"    A''(1|0), B''(2|2), C''(3|0)","#1c7a39"],[5,"6. Schatz bei A''(1|0) 💎","#1f2433"]],
+  steps:["Zeichne A(7|2), B(6|4) und C(5|2) ein und verbinde sie zu einem Dreieck.","A und C sind gleich weit von x = 6 entfernt, B liegt genau darauf: Die <b>Symmetrieachse g</b> geht senkrecht durch B(6|4).","Die Senkrechte <b>h</b> zu g durch P(3|5) ist waagerecht – sie geht durch alle Punkte mit y = 5.","Spiegle das Dreieck an h: A'(7|8), B'(6|6), C'(5|8).","Spiegle das neue Dreieck am Punkt <b>Z(4|4)</b>: Jede Hilfslinie geht durch Z, Z ist genau in der Mitte.","Bei <b>A''(1|0)</b> liegt der Schatz! 💎"]});
+
+/* =====================================================================
+   SYMMETRIE · Verkehrszeichen (selbst gezeichnet) und Kapitel
+   ===================================================================== */
+const SY_SIGN={
+ einfahrt:`<circle cx="50" cy="50" r="46" fill="#d93a34"/><rect x="17" y="41" width="66" height="18" fill="#fff"/>`,
+ vorfahrt:`<rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)" fill="#fff" stroke="#1f2433" stroke-width="2"/><rect x="31" y="31" width="38" height="38" transform="rotate(45 50 50)" fill="#f7bd00"/>`,
+ achtung:`<polygon points="50,8 94,86 6,86" fill="#fff" stroke="#d93a34" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#1f2433"/><circle cx="50" cy="74" r="6" fill="#1f2433"/>`,
+ gegen:`<polygon points="50,8 94,86 6,86" fill="#fff" stroke="#d93a34" stroke-width="9" stroke-linejoin="round"/><path d="M40 42V72M32 63L40 73L48 63M60 72V42M52 51L60 41L68 51" fill="none" stroke="#1f2433" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+ welle:`<polygon points="50,8 94,86 6,86" fill="#fff" stroke="#d93a34" stroke-width="9" stroke-linejoin="round"/><path d="M24 72Q36 72 39 64Q50 46 61 64Q64 72 76 72Z" fill="#1f2433"/>`,
+ halteverbot:`<circle cx="50" cy="50" r="43" fill="#1d4ed8" stroke="#d93a34" stroke-width="10"/><path d="M23 23L77 77M77 23L23 77" stroke="#d93a34" stroke-width="10"/>`,
+ eingeschraenkt:`<circle cx="50" cy="50" r="43" fill="#1d4ed8" stroke="#d93a34" stroke-width="10"/><path d="M23 23L77 77" stroke="#d93a34" stroke-width="10"/>`,
+ einbahn:`<rect x="6" y="6" width="88" height="88" rx="8" fill="#1d4ed8"/><path d="M50 16L74 44H60V84H40V44H26Z" fill="#fff"/>`
+};
+const sySign=(k,t)=>`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><svg viewBox="0 0 100 100" width="86" height="86" aria-hidden="true">${SY_SIGN[k]}</svg><span>${t}</span></div>`;
+const syQuizSchildAchse=()=>wQuiz([
+ [sySign("einfahrt","Wie viele Symmetrieachsen hat das Schild „Verbot der Einfahrt“?"),["2","1","4","keine"],"Eine senkrechte und eine waagerechte Achse – beide gehen durch die Mitte des weißen Balkens."],
+ [sySign("vorfahrt","Wie viele Symmetrieachsen hat das Schild „Vorfahrtstraße“?"),["4","2","1","keine"],"Es ist ein gedrehtes Quadrat: zwei Achsen durch die Ecken und zwei durch die Seitenmitten."],
+ [sySign("achtung","Wie viele Symmetrieachsen hat dieses Schild mit Ausrufezeichen?"),["1","3","2","keine"],"Nur die senkrechte Achse durch die Spitze. Das Ausrufezeichen hat keine waagerechte Achse."],
+ [sySign("gegen","Wie viele Symmetrieachsen hat das Schild „Gegenverkehr“?"),["keine","1","2","4"],"Klappt man an der senkrechten Mitte, landet der Pfeil nach unten auf dem Pfeil nach oben – das passt nicht."],
+ [sySign("welle","Wie viele Symmetrieachsen hat das Schild „Unebene Fahrbahn“?"),["1","2","3","keine"],"Die senkrechte Achse durch die Spitze – der Hügel ist links und rechts gleich."],
+ [sySign("halteverbot","Wie viele Symmetrieachsen hat das Schild „Halteverbot“?"),["4","2","1","keine"],"Senkrecht, waagerecht und entlang der beiden roten Balken."],
+ [sySign("eingeschraenkt","Wie viele Symmetrieachsen hat das Schild „Eingeschränktes Halteverbot“?"),["2","1","4","keine"],"Eine Achse liegt auf dem roten Balken, die andere steht senkrecht dazu."]]);
+const syQuizSchildPunkt=()=>wQuiz([
+ [sySign("einfahrt","Ist das Schild „Verbot der Einfahrt“ punktsymmetrisch?"),["ja, Zentrum in der Mitte","nein"],"Nach einer halben Drehung um die Mitte sieht es genauso aus."],
+ [sySign("einbahn","Ist das Schild „Einbahnstraße“ punktsymmetrisch?"),["nein","ja, Zentrum in der Mitte"],"Nach einer halben Drehung zeigt der Pfeil nach unten."],
+ [sySign("achtung","Ist dieses dreieckige Schild punktsymmetrisch?"),["nein","ja, Zentrum in der Mitte"],"Nach einer halben Drehung steht das Dreieck auf der Spitze. Dreiecke sind nie punktsymmetrisch."],
+ [sySign("halteverbot","Ist das Schild „Halteverbot“ punktsymmetrisch?"),["ja, Zentrum in der Mitte","nein"],"Kreis und rotes Kreuz passen nach einer halben Drehung genau."],
+ [sySign("eingeschraenkt","Ist das Schild „Eingeschränktes Halteverbot“ punktsymmetrisch?"),["ja, Zentrum in der Mitte","nein"],"Der schräge Balken geht durch die Mitte – nach einer halben Drehung liegt er wieder genau dort."],
+ [sySign("vorfahrt","Ist das Schild „Vorfahrtstraße“ punktsymmetrisch?"),["ja, Zentrum in der Mitte","nein"],"Jedes Quadrat ist punktsymmetrisch – auch ein gedrehtes."]]);
+
+/* Viereck- und Dreieck-Bildchen für die Auswahl-Kacheln */
+const syIco=(pts,fill)=>`<svg viewBox="0 0 170 120" width="46" height="32" aria-hidden="true"><polygon points="${pts}" fill="${fill||"#ffe27a"}" stroke="#1f2433" stroke-width="6" stroke-linejoin="round"/></svg>`;
+const syBig=(pts,fill,extra)=>`<svg viewBox="0 0 170 120" style="width:100%;max-width:240px"><polygon points="${pts}" fill="${fill||"#ffe27a"}" stroke="#1f2433" stroke-width="3" stroke-linejoin="round"/>${extra||""}</svg>`;
+const SY_VIER=[
+ {name:"Trapez",p:"55,25 120,25 160,95 15,95",d:"Zwei <b>gegenüberliegende</b> Seiten sind <b>parallel</b>.",e:"–",s:"in der Regel keine Symmetrieachse; ein „gleichschenkliges“ Trapez wie dieses hat eine",n:"Trapez"},
+ {name:"Parallelogramm",p:"45,25 160,25 125,95 10,95",d:"<b>Jeweils</b> die gegenüberliegenden Seiten sind <b>parallel</b>.",e:"gegenüberliegende Seiten sind gleich lang · punktsymmetrisch",s:"keine Symmetrieachse (wenn es weder Raute noch Rechteck ist)",n:"Parallelogramm, Trapez"},
+ {name:"Raute",p:"85,8 145,60 85,112 25,60",d:"Alle <b>vier Seiten</b> sind <b>gleich lang</b>.",e:"gegenüberliegende Seiten sind parallel · achsensymmetrisch zu zwei Symmetrieachsen (den Diagonalen) · punktsymmetrisch",s:"2 Symmetrieachsen",n:"Raute, Parallelogramm, Trapez"},
+ {name:"Rechteck",p:"20,25 150,25 150,95 20,95",d:"<b>Benachbarte</b> Seiten stehen jeweils <b>senkrecht</b> aufeinander.",e:"gegenüberliegende Seiten sind parallel und gleich lang · achsensymmetrisch zu zwei Symmetrieachsen · punktsymmetrisch",s:"2 Symmetrieachsen",n:"Rechteck, Parallelogramm, Trapez"},
+ {name:"Quadrat",p:"45,15 135,15 135,105 45,105",d:"Alle <b>vier Seiten</b> sind <b>gleich lang</b> und benachbarte Seiten stehen <b>senkrecht</b> aufeinander.",e:"gegenüberliegende Seiten sind parallel · achsensymmetrisch zu vier Symmetrieachsen · punktsymmetrisch",s:"4 Symmetrieachsen",n:"Quadrat, Rechteck, Raute, Parallelogramm, Trapez"}
+];
+const SY_DREI=[
+ {name:"gleichschenklig",p:"85,8 130,112 40,112",d:"Ein Dreieck mit <b>zwei gleich langen Seiten</b> heißt <b>gleichschenkliges Dreieck</b>.",s:"mindestens 1 Symmetrieachse (durch die Spitze)",x:"Die zwei gleich langen Seiten heißen <b>Schenkel</b>."},
+ {name:"gleichseitig",p:"85,10 145,114 25,114",d:"Ein Dreieck mit <b>drei gleich langen Seiten</b> heißt <b>gleichseitiges Dreieck</b>.",s:"3 Symmetrieachsen",x:"Jedes gleichseitige Dreieck ist auch gleichschenklig – es hat ja sogar mehr als zwei gleich lange Seiten."},
+ {name:"rechtwinklig",p:"30,20 30,105 150,105",d:"Ein Dreieck mit <b>zwei aufeinander senkrecht stehenden Seiten</b> heißt <b>rechtwinkliges Dreieck</b>.",s:"meistens keine Symmetrieachse",x:"Dein Geodreieck ist ein Dreieck, das rechtwinklig <b>und</b> gleichschenklig ist!"}
+];
+
+/* ---------- Kapitel ---------- */
+const SY_CH=[
+ {id:"start", em:"🗺️", t:"Start", html:()=>`
+  <h2>Darum geht es im neuen Mathe-Thema</h2>
+  <p>Dein Mathebuch, Kapitel <b>II Symmetrie</b>, Seiten 58 bis 77. Hier lernst du alles Schritt für Schritt – mit Erklärfilmen, Laboren zum Ausprobieren und Übungen, die jedes Mal neu gemischt werden.</p>
+  <div class="pf-exam">
+   <div><b>🦋 Achsensymmetrie</b><ul><li>achsensymmetrische Figuren erkennen</li><li>Symmetrieachsen einzeichnen</li><li>an einer Achse spiegeln</li><li>Fehler beim Spiegeln finden</li></ul><small>Buch S. 58–62</small></div>
+   <div><b>🌀 Punktsymmetrie</b><ul><li>punktsymmetrische Figuren erkennen</li><li>das Symmetriezentrum Z finden</li><li>an einem Punkt spiegeln</li><li>halbe Drehung</li></ul><small>Buch S. 63–67</small></div>
+   <div><b>🔷 Vielecke</b><ul><li>besondere Dreiecke</li><li>Trapez, Parallelogramm, Raute, Rechteck, Quadrat</li><li>ein Viereck kann mehrere Namen haben</li><li>Parallelogramm zeichnen</li></ul><small>Buch S. 68–72</small></div>
+   <div><b>📍 Koordinatensystem</b><ul><li>Punkte eintragen und ablesen</li><li>spiegeln mit Koordinaten</li><li>Schatzsuche-Aufgaben</li></ul><small>Buch S. 61, 66, 73–77</small></div>
+  </div>
+  <h2>Deine Kapitel</h2>
+  <div class="pf-over" data-pover></div>
+  <h2>So lernst du am besten</h2>
+  <div class="lp-steps">
+   <div><span class="em">🎬</span><b>Anschauen</b>Starte den Erklärfilm. Du kannst ihn anhalten und Schritt für Schritt vor- und zurückspringen.</div>
+   <div><span class="em">🧪</span><b>Ausprobieren</b>Falte, drehe und spiegle in den Laboren, bis du es sicher kannst.</div>
+   <div><span class="em">✏️</span><b>Im Heft üben</b>Nimm Geodreieck, Bleistift und Karoheft und zeichne mit.</div>
+   <div><span class="em">🏁</span><b>Teste dich</b>Im letzten Kapitel prüfst du, ob alles sitzt.</div>
+  </div>
+  <div class="note"><b>Tipp:</b> Wenn du ein Kapitel kannst, tippe unten auf „✓ Kapitel geschafft“. Der grüne Balken oben zeigt dir, wie weit du schon bist.</div>`},
+
+ {id:"achse", em:"🦋", t:"Achsensymmetrie", sub:"Falten, Achsen finden, Buchstaben", html:()=>`
+  <h2>🦋 Achsensymmetrische Figuren</h2>
+  <p class="lead">Schmetterling, Kleeblatt, Flugzeug: Viele Dinge bestehen aus zwei spiegelbildlichen Hälften. Woran erkennt man das? (Buch S. 58–59)</p>
+  ${wAnim(SY_AN.falten)}
+  <div class="sy-box"><b class="t">📘 Das musst du wissen</b>
+   Kann man eine Figur so falten, dass beide Teile <b>genau aufeinanderliegen</b>, heißt sie <b>achsensymmetrisch</b>. Die Faltlinie heißt <b>Symmetrieachse</b>.
+   <ul><li>Zu jedem Punkt der einen Hälfte gehört ein Punkt der anderen Hälfte: der <b>Spiegelpunkt</b>.</li>
+   <li>Die Verbindungsstrecke von Punkt und Spiegelpunkt steht <b>senkrecht</b> auf der Symmetrieachse.</li>
+   <li>Die Symmetrieachse <b>halbiert</b> diese Strecke – beide Punkte sind gleich weit von der Achse entfernt.</li></ul>
+   <small>Das Wort Symmetrie kommt aus dem Griechischen und bedeutet „Ebenmaß“.</small></div>
+
+  <h3>🧪 Falt-Labor: Wo sind die Symmetrieachsen?</h3>
+  <p>Wähle eine Figur. Teste mit den Falt-Knöpfen, ob die Figur auf sich selbst passt. Dann gib an, wie viele Symmetrieachsen sie hat.</p>
+  ${syDetektiv({axes:true, point:false, figs:["itraeger","pfeil","stern5","stern4","quadrat","rechteck","trapez","dreieck","lform","parallelogramm","kreis"]})}
+  <div class="note"><b>Merke:</b> Eine Figur kann <b>keine</b>, <b>eine</b> oder <b>mehrere</b> Symmetrieachsen haben. Ein Quadrat hat 4, ein gleichseitiges Dreieck 3 – und ein Kreis sogar <b>unendlich viele</b>: Jede Gerade durch den Mittelpunkt ist eine Symmetrieachse.<br><b>Achtung:</b> Die Diagonalen eines Rechtecks (das kein Quadrat ist) sind <b>keine</b> Symmetrieachsen – faltest du ein Rechteck entlang der Diagonale, passen die Hälften nicht aufeinander.</div>
+
+  <h3>🔤 Buchstaben-Detektiv (Aufgabe 3)</h3>
+  ${syLetters("achse")}
+  <p style="font-size:.95rem;color:var(--muted)">Diese Buchstaben sind in einer ganz einfachen Druckschrift gezeichnet. In manchen Schriften sehen B, C, D, E oder K etwas schief aus – dann passen sie nicht ganz genau.</p>
+  <h3>✍️ Symmetrische Wörter</h3>
+  <p>Tippe ein Wort ein. Ist es achsensymmetrisch? Probiere <b>OTTO</b>, <b>UHU</b>, <b>BOX</b> oder <b>DECKE</b>.</p>
+  ${syWord("OTTO")}
+
+  <h3>🚸 Verkehrszeichen (Aufgabe 1)</h3>
+  ${syQuizSchildAchse()}
+  <h3>💪 Jetzt du!</h3>
+  ${wQuiz([
+   ["Wann heißt eine Figur achsensymmetrisch?",["Wenn man sie so falten kann, dass beide Teile genau aufeinanderliegen","Wenn sie vier Ecken hat","Wenn alle Seiten gleich lang sind","Wenn sie auf Kästchenpapier gezeichnet ist"],"Die Faltlinie heißt Symmetrieachse."],
+   ["Wie liegt die Verbindungsstrecke von Punkt und Spiegelpunkt zur Symmetrieachse?",["senkrecht","parallel","schräg","sie berührt die Achse nicht"],"Sie steht senkrecht auf der Achse und wird von ihr halbiert."],
+   ["Ein Punkt P ist 3 cm von der Symmetrieachse entfernt. Wie lang ist die Strecke von P bis zu seinem Spiegelpunkt P'?",["6 cm","3 cm","1,5 cm","9 cm"],"P' ist auch 3 cm von der Achse entfernt, nur auf der anderen Seite: 3 cm + 3 cm = 6 cm."],
+   ["Welcher Buchstabe hat mehr als eine Symmetrieachse?",["H","A","E","T"],"H hat eine senkrechte und eine waagerechte Achse."],
+   ["Wie viele Symmetrieachsen hat ein Rechteck, das kein Quadrat ist?",["2","4","1","keine"],"Die zwei Achsen gehen durch die Mitten gegenüberliegender Seiten. Die Diagonalen sind keine Achsen."],
+   ["Wie viele Symmetrieachsen hat ein Kreis?",["unendlich viele","4","2","keine"],"Jede Gerade durch den Mittelpunkt ist eine Symmetrieachse."],
+   ["Welche Figur hat genau drei Symmetrieachsen?",["ein gleichseitiges Dreieck","ein Rechteck","ein Quadrat","ein Kreis"],"Die drei Achsen gehen jeweils durch eine Ecke und die Mitte der gegenüberliegenden Seite."],
+   ["Ein Punkt liegt genau auf der Symmetrieachse. Wo liegt sein Spiegelpunkt?",["genau auf demselben Punkt","1 Kästchen daneben","auf der anderen Seite der Figur","es gibt keinen"],"Punkte auf der Achse haben den Abstand 0 – sie sind ihr eigener Spiegelpunkt."]])}
+  <div class="note"><b>Im Heft:</b> Passend dazu sind im Buch die Aufgaben 1–4 auf S. 60 und Aufgabe 8 auf S. 61.</div>`},
+
+ {id:"spiegeln", em:"✏️", t:"An einer Achse spiegeln", sub:"Mit Geodreieck, Labor, Fehler finden", html:()=>`
+  <h2>✏️ An einer Achse spiegeln</h2>
+  <p class="lead">Mit den Eigenschaften der Achsensymmetrie kannst du selbst Spiegelbilder zeichnen. Das nennt man <b>Spiegeln an einer Spiegelachse</b>. (Buch S. 59)</p>
+  <div class="sy-box"><b class="t">📘 So gehst du vor</b><ol>
+   <li>Zeichne durch einen Eckpunkt A eine <b>Hilfslinie</b>, die <b>senkrecht</b> zur Spiegelachse verläuft. Auch eine Kästchenlinie kann die Hilfslinie sein.</li>
+   <li>Setze den Spiegelpunkt A' so auf die Hilfslinie, dass A und A' <b>gleich weit</b> von der Spiegelachse entfernt sind.</li>
+   <li>Wiederhole Schritt 1 und 2 für <b>alle</b> anderen Eckpunkte.</li>
+   <li>Verbinde zum Schluss die Spiegelpunkte in der <b>richtigen Reihenfolge</b>.</li></ol></div>
+  ${wAnim(SY_AN.achse)}
+  <div class="note"><b>Auf Kästchenpapier geht es oft ohne Geodreieck:</b> Ist die Achse eine senkrechte oder waagerechte Kästchenlinie, zählst du einfach die Kästchen bis zur Achse – und genauso viele dahinter. Läuft die Achse schräg durch die Kästchenecken, geht die Hilfslinie auch schräg durch die Kästchenecken.</div>
+  <h3>🧪 Spiegel-Labor</h3>
+  <p>Tippe die Spiegelpunkte A', B' und C' an. Bei Fehlern bekommst du einen Tipp. Jede Aufgabe ist neu!</p>
+  ${syLabor("achse")}
+  <h3>🔍 Finde den Fehler! (Aufgabe 10)</h3>
+  <p>Prüfe, ob P' und Q' richtig an g gespiegelt sind. Wenn nicht: Was ist der Fehler?</p>
+  ${syFehler("achse")}
+  <h3>📍 Spiegeln mit Koordinaten</h3>
+  <p>Gib den Spiegelpunkt so ein: <b>9|5</b> (statt des Strichs geht auch ein Semikolon oder ein Leerzeichen).</p>
+  <div class="lp-two"><div class="card"><b>Achse senkrecht</b> (Parallele zur y-Achse): Nur die <b>x-Koordinate</b> ändert sich. Die Höhe bleibt gleich.</div><div class="card"><b>Achse waagerecht</b> (Parallele zur x-Achse): Nur die <b>y-Koordinate</b> ändert sich.</div></div>
+  ${pfDrill({gen:syGenAchse, n:5})}
+  <h3>💪 Jetzt du!</h3>
+  ${wQuiz([
+   ["Wie muss die Hilfslinie zur Spiegelachse verlaufen?",["senkrecht","parallel","schräg im halben Winkel","egal, Hauptsache durch A"],"Punkt und Spiegelpunkt liegen immer auf einer Senkrechten zur Achse."],
+   ["A ist 4 Kästchen links von einer senkrechten Spiegelachse. Wo liegt A'?",["4 Kästchen rechts von der Achse, auf derselben Höhe","8 Kästchen rechts von der Achse","4 Kästchen über A","genau auf der Achse"],"Gleich weit, aber auf der anderen Seite."],
+   ["Was machst du nach dem Spiegeln aller Eckpunkte?",["Die Spiegelpunkte in der richtigen Reihenfolge verbinden","Die Spiegelachse ausradieren","Alle Punkte mit Z verbinden","Die Figur ausmalen"],"A' mit B', B' mit C' … wie im Original."],
+   ["P(2|5) wird an der Parallelen zur y-Achse durch (6|0) gespiegelt. Wo liegt P'?",["(10|5)","(6|5)","(2|7)","(8|5)"],"P liegt 4 Kästchen links von der Achse → P' liegt 4 Kästchen rechts davon: x = 10. Die y-Koordinate bleibt 5."],
+   ["Ein Spiegelpunkt liegt zwar gleich weit von der Achse entfernt, aber die Verbindungsstrecke ist schräg. Was ist falsch?",["Die Strecke steht nicht senkrecht auf der Achse","Der Abstand ist falsch","Nichts – das ist richtig","Die Achse ist falsch"],"Beides muss stimmen: senkrecht UND gleich weit."]])}
+  <div class="note"><b>Im Heft:</b> Buch S. 60 Nr. 5 und 6, S. 61 Nr. 9 und 10, S. 62 Nr. 14 und 15. Beim Gartentor (Nr. 15) spiegelst du an einer senkrechten Achse – von innen sieht man das Tor seitenverkehrt.</div>`},
+
+ {id:"punkt", em:"🌀", t:"Punktsymmetrie", sub:"Halbe Drehung, Symmetriezentrum", html:()=>`
+  <h2>🌀 Punktsymmetrische Figuren</h2>
+  <p class="lead">Neben der Achsensymmetrie gibt es noch eine andere Form der Symmetrie: die <b>Punktsymmetrie</b>. Denk an die Flügel einer Windmühle oder an eine Spielkarte. (Buch S. 63–64)</p>
+  <div class="sy-box"><b class="t">📘 Das musst du wissen</b>
+   Verbindet man je zwei gegenüberliegende Punkte einer Figur und schneiden sich alle Verbindungsstrecken in einem Punkt Z, der sie <b>halbiert</b>, dann heißt die Figur <b>punktsymmetrisch</b>. Z heißt <b>Symmetriezentrum</b>.
+   <ul><li>Jeder Punkt der Figur hat auf der gegenüberliegenden Seite einen <b>Spiegelpunkt</b>.</li>
+   <li>Die Verbindungsstrecke der beiden Punkte geht <b>durch Z</b>.</li>
+   <li>Z <b>halbiert</b> die Verbindungsstrecke.</li></ul>
+   <b>Test:</b> Eine punktsymmetrische Figur sieht nach einer <b>halben Drehung</b> um Z genauso aus wie vorher.</div>
+  ${wAnim(SY_AN.zentrum)}
+  <h3>🧪 Dreh-Labor</h3>
+  <p>Wähle eine Figur. Drehe sie eine halbe Drehung und falte sie. Ist sie punktsymmetrisch? Wie viele Symmetrieachsen hat sie? (Aufgabe 3 und 10)</p>
+  ${syDetektiv({axes:true, point:true, figs:["parallelogramm","sform","windrad","itraeger","rechteck","stern4","dreieck","stern5","raute","trapez","kreis"]})}
+  <div class="note"><b>Merke:</b> Eine Figur kann punktsymmetrisch sein, <b>ohne</b> achsensymmetrisch zu sein (Parallelogramm, S-Form, Windrad). Und umgekehrt: Das gleichseitige Dreieck hat 3 Achsen, ist aber <b>nicht</b> punktsymmetrisch.</div>
+  <h3>🔤 Punktsymmetrische Buchstaben</h3>
+  ${syLetters("punkt")}
+  <p>Auch ganze Wörter können punktsymmetrisch sein – probiere <b>SOS</b> oder <b>NOON</b>:</p>
+  ${syWord("SOS")}
+  <h3>🚸 Verkehrszeichen (Aufgabe 1)</h3>
+  ${syQuizSchildPunkt()}
+  <h3>💪 Jetzt du!</h3>
+  ${wQuiz([
+   ["Woran erkennst du eine punktsymmetrische Figur?",["Sie sieht nach einer halben Drehung um Z genauso aus","Sie hat genau eine Symmetrieachse","Sie ist rund","Sie besteht aus Punkten"],"Spiegeln an einem Punkt ist dasselbe wie eine halbe Drehung um diesen Punkt."],
+   ["Was macht das Symmetriezentrum Z mit der Strecke von Punkt und Spiegelpunkt?",["Es halbiert sie","Es verdoppelt sie","Es steht senkrecht auf ihr","Es liegt neben ihr"],"Z liegt genau in der Mitte der Strecke."],
+   ["A ist 2 cm von Z entfernt. Wie lang ist die Strecke AA'?",["4 cm","2 cm","1 cm","6 cm"],"A' ist auch 2 cm von Z entfernt – auf der anderen Seite: 2 cm + 2 cm = 4 cm."],
+   ["Welche Figur ist punktsymmetrisch, hat aber keine Symmetrieachse?",["ein schiefes Parallelogramm","ein Quadrat","ein gleichseitiges Dreieck","ein Kreis"],"Das Quadrat und der Kreis sind beides, das Dreieck ist gar nicht punktsymmetrisch."],
+   ["Welcher Buchstabe ist punktsymmetrisch?",["N","A","E","T"],"Dreht man das N eine halbe Drehung, sieht es wieder aus wie ein N."],
+   ["Wo liegt das Symmetriezentrum eines Rechtecks?",["im Schnittpunkt der Diagonalen","in einer Ecke","in der Mitte einer Seite","außerhalb des Rechtecks"],"Die Diagonalen halbieren sich dort."],
+   ["Ist ein Dreieck jemals punktsymmetrisch?",["nein, nie","ja, wenn es gleichseitig ist","ja, wenn es rechtwinklig ist","ja, immer"],"Nach einer halben Drehung zeigt die Spitze in die andere Richtung."]])}
+  <div class="note"><b>Im Heft:</b> Buch S. 64 Nr. 1, S. 65 Nr. 3 und 7, S. 66 Nr. 10.</div>`},
+
+ {id:"pspiegeln", em:"🎯", t:"Am Punkt spiegeln", sub:"Durch Z hindurch, gleich weit", html:()=>`
+  <h2>🎯 An einem Punkt spiegeln</h2>
+  <p class="lead">Die Eigenschaften punktsymmetrischer Figuren kannst du nutzen, um selbst solche Figuren zu zeichnen: das <b>Spiegeln an einem Punkt</b>. (Buch S. 63–64)</p>
+  <div class="sy-box"><b class="t">📘 So gehst du vor</b><ol>
+   <li>Zeichne durch einen Eckpunkt A eine <b>Hilfslinie</b>, die <b>durch den Punkt Z</b> verläuft.</li>
+   <li>Setze den Spiegelpunkt A' so auf die Hilfslinie, dass er von Z <b>gleich weit</b> entfernt ist wie A – nur auf der anderen Seite.</li>
+   <li>Wiederhole Schritt 1 und 2 für <b>alle</b> anderen Eckpunkte.</li>
+   <li>Verbinde zum Schluss die Spiegelpunkte in der <b>richtigen Reihenfolge</b>.</li></ol></div>
+  ${wAnim(SY_AN.punkt)}
+  <div class="note"><b>Kästchen-Trick:</b> Zähle, wie du von A nach Z kommst, z. B. „3 nach rechts und 2 nach oben“. Von Z aus gehst du noch einmal genau so: wieder 3 nach rechts und 2 nach oben. Dort ist A'.</div>
+  <h3>🧪 Spiegel-Labor</h3>
+  ${syLabor("punkt")}
+  <h3>🔍 Finde den Fehler! (Aufgabe 9)</h3>
+  ${syFehler("punkt")}
+  <h3>📍 Spiegeln mit Koordinaten</h3>
+  <p>Gib den Spiegelpunkt ein, z. B. <b>7|5</b>.</p>
+  ${pfDrill({gen:syGenPunkt, n:5})}
+  <h3>📘 Aufgaben aus dem Buch: S. 65 Nr. 5 und 8</h3>
+  <p>Zeichne die Vierecke ins Heft und spiegle sie. Trage hier die Koordinaten der Spiegelpunkte ein und prüfe.</p>
+  ${pfDrill({keep:true, list:[
+    {q:"Nr. 5 a) Z(4|3): A(0|0) → A'", a:syIs([8,6]), s:"A'(8|6)", ph:"x|y", w:"6em"},
+    {q:"Nr. 5 a) Z(4|3): B(3|0) → B'", a:syIs([5,6]), s:"B'(5|6)", ph:"x|y", w:"6em"},
+    {q:"Nr. 5 a) Z(4|3): C(3|1) → C'", a:syIs([5,5]), s:"C'(5|5)", ph:"x|y", w:"6em"},
+    {q:"Nr. 5 a) Z(4|3): D(0|1) → D'", a:syIs([8,5]), s:"D'(8|5)", ph:"x|y", w:"6em"},
+    {q:"Nr. 5 b) Z(4|3): A(0|1) → A'", a:syIs([8,5]), s:"A'(8|5)", ph:"x|y", w:"6em"},
+    {q:"Nr. 5 b) Z(4|3): B(4|2) → B'", a:syIs([4,4]), s:"B'(4|4)", ph:"x|y", w:"6em"},
+    {q:"Nr. 5 b) Z(4|3): C(4|3) → C'", a:syIs([4,3]), s:"C'(4|3)", ph:"x|y", w:"6em", e:"C liegt genau auf Z – dann ist C' = C."},
+    {q:"Nr. 5 b) Z(4|3): D(0|2) → D'", a:syIs([8,4]), s:"D'(8|4)", ph:"x|y", w:"6em"},
+    {q:"Nr. 8 a) Z(3|3): A(0|0) → A'", a:syIs([6,6]), s:"A'(6|6)", ph:"x|y", w:"6em"},
+    {q:"Nr. 8 a) Z(3|3): B(2|0) → B'", a:syIs([4,6]), s:"B'(4|6)", ph:"x|y", w:"6em"},
+    {q:"Nr. 8 a) Z(3|3): C(4|2) → C'", a:syIs([2,4]), s:"C'(2|4)", ph:"x|y", w:"6em"},
+    {q:"Nr. 8 a) Z(3|3): D(2|2) → D'", a:syIs([4,4]), s:"D'(4|4)", ph:"x|y", w:"6em"}]})}
+  <details class="lp-plan"><summary>Lösungen zu Nr. 5 c), 5 d) und 8 b) anzeigen</summary><ul>
+   <li>5 c) Z(4|3): A'(4|6), B'(1|6), C'(1|4), D'(2|4)</li>
+   <li>5 d) Z(4|3): A'(7|5), B'(5|3), C'(5|2), D'(7|1)</li>
+   <li>8 b) Z(3|3): A'(3|2), B'(0|2), C'(1|1), D'(2|1)</li></ul></details>
+  <h3>💪 Jetzt du!</h3>
+  ${wQuiz([
+   ["Wie muss die Hilfslinie beim Spiegeln an einem Punkt verlaufen?",["durch den Punkt Z","senkrecht zur x-Achse","parallel zur Figur","durch zwei Eckpunkte"],"Punkt, Z und Spiegelpunkt liegen auf einer Geraden."],
+   ["Z(4|3), A(1|1). Wo liegt A'?",["(7|5)","(5|7)","(3|2)","(8|6)"],"Von A nach Z: 3 nach rechts, 2 nach oben. Noch einmal: (7|5)."],
+   ["Z(5|5), B(7|2). Wo liegt B'?",["(3|8)","(9|8)","(7|8)","(3|2)"],"Von B nach Z: 2 nach links, 3 nach oben. Noch einmal: (3|8)."],
+   ["Ein Eckpunkt liegt genau auf Z. Wo liegt sein Spiegelpunkt?",["auch auf Z","doppelt so weit weg","auf der x-Achse","es gibt keinen"],"Der Abstand zu Z ist 0 – der Punkt bleibt, wo er ist."],
+   ["Wie sieht das Spiegelbild beim Spiegeln an einem Punkt aus?",["wie nach einer halben Drehung – es steht auf dem Kopf","seitenverkehrt wie im Spiegel","genauso, nur verschoben","doppelt so groß"],"Spiegeln an Z ist dasselbe wie eine halbe Drehung um Z."]])}
+  <div class="note"><b>Im Heft:</b> Buch S. 65 Nr. 4, 5 und 8, S. 66 Nr. 11, S. 67 Nr. 16 und 17.</div>`},
+
+ {id:"dreiecke", em:"🔺", t:"Besondere Dreiecke", sub:"gleichschenklig, gleichseitig, rechtwinklig", html:()=>`
+  <h2>🔺 Besondere Dreiecke</h2>
+  <p class="lead">Figuren, die nur von Strecken begrenzt werden, heißen <b>Vielecke</b> – zum Beispiel Dreiecke, Vierecke, Fünfecke und Sechsecke. Manche Dreiecke haben besondere Namen. (Buch S. 68)</p>
+  ${wPick(SY_DREI.map(d=>({...d,em:syIco(d.p,"#ffe1c2")})), it=>`<div class="lp-two">${syBig(it.p,"#ffe1c2")}<div><h3>${it.name}es Dreieck</h3><p>${it.d}</p><p><b>Symmetrie:</b> ${it.s}</p><p>${it.x}</p></div></div>`)}
+  <div class="note"><b>Gut zu wissen:</b> Ein Dreieck kann mehrere Namen haben. Ein halbes Quadrat (Schnitt entlang der Diagonale) ist rechtwinklig <b>und</b> gleichschenklig – genau wie dein Geodreieck.</div>
+  <h3>🧪 Dreieck-Sortierer</h3>
+  ${sySort("drei")}
+  <h3>💪 Jetzt du!</h3>
+  ${wQuiz([
+   ["Ein Dreieck mit drei gleich langen Seiten heißt …",["gleichseitig","gleichschenklig","rechtwinklig","regelmäßig"],"Alle drei Seiten sind gleich lang."],
+   ["Ein Dreieck mit zwei gleich langen Seiten heißt …",["gleichschenklig","gleichseitig","rechtwinklig","schief"],"Die zwei gleich langen Seiten heißen Schenkel."],
+   ["Ein Dreieck mit zwei aufeinander senkrecht stehenden Seiten heißt …",["rechtwinklig","gleichschenklig","gleichseitig","spitz"],"Dort ist ein rechter Winkel."],
+   ["Ist jedes gleichseitige Dreieck auch gleichschenklig?",["ja","nein"],"Ein gleichschenkliges Dreieck braucht zwei gleich lange Seiten – das gleichseitige hat sogar drei."],
+   ["Ist jedes gleichschenklige Dreieck auch gleichseitig?",["nein","ja"],"Gegenbeispiel: ein Dreieck mit den Seiten 5 cm, 5 cm und 3 cm."],
+   ["Kann ein Dreieck rechtwinklig und gleichschenklig sein?",["ja, zum Beispiel das Geodreieck","nein, nie"],"Die beiden Seiten am rechten Winkel sind dann gleich lang."],
+   ["Wie viele Symmetrieachsen hat ein gleichseitiges Dreieck?",["3","1","2","keine"],"Jede Achse geht durch eine Ecke und die Mitte der gegenüberliegenden Seite."],
+   ["Zeichnet man in ein Rechteck eine Diagonale, entstehen zwei …",["rechtwinklige Dreiecke","gleichseitige Dreiecke","Trapeze","Quadrate"],"Die Ecken des Rechtecks sind rechte Winkel (Buch S. 71 Nr. 7c)."],
+   ["Zeichnet man in eine Raute eine Diagonale, entstehen zwei …",["gleichschenklige Dreiecke","rechtwinklige Dreiecke","Rechtecke","Parallelogramme"],"Jedes Dreieck hat zwei Seiten der Raute – und die sind gleich lang (Buch S. 71 Nr. 9c)."]])}
+  <div class="note"><b>Im Heft:</b> Buch S. 70 Nr. 2, S. 72 Nr. 14 b und 16.</div>`},
+
+ {id:"vierecke", em:"🔷", t:"Besondere Vierecke", sub:"Haus der Vierecke, Werkstatt, Namen", html:()=>`
+  <h2>🔷 Besondere Vierecke</h2>
+  <p class="lead">Trapez, Parallelogramm, Raute, Rechteck und Quadrat: Jedes hat besondere Eigenschaften – und manche Vierecke haben sogar mehrere Namen. (Buch S. 69–72)</p>
+  ${wPick(SY_VIER.map(v=>({...v,em:syIco(v.p)})), it=>`<div class="lp-two">${syBig(it.p)}<div><h3>${it.name}</h3><p>${it.d}</p>${it.e!=="–"?`<p><b>Weitere Eigenschaften:</b> ${it.e}</p>`:""}<p><b>Symmetrie:</b> ${it.s}</p><p><b>Alle Namen:</b> ${it.n}</p></div></div>`)}
+  ${wAnim(SY_AN.haus)}
+  <div class="sy-box"><b class="t">📘 Beschriften wie im Buch</b>
+   Die Ecken bekommen <b>Großbuchstaben</b>, die Seiten <b>Kleinbuchstaben</b> – beides <b>gegen den Uhrzeigersinn</b>: a = AB, b = BC, c = CD, d = DA. Die Strecke von einer Ecke zur gegenüberliegenden Ecke heißt <b>Diagonale</b> (AC und BD).</div>
+  <h3>🧪 Viereck-Werkstatt</h3>
+  <p>Ziehe die Ecken A, B, C und D. Rechts siehst du sofort, welche Namen passen. Schaffst du alle Bau-Aufträge?</p>
+  ${syWerkstatt()}
+  <div class="note"><b>Legende:</b> <span style="color:#1d4ed8;font-weight:800">›</span> gleiche Pfeile = parallele Seiten · <span style="color:#7b3fb3;font-weight:800">|</span> gleiche Striche = gleich lange Seiten · <span style="color:#2e9e4f;font-weight:800">∟</span> = rechter Winkel</div>
+  <h3>🔎 Viereck-Sortierer (Aufgabe 3 und 11)</h3>
+  ${sySort("vier")}
+  <h3>📛 Ich höre auf … Namen (Aufgabe 8)</h3>
+  ${pfMatch([["Quadrat","5 Namen: Quadrat, Rechteck, Raute, Parallelogramm, Trapez"],["Rechteck (kein Quadrat)","3 Namen: Rechteck, Parallelogramm, Trapez"],["Raute (kein Quadrat)","3 Namen: Raute, Parallelogramm, Trapez"],["Parallelogramm (keine Raute, kein Rechteck)","2 Namen: Parallelogramm, Trapez"],["Trapez (kein Parallelogramm)","1 Name: Trapez"]],{l:"Viereck",r:"Namen"})}
+  <h3>✏️ Parallelogramm zeichnen</h3>
+  ${wAnim(SY_AN.para)}
+  <h3>✅ Wahr oder falsch? (Aufgabe 15, 16, 18)</h3>
+  ${wQuiz([
+   ["„Jedes Rechteck ist ein Parallelogramm.“",["wahr","falsch"],"Im Rechteck sind jeweils die gegenüberliegenden Seiten parallel."],
+   ["„Jedes Parallelogramm ist ein Rechteck.“",["falsch","wahr"],"Gegenbeispiel: ein schiefes Parallelogramm ohne rechte Winkel."],
+   ["„Jede Raute ist ein Quadrat.“",["falsch","wahr"],"Gegenbeispiel: eine Raute ohne rechte Winkel."],
+   ["„Jedes Quadrat ist eine Raute.“",["wahr","falsch"],"Ein Quadrat hat vier gleich lange Seiten."],
+   ["„Jedes Quadrat ist ein Rechteck.“",["wahr","falsch"],"Im Quadrat stehen die benachbarten Seiten senkrecht aufeinander."],
+   ["„Jedes Parallelogramm ist ein Trapez.“",["wahr","falsch"],"Ein Trapez braucht zwei gegenüberliegende parallele Seiten – das Parallelogramm hat sogar zwei Paare."],
+   ["„Jedes Trapez ist ein Parallelogramm.“",["falsch","wahr"],"Gegenbeispiel: ein Trapez, bei dem nur zwei Seiten parallel sind."],
+   ["„Ein Parallelogramm mit vier 3 cm langen Seiten ist eine Raute.“",["wahr","falsch"],"Vier gleich lange Seiten – das ist eine Raute (Buch S. 77 Nr. 4)."],
+   ["„Ein Parallelogramm mit vier 3 cm langen Seiten muss ein Quadrat sein.“",["falsch","wahr"],"Es kann ein Quadrat sein, muss aber nicht – ohne rechte Winkel ist es eine Raute."]])}
+  <h3>💪 Jetzt du!</h3>
+  ${wQuiz([
+   ["Wenn in einem Viereck zwei gegenüberliegende Seiten parallel sind, heißt es …",["Trapez","Raute","Rechteck","Drachen"],"So steht es im Buch auf S. 69."],
+   ["Ein Viereck mit vier gleich langen Seiten heißt …",["Raute","Rechteck","Trapez","Parallelogramm"],"Hat es zusätzlich rechte Winkel, ist es ein Quadrat."],
+   ["Wie viele Symmetrieachsen hat eine Raute, die kein Quadrat ist?",["2","4","1","keine"],"Die beiden Diagonalen sind die Symmetrieachsen."],
+   ["Welches Viereck ist punktsymmetrisch, hat aber keine Symmetrieachse?",["ein schiefes Parallelogramm","ein Rechteck","ein Quadrat","eine Raute"],"Rechteck, Quadrat und Raute haben Achsen."],
+   ["Wie heißt die Strecke von einer Ecke zur gegenüberliegenden Ecke?",["Diagonale","Seite","Symmetrieachse","Parallele"],"Ein Viereck hat zwei Diagonalen."],
+   ["In welcher Richtung beschriftet man die Ecken eines Vierecks?",["gegen den Uhrzeigersinn","im Uhrzeigersinn","von oben nach unten","egal"],"A, B, C, D gegen den Uhrzeigersinn."],
+   ["Die Diagonalen eines Vierecks halbieren einander. Welcher Name passt auf jeden Fall?",["Parallelogramm","Quadrat","Rechteck","Raute"],"Das gilt für jedes Parallelogramm (Buch S. 77 Runde 2, Nr. 4 b). Quadrat, Rechteck oder Raute kann es zusätzlich sein – muss aber nicht."],
+   ["Benachbarte Seiten stehen senkrecht und alle Seiten sind gleich lang. Wie viele Namen passen?",["5","1","2","3"],"Quadrat, Rechteck, Raute, Parallelogramm und Trapez."]])}
+  <div class="note"><b>Im Heft:</b> Buch S. 70 Nr. 3–6, S. 71 Nr. 7–10, S. 72 Nr. 15, 17 und 18.</div>`},
+
+ {id:"koord", em:"📍", t:"Koordinaten & Schatzsuche", sub:"Punkte eintragen, spiegeln, Schatz finden", html:()=>`
+  <h2>📍 Koordinatensystem und Schatzsuche</h2>
+  <p class="lead">Im Koordinatensystem hat jeder Punkt eine Adresse. So kannst du ganz genau spiegeln – und Schätze finden! (Buch S. 61, 66, 73–76)</p>
+  <div class="sy-box"><b class="t">📘 Wiederholung aus dem Rückblick (S. 76)</b>
+   <ul><li><b>P(5|2):</b> Die erste Zahl ist die <b>x-Koordinate</b> (5 nach rechts), die zweite die <b>y-Koordinate</b> (2 nach oben).</li>
+   <li><b>g ⊥ k:</b> g und k stehen <b>senkrecht</b> aufeinander. <b>h ∥ k:</b> h und k sind <b>parallel</b>.</li>
+   <li>Der <b>Abstand</b> eines Punktes von einer Geraden ist die Länge der <b>senkrechten</b> Verbindung – des kürzesten Weges.</li></ul></div>
+  ${wAnim(AN.pfLot)}
+  <h3>🎄 Welches Bild entsteht? (S. 73 Nr. 1)</h3>
+  ${syMalen()}
+  <h3>💎 Finde den Schatz! (S. 61 Nr. 11)</h3>
+  <p>Löse die Aufgabe zuerst im Heft. Trage dann deine Ergebnisse ein. Den Lösungsfilm kannst du danach anschauen.</p>
+  ${pfDrill({keep:true, list:[
+   {q:"3. Spiegle A(2|6) an g (durch E(5|5) und F(1|1)): A'", a:syIs([6,2]), s:"A'(6|2)", ph:"x|y", w:"6em", e:"g geht durch alle Punkte mit gleicher x- und y-Koordinate. Beim Spiegeln an g tauschen x und y die Plätze."},
+   {q:"3. B(1|3) an g gespiegelt: B'", a:syIs([3,1]), s:"B'(3|1)", ph:"x|y", w:"6em"},
+   {q:"3. C(2|4) an g gespiegelt: C'", a:syIs([4,2]), s:"C'(4|2)", ph:"x|y", w:"6em"},
+   {q:"3. D(4|4) an g gespiegelt: D'", a:syIs([4,4]), s:"D'(4|4)", ph:"x|y", w:"6em", e:"D liegt auf g – er bleibt, wo er ist."},
+   {q:"6. Wo liegt der Schatz B''?", a:syIs([7,5]), s:"B''(7|5)", ph:"x|y", w:"6em", e:"B'(3|1) an h gespiegelt: h geht durch D(4|4), (8|0) und (0|8)."}]})}
+  ${wAnim(SY_AN.schatz1)}
+  <h3>💎 Finde den Schatz! (S. 66 Nr. 14)</h3>
+  ${pfDrill({keep:true, list:[
+   {q:"4. Spiegle A(7|2) an h: A'", a:syIs([7,8]), s:"A'(7|8)", ph:"x|y", w:"6em", e:"h ist waagerecht durch y = 5. A liegt 3 Kästchen darunter, A' 3 Kästchen darüber."},
+   {q:"4. B(6|4) an h gespiegelt: B'", a:syIs([6,6]), s:"B'(6|6)", ph:"x|y", w:"6em"},
+   {q:"4. C(5|2) an h gespiegelt: C'", a:syIs([5,8]), s:"C'(5|8)", ph:"x|y", w:"6em"},
+   {q:"6. A' an Z(4|4) gespiegelt – wo liegt der Schatz A''?", a:syIs([1,0]), s:"A''(1|0)", ph:"x|y", w:"6em", e:"Von A'(7|8) nach Z(4|4): 3 nach links, 4 nach unten. Noch einmal: (1|0)."}]})}
+  ${wAnim(SY_AN.schatz2)}
+  <h3>📘 Weitere Buchaufgaben mit Koordinaten</h3>
+  ${pfDrill({keep:true, list:[
+   {q:"S. 60 Nr. 7 c) A(2|0) an der Parallelen zur y-Achse durch (5|2): A'", a:syIs([8,0]), s:"A'(8|0)", ph:"x|y", w:"6em", wide:true},
+   {q:"S. 60 Nr. 7 c) B(4|2) gespiegelt: B'", a:syIs([6,2]), s:"B'(6|2)", ph:"x|y", w:"6em"},
+   {q:"S. 60 Nr. 7 c) C(2|4) gespiegelt: C'", a:syIs([8,4]), s:"C'(8|4)", ph:"x|y", w:"6em"},
+   {q:"S. 60 Nr. 7 c) D(0|2) gespiegelt: D'", a:syIs([10,2]), s:"D'(10|2)", ph:"x|y", w:"6em"},
+   {q:"S. 60 Nr. 7 b) Wie viele Symmetrieachsen hat das Viereck A(2|0), B(4|2), C(2|4), D(0|2)?", a:["4"], s:"4", w:"4em", e:"Es ist ein auf der Spitze stehendes Quadrat – es hat 4 Symmetrieachsen.", wide:true},
+   {q:"S. 67 Nr. 17: Fünfeck A(1|0), B(3|0), C(3|2), D(2|3), E(1|2) am Punkt C spiegeln: A'", a:syIs([5,4]), s:"A'(5|4)", ph:"x|y", w:"6em", wide:true},
+   {q:"S. 67 Nr. 17: D(2|3) an C(3|2) gespiegelt: D'", a:syIs([4,1]), s:"D'(4|1)", ph:"x|y", w:"6em"},
+   {q:"S. 73 Nr. 5: g durch P(2|1) und Q(5|4). A(1|2) an g gespiegelt: A'", a:syIs([3,0]), s:"A'(3|0)", ph:"x|y", w:"6em", wide:true, e:"g läuft schräg durch die Kästchenecken. A ist eine Kästchendiagonale von g entfernt – A' auch."},
+   {q:"S. 73 Nr. 5: D(2|4) an g gespiegelt: D'", a:syIs([5,1]), s:"D'(5|1)", ph:"x|y", w:"6em"},
+   {q:"S. 71 Nr. 12: A(3|2), B(5|6), C(3|4). Ergänze einen Punkt D, sodass ein Parallelogramm entsteht (eine Lösung reicht):", a:v=>[[1,0],[5,4],[5,8]].some(p=>syIs(p)(v)), s:"D(1|0), D(5|4) oder D(5|8)", ph:"x|y", w:"6em", wide:true, e:"Für ABCD: Von B nach C geht es 2 nach links und 2 nach unten – von A aus genauso: D(1|0). Die anderen Lösungen sind (5|4) und (5|8)."},
+   {q:"S. 71 Nr. 12: Wie viele unterschiedliche Lösungen gibt es für D?", a:["3"], s:"3", w:"4em", wide:true, e:"D(1|0), D(5|4) und D(5|8) – je nachdem, welche zwei der Punkte A, B, C gegenüberliegende Ecken sind."}]})}
+  <details class="lp-plan"><summary>Alle Lösungen zu S. 67 Nr. 17 und S. 73 Nr. 5 anzeigen</summary><ul>
+   <li>S. 67 Nr. 17 (an C(3|2)): A'(5|4), B'(3|4), C'(3|2), D'(4|1), E'(5|2)</li>
+   <li>S. 73 Nr. 5 (an g): A'(3|0), B'(3|2), C'(4|2), D'(5|1), E'(4|0) – B liegt auf g und bleibt liegen.</li></ul></details>
+  <h3>💪 Jetzt du!</h3>
+  ${wQuiz([
+   ["Was bedeutet P(5|2)?",["5 nach rechts, 2 nach oben","5 nach oben, 2 nach rechts","5 nach links, 2 nach unten","Punkt Nummer 52"],"Erst die x-Koordinate (rechts), dann die y-Koordinate (oben)."],
+   ["A(0|1), B(2|4), D(7|2), E(9|5). Wie liegen die Geraden AB und DE zueinander?",["parallel","senkrecht","sie sind gleich","sie schneiden sich in A"],"Von A nach B geht es 2 nach rechts und 3 nach oben – von D nach E genauso. Gleiche Richtung heißt parallel (Buch S. 77, Runde 1 Nr. 1)."],
+   ["Wofür steht das Zeichen ⊥?",["senkrecht","parallel","gleich lang","Symmetrieachse"],"g ⊥ k heißt: g steht senkrecht auf k."],
+   ["Was ist der Abstand eines Punktes von einer Geraden?",["die Länge der senkrechten Verbindung","die längste Verbindung","die Länge der Geraden","die x-Koordinate"],"Die senkrechte Verbindung ist die kürzeste."],
+   ["P(3|4) wird an der Parallelen zur x-Achse durch (0|6) gespiegelt. Wo liegt P'?",["(3|8)","(3|6)","(9|4)","(3|2)"],"P liegt 2 Kästchen unter der Achse, also P' 2 Kästchen darüber: y = 8."]])}`},
+
+ {id:"test", em:"🏁", t:"Teste dich", sub:"Spickzettel, Mischtest, Heft-Aufgaben", html:()=>`
+  <h2>🏁 Teste dich!</h2>
+  <p class="lead">Hier prüfst du, ob alles sitzt – wie im Rückblick und Test auf S. 76–77.</p>
+  <h3>📋 Spickzettel</h3>
+  <div class="sy-spick">
+   <div><b>Achsensymmetrisch</b><svg viewBox="0 0 120 70"><path d="M60 8L20 60H100Z" fill="#ffe27a" stroke="#1f2433" stroke-width="2.5"/><line x1="60" y1="2" x2="60" y2="68" stroke="#d93a34" stroke-width="2.5" stroke-dasharray="6 4"/></svg>Falten → beide Teile passen genau. Faltlinie = Symmetrieachse. PP' ⊥ Achse, Achse halbiert PP'.</div>
+   <div><b>Punktsymmetrisch</b><svg viewBox="0 0 120 70"><path d="M20 58H80L100 12H40Z" fill="#cfe3ff" stroke="#1f2433" stroke-width="2.5"/><circle cx="60" cy="35" r="4" fill="#d93a34"/></svg>Halbe Drehung um Z → gleiche Figur. PP' geht durch Z, Z halbiert PP'.</div>
+   <div><b>An einer Achse spiegeln</b><br>Hilfslinie <b>senkrecht</b> zur Achse → gleich weit dahinter → alle Ecken → verbinden.</div>
+   <div><b>An einem Punkt spiegeln</b><br>Hilfslinie <b>durch Z</b> → gleich weit hinter Z → alle Ecken → verbinden.</div>
+   <div><b>Besondere Dreiecke</b><br>gleichschenklig: 2 gleich lange Seiten<br>gleichseitig: 3 gleich lange Seiten<br>rechtwinklig: 2 Seiten senkrecht zueinander</div>
+   <div><b>Besondere Vierecke</b><br>Trapez: 2 gegenüberliegende Seiten parallel<br>Parallelogramm: jeweils gegenüberliegende Seiten parallel<br>Raute: 4 gleich lange Seiten<br>Rechteck: benachbarte Seiten senkrecht<br>Quadrat: 4 gleich lange Seiten + senkrecht</div>
+  </div>
+  <h3>⏱️ Mischtest</h3>
+  ${pfTimer(20)}
+  <p>Teil A: Wissen</p>
+  ${wQuiz([
+   ["Wie viele Symmetrieachsen hat ein Quadrat?",["4","2","1","8"],"Zwei durch die Seitenmitten, zwei durch die Ecken."],
+   ["Welche Figur ist punktsymmetrisch?",["ein Parallelogramm","ein gleichschenkliges Dreieck","ein Trapez, das kein Parallelogramm ist","ein Pfeil"],"Jedes Parallelogramm ist punktsymmetrisch."],
+   ["„Es gibt keine Figur mit genau drei Symmetrieachsen.“",["falsch","wahr"],"Gegenbeispiel: das gleichseitige Dreieck (Buch S. 62 Nr. 18 a)."],
+   ["„Es gibt Figuren mit unendlich vielen Symmetrieachsen.“",["wahr","falsch"],"Zum Beispiel der Kreis (Buch S. 62 Nr. 18 c)."],
+   ["„Eine punktsymmetrische Figur ist immer auch achsensymmetrisch.“",["falsch","wahr"],"Gegenbeispiel: ein schiefes Parallelogramm (Buch S. 67 Nr. 18 a)."],
+   ["„Spiegeln an einem Punkt Z ergibt dieselbe Figur wie eine halbe Drehung um Z.“",["wahr","falsch"],"Genau so prüft man Punktsymmetrie (Buch S. 67 Nr. 18 c)."],
+   ["„Wenn eine Figur mindestens zwei Symmetrieachsen hat, ist sie auch punktsymmetrisch.“",["falsch","wahr"],"Gegenbeispiel: Das gleichseitige Dreieck hat drei Achsen, ist aber nicht punktsymmetrisch (Buch S. 67 Nr. 18 b)."],
+   ["„Spiegelt man eine Figur an einer Achse und danach an einer Parallelen dazu, liegt sie wieder genau an derselben Stelle.“",["falsch","wahr"],"Die Figur ist danach verschoben – um das Doppelte des Abstands der beiden Achsen (Buch S. 62 Nr. 18 b)."],
+   ["Welche Namen hat ein Rechteck, das kein Quadrat ist?",["Rechteck, Parallelogramm, Trapez","nur Rechteck","Rechteck und Raute","Rechteck, Raute, Quadrat"],"Gegenüberliegende Seiten sind jeweils parallel."],
+   ["Wie ist eine leere Heftseite (ein Rechteck) symmetrisch?",["2 Symmetrieachsen und punktsymmetrisch","nur punktsymmetrisch","4 Symmetrieachsen","gar nicht"],"Buch S. 77, Runde 2 Nr. 3 b."]])}
+  <p>Teil B: Spiegeln mit Koordinaten</p>
+  ${pfDrill({gens:[syGenAchse,syGenAchse,syGenPunkt,syGenPunkt]})}
+  <p>Teil C: Spiegeln auf dem Gitter</p>
+  ${syLabor(Math.random()<.5?"achse":"punkt")}
+  <h3>📓 Im Heft: Test aus dem Buch (S. 77)</h3>
+  <p>Löse Runde 1 und Runde 2 im Heft. Hier kannst du einige Lösungen vergleichen:</p>
+  <details class="lp-plan"><summary>Lösungen zu Runde 1 anzeigen</summary><ul>
+   <li><b>Nr. 1 b)</b> AB ∥ DE (beide: 2 nach rechts, 3 nach oben). AB ⊥ BC und damit auch DE ⊥ BC. EF ist zu keiner der anderen Geraden parallel oder senkrecht.</li>
+   <li><b>Nr. 3</b> Rechteck mit 45 mm und 3 cm zeichnen. Ein Parallelogramm mit denselben Seitenlängen, das kein Rechteck ist: die 3-cm-Seite schräg zeichnen (siehe Erklärfilm im Kapitel „Besondere Vierecke“).</li>
+   <li><b>Nr. 4</b> a) falsch – es muss kein Quadrat sein. b) wahr – vier gleich lange Seiten ergeben eine Raute. c) wahr – mit rechten Winkeln ist es ein Quadrat.</li>
+   <li><b>Nr. 5</b> Gemeinsam: gegenüberliegende Seiten sind parallel und gleich lang, beide sind punktsymmetrisch. Unterschiede: Das Quadrat hat vier rechte Winkel und vier gleich lange Seiten, außerdem 4 Symmetrieachsen – ein Parallelogramm im Allgemeinen keine.</li></ul></details>
+  <details class="lp-plan"><summary>Lösungen zu Runde 2 Nr. 3 und 4 anzeigen</summary><ul>
+   <li><b>Nr. 3</b> a) Geodreieck: achsensymmetrisch mit 1 Achse (der Mittellinie), nicht punktsymmetrisch (wenn man die Beschriftung nicht beachtet). b) leere Heftseite: 2 Symmetrieachsen, punktsymmetrisch. c) Buchstabe O: 2 Symmetrieachsen (wäre es ein Kreis, sogar unendlich viele), punktsymmetrisch. d) Parallelogramm: punktsymmetrisch; keine Symmetrieachse, wenn es weder Raute noch Rechteck ist.</li>
+   <li><b>Nr. 4</b> a) Quadrat – und damit auch Rechteck, Raute, Parallelogramm und Trapez. b) Parallelogramm (und damit Trapez); es kann außerdem Raute, Rechteck oder Quadrat sein.</li></ul></details>`}
+];
+
+/* ---------- Thema im Mathe-Heft eintragen ---------- */
+lpMore("mathe", [{id:"symmetrie", title:"Symmetrie & besondere Vierecke", em:"🦋",
+  desc:"Neues Thema (Buch S. 58–77): achsen- und punktsymmetrische Figuren, spiegeln mit dem Geodreieck, besondere Drei- und Vierecke – mit Erklärfilmen und Laboren.",
+  render:pfTrainer({key:"sy", title:"🦋 Symmetrie & besondere Vierecke", lead:"Achsensymmetrie, Punktsymmetrie und besondere Drei- und Vierecke – Schritt für Schritt erklärt, mit Erklärfilmen, Laboren zum Ausprobieren und Übungen, die jedes Mal neu gemischt werden.", chapters:SY_CH})}], true);
 
 
 route();
