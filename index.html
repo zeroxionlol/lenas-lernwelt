@@ -84,7 +84,7 @@ main{max-width:1180px;margin:0 auto 40px;padding:0 16px}
 .mk{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2px solid #1f2433;background:#fff;color:#1f2433;
   font-family:var(--head);font-weight:800;font-size:1rem;cursor:pointer;pointer-events:auto;padding:0;transition:opacity .2s,background .15s}
 .mk.back{opacity:0;pointer-events:none}
-.mk.sel{background:#ffd83d;box-shadow:0 0 0 5px rgba(255,216,61,.35)}
+.mk.sel{width:auto;padding:0 12px;border-radius:17px;white-space:nowrap;z-index:2;background:#ffd83d;box-shadow:0 0 0 5px rgba(255,216,61,.35)}
 .hint{position:absolute;left:12px;bottom:10px;color:#d8e6dc;font-size:.82rem;pointer-events:none;font-family:var(--hand)}
 .stagebar{margin-top:10px}
 .stagebar label{display:flex;align-items:center;gap:8px;font-weight:700;font-family:var(--head)}
@@ -357,6 +357,26 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 .an-dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff;padding:0;cursor:pointer}
 .an-dots button.done{background:#b9c2d3;border-color:#b9c2d3}
 .an-dots button.on{background:var(--c);border-color:var(--ink);transform:scale(1.25)}
+.an-extra{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.an-extra .an-b{font-size:.88rem;padding:4px 10px;border-color:#9aa5bb}
+.an-tg.on{background:#ffd83d;color:#1f2433;border-color:#1f2433}
+.an-end{margin-top:6px}
+.an-merke{background:#fff8d6;border:2px solid #f5c400;border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.an-opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.an-opts .ph-opt{width:auto;margin:0}
+.an-end .fb span{color:var(--ink);font-weight:400}
+.an-lock{overflow:hidden}
+.an.an-big{position:fixed;inset:0;z-index:1000;margin:0;max-width:none;border:0;border-radius:0;overflow:auto;display:flex;flex-direction:column}
+.an-big .an-stage{flex:1 1 auto;min-height:45vh;display:flex}
+.an-big .an-svg{height:auto;max-height:100%;margin:auto}
+.an-big .an-cap{font-size:clamp(1.1rem,2.2vw,1.6rem);min-height:2.8em}
+/* Geführte Tour unter den 3D-Modellen */
+.mt{margin-top:10px;max-width:860px}
+.mt-start{font-size:1.05rem;padding:10px 18px}
+.mt-start[hidden]{display:none}
+.mt-card{border:2px solid var(--c);border-radius:14px;padding:10px 12px;background:#fff}
+.mt-card .an-cap{margin-top:0;min-height:5.6em}
+.mt-t{display:block;font-family:var(--head);font-size:1.15rem;margin-bottom:2px}
 /* Erscheinen */
 .an-svg [data-s],.an-svg [data-o]{opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.3,.8,.3,1),stroke-dashoffset 1.4s ease}
 .an-svg .in{opacity:1}
@@ -1206,6 +1226,7 @@ function renderSchaedel(el){
   </div>
   <div class="note"><b>Zusammengezählt:</b> 20 Zähne oben + 22 Zähne unten = <b>42 Zähne</b>. Ein Gebiss mit Fangzähnen und Reißzähnen nennt man <b>Fleischfressergebiss</b>.</div>`;
 
+  let tour=null;
   const stage=$("#stage",el), ov=$("#ov",el), partsEl=$("#parts",el), info=$("#info",el), quizEl=$("#quiz",el);
   let sel=null, mode="learn", quiz=null, view=null;
 
@@ -1252,10 +1273,24 @@ function renderSchaedel(el){
     view.onSpinChange = on => { spin.classList.toggle("on",on); spin.setAttribute("aria-pressed",on); };
     spin.onclick=()=>view.setSpin(!view.getSpin());
     paint.onclick=()=>{ const on=!paint.classList.contains("on"); paint.classList.toggle("on",on); paint.setAttribute("aria-pressed",on); view.setPaint(on); };
-    $("#reset",el).onclick=()=>{ view.reset(); jaw.value=9; view.setJaw(9); };
+    const jawTo=v=>{ view.setBite(false); jaw.value=v; view.setJaw(v); };
+    const color=on=>{ paint.classList.toggle("on",on); paint.setAttribute("aria-pressed",on); view.setPaint(on); };
+    const at=(n,y,x,z,o={})=>()=>{ color(!!o.paint); select(n); view.look(y,x,z); if(o.bite) view.setBite(true); else jawTo(o.jaw||14); };
+    tour=mTour(stage,{ onStart:()=>{ if(mode==="quiz") setMode("learn"); },
+      onEnd:()=>{ color(false); jawTo(9); select(null); view.look(-.5,.14,1); }, steps:[
+      {t:"Das ist ein Hundeschädel", c:"Rechts ist die lange Schnauze mit den Zähnen. Links in der runden Kapsel liegt das Gehirn.", go:at(null,-.35,.14,1)},
+      {t:"Der Unterkiefer klappt", c:"Nur der <b>Unterkiefer</b> bewegt sich: auf und zu, wie eine Schere.", go:at(3,-.1,.05,1,{bite:1})},
+      {t:"Ganz vorn: Schneidezähne", c:"Sie sind klein. Damit <b>zupft</b> der Hund Fleisch vom Knochen und pflegt sein Fell.", go:at(5,-1.15,.1,1.5,{jaw:20})},
+      {t:"Daneben: Fangzähne", c:"Sie sind lang und spitz wie Dolche. Damit <b>packt und hält</b> der Hund seine Beute.", go:at(4,-.85,.08,1.25,{jaw:26})},
+      {t:"Dahinter: Backenzähne", c:"Die vorderen sind spitz, die hinteren breit. Sie <b>zerteilen und zerquetschen</b> die Nahrung.", go:at(7,-.15,.05,1.2,{jaw:20})},
+      {t:"Die stärksten: Reißzähne", c:"Schau genau hin: Oben und unten gleiten sie aneinander vorbei. So <b>schneiden</b> sie Fleisch wie eine Schere.", go:at(6,0,0,1.45,{bite:1})},
+      {t:"Alles zusammen", c:"Von vorn nach hinten: <b style='color:#8a6d00'>zupfen</b>, <b style='color:#1d5fd6'>packen</b>, <b style='color:#1c7a39'>schneiden</b>, <b style='color:#c22d27'>zerquetschen</b>. So ein Gebiss heißt <b>Fleischfressergebiss</b>.", go:at(null,-.45,.1,1.05,{paint:1,jaw:20})}]});
+    jaw.addEventListener("input",()=>{ view.setBite(false); tour.stop(); });
+    $("#mQuiz",el).addEventListener("click",()=>{ tour.close(); setMode("quiz"); });
+    $("#reset",el).onclick=()=>{ tour.close(); view.setBite(false); view.reset(); jaw.value=9; view.setJaw(9); };
     if(matchMedia("(prefers-reduced-motion:reduce)").matches) view.setSpin(false);
   }
-  return ()=>{ if(view) view.dispose(); };
+  return ()=>{ if(tour) tour.dispose(); if(view) view.dispose(); };
 }
 
 /* ---------- 3D-Modell ---------- */
@@ -1400,15 +1435,15 @@ function createSkullView(stage, ov, onPick){
     const p=PARTS.find(x=>x.n===selected);
     if(p){ if(p.id==="auge") paintBone(p.col); else if(p.id==="ober") setMat(M.snout,"#ffb46e",true); else if(p.id==="unter") setMat(M.jaw,p.col,true);
       else if(p.id==="backen"){ setMat(M.backen,p.col,true); setMat(M.reiss,p.col,true); } else setMat(M[p.id],p.col,true); }
-    marks.forEach(m=>m.btn.classList.toggle("sel",m.n===selected));
+    marks.forEach(m=>{ const on=m.n===selected; m.btn.classList.toggle("sel",on); m.btn.textContent=on?m.n+" · "+p.name:m.n; });
   }
 
   /* --- Steuerung --- */
-  const START={y:-0.5,x:0.14,zoom:1}; let rotY=START.y, rotX=START.x, zoom=1, spin=true, raf=0, last=0, W=0,H=0;
+  const START={y:-0.5,x:0.14,zoom:1}; let rotY=START.y, rotX=START.x, zoom=1, spin=true, raf=0, last=0, W=0,H=0, goal=null, bite=0;
   const api={ onSpinChange:null };
   const pts=new Map(); let pinch=0;
   function setSpin(v){ spin=v; if(api.onSpinChange) api.onSpinChange(v); }
-  stage.addEventListener("pointerdown",e=>{ stage.setPointerCapture(e.pointerId); pts.set(e.pointerId,[e.clientX,e.clientY]); if(spin) setSpin(false);
+  stage.addEventListener("pointerdown",e=>{ stage.setPointerCapture(e.pointerId); pts.set(e.pointerId,[e.clientX,e.clientY]); goal=null; if(spin) setSpin(false);
     if(pts.size===2){ const [a,b]=[...pts.values()]; pinch=Math.hypot(a[0]-b[0],a[1]-b[1]); } });
   stage.addEventListener("pointermove",e=>{ const p=pts.get(e.pointerId); if(!p) return;
     if(pts.size===1){ rotY+=(e.clientX-p[0])*0.009; rotX=Math.max(-1.45,Math.min(1.45,rotX+(e.clientY-p[1])*0.009)); }
@@ -1422,18 +1457,24 @@ function createSkullView(stage, ov, onPick){
   const v=new THREE.Vector3(), nrm=new THREE.Vector3();
   function frame(t){ raf=requestAnimationFrame(frame); const dt=Math.min((t-last)/1000||0,0.05); last=t;
     if(spin) rotY+=dt*0.35;
+    if(goal){ let d=goal.y-rotY; d=Math.atan2(Math.sin(d),Math.cos(d)); const f=Math.min(1,dt*3); rotY+=d*f; rotX+=(goal.x-rotX)*f; zoom+=(goal.z-zoom)*f;
+      if(Math.abs(d)<.002&&Math.abs(goal.x-rotX)<.002&&Math.abs(goal.z-zoom)<.003) goal=null; }
+    if(bite){ bite+=dt; jawPivot.rotation.z=-(16-13*Math.cos(bite*2.4))*Math.PI/180; }
     root.rotation.set(rotX,rotY,0);
     camera.position.set(0,0,(17/zoom)/Math.min(1,camera.aspect/1.25)); camera.lookAt(0,0,0);
     renderer.render(scene,camera);
     for(const m of marks){ v.copy(m.pos); m.grp.localToWorld(v); v.project(camera);
-      m.btn.style.left=((v.x*0.5+0.5)*W)+"px"; m.btn.style.top=((-v.y*0.5+0.5)*H)+"px";
+      const hw=m.n===selected?m.btn.offsetWidth/2+6:22; /* Schilder bleiben im Bild */
+      m.btn.style.left=Math.max(hw,Math.min(W-hw,(v.x*0.5+0.5)*W))+"px"; m.btn.style.top=Math.max(24,Math.min(H-24,(-v.y*0.5+0.5)*H))+"px";
       nrm.set(0,0,m.s).applyQuaternion(root.quaternion); const back=nrm.z<-0.12; m.btn.classList.toggle("back",back); m.line.visible=m.dot.visible=!back; } }
   raf=requestAnimationFrame(frame); refresh();
 
   return Object.assign(api,{
     setSelected(n){ selected=n; refresh(); }, setPaint(v){ paint=v; refresh(); },
     setJaw(deg){ jawPivot.rotation.z=-deg*Math.PI/180; }, setSpin, getSpin:()=>spin,
-    reset(){ rotY=START.y; rotX=START.x; zoom=1; },
+    look(y,x,z){ setSpin(false); goal={y,x,z}; }, /* weich zu einer Ansicht drehen: 0 = von der Seite, -1.4 = von vorn */
+    setBite(on){ bite=on?0.001:0; },
+    reset(){ goal=null; rotY=START.y; rotX=START.x; zoom=1; },
     dispose(){ cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); scene.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); }
   });
 }
@@ -1485,7 +1526,6 @@ function stadt3DBox(){
     <div>
       <div class="stage city-stage" data-stage><canvas></canvas><div class="overlay" data-ov></div><div class="hint">↻ ziehen = drehen · Mausrad / zwei Finger = zoomen · tippen = Viertel wählen</div></div>
       <div class="row stagebar">
-        <button class="btn" data-tour aria-pressed="false">▶ Reise starten</button>
         <button class="btn" data-time aria-pressed="false">🌅 Morgens</button>
         <button class="btn" data-reset>Ansicht zurücksetzen</button>
       </div>
@@ -1502,8 +1542,8 @@ function stadt3DBox(){
 
 function stadt3DInit(box){
   const stage=$("[data-stage]",box), ov=$("[data-ov]",box), partsEl=$("[data-parts]",box), infoEl=$("[data-info]",box),
-        quizEl=$("[data-quiz]",box), noteEl=$("[data-note]",box), tourBtn=$("[data-tour]",box), timeBtn=$("[data-time]",box);
-  let sel=null, mode="learn", view=null, quiz=null, tour=0, tourI=0, evening=false;
+        quizEl=$("[data-quiz]",box), noteEl=$("[data-note]",box), timeBtn=$("[data-time]",box);
+  let sel=null, mode="learn", view=null, quiz=null, tour=null, evening=false;
 
   function drawList(){
     partsEl.innerHTML=STADT_Z.map(z=>`<li><button type="button" data-k="${z.k}" class="${sel===z.k?"sel":""}"><span class="n" style="border-color:${z.col}">${z.em}</span>${z.name}</button></li>`).join("");
@@ -1512,7 +1552,7 @@ function stadt3DInit(box){
     const z=STADT_Z.find(x=>x.k===sel);
     if(mode==="quiz"){ infoEl.hidden=true; return; } infoEl.hidden=false;
     infoEl.innerHTML = z ? `<h3>${z.em} ${z.name}</h3><p>${z.t}</p><dl><dt>🔍 Entdecke im Modell</dt><dd>${z.look}</dd></dl>`
-      : `<h3>🗺️ Willkommen in Lernstadt!</h3><p>Tippe auf einen Teil der Stadt – im Modell, auf ein Schild oder in der Liste. Oder starte die <b>Reise</b>: Sie führt dich vom Zentrum bis aufs Land.</p>`;
+      : `<h3>🗺️ Willkommen in Lernstadt!</h3><p>Tippe auf einen Teil der Stadt – im Modell, auf ein Schild oder in der Liste. Oder starte die <b>geführte Tour</b>: Sie führt dich vom Zentrum bis aufs Land.</p>`;
   }
   function drawNote(){
     noteEl.innerHTML = evening ? "🌇 <b>Abends:</b> Die Pendler fahren aus der Stadt zurück nach Hause ins Umland."
@@ -1543,27 +1583,31 @@ function stadt3DInit(box){
     }
     select(k, turn);
   }
-  function stopTour(){ if(tour){ clearInterval(tour); tour=0; } tourBtn.textContent="▶ Reise starten"; tourBtn.classList.remove("on"); tourBtn.setAttribute("aria-pressed","false"); }
-  function startTour(){
-    if(mode!=="learn") setMode("learn");
-    tourI=0; pick(STADT_Z[0].k,true);
-    tour=setInterval(()=>{ tourI++; if(tourI>=STADT_Z.length){ stopTour(); select(null,true); return; } pick(STADT_Z[tourI].k,true); }, 7000);
-    tourBtn.textContent="⏸ Reise anhalten"; tourBtn.classList.add("on"); tourBtn.setAttribute("aria-pressed","true");
-  }
+  function stopTour(){ if(tour) tour.stop(); }
+  function setEve(on){ evening=on; timeBtn.classList.toggle("on",on); timeBtn.setAttribute("aria-pressed",on); drawNote(); if(view) view.setEvening(on); }
   function setMode(m){ mode=m; box.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
-    if(m==="quiz"){ stopTour(); startQuiz(); } else { select(sel,false); drawQuiz(); } drawInfo(); }
+    if(m==="quiz"){ if(tour) tour.close(); startQuiz(); } else { select(sel,false); drawQuiz(); } drawInfo(); }
 
   partsEl.addEventListener("click",e=>{ const b=e.target.closest("button[data-k]"); if(b){ stopTour(); pick(b.dataset.k,true); } });
   box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-  tourBtn.onclick=()=>tour?stopTour():startTour();
-  timeBtn.onclick=()=>{ evening=!evening; timeBtn.classList.toggle("on",evening); timeBtn.setAttribute("aria-pressed",evening); drawNote(); if(view) view.setEvening(evening); };
-  $("[data-reset]",box).onclick=()=>{ stopTour(); if(view) view.reset(); select(null,false); };
+  timeBtn.onclick=()=>{ stopTour(); setEve(!evening); };
+  $("[data-reset]",box).onclick=()=>{ if(tour) tour.close(); if(view) view.reset(); select(null,false); };
   drawList(); drawInfo(); drawNote();
 
   try { view = createCityView(stage, ov, k=>{ stopTour(); pick(k,false); }, ()=>stopTour()); }
   catch(err){ console.error(err); stage.innerHTML=`<div style="padding:24px;font-weight:700">Die 3D-Stadt konnte auf diesem Gerät leider nicht gestartet werden. Die Liste und die Infos funktionieren trotzdem.</div>`; }
   if(view && matchMedia("(prefers-reduced-motion:reduce)").matches) view.setSpin(false);
-  return ()=>{ stopTour(); if(view) view.dispose(); };
+  if(view){ const zone=(k,eve)=>()=>{ if(evening!==!!eve) setEve(!!eve); select(k,true); };
+    tour=mTour(stage,{ onStart:()=>{ if(mode!=="learn") setMode("learn"); view.reset(); }, onEnd:()=>zone(null)(), steps:[
+      {t:"Eine Stadt hat Teile", c:"In jedem Teil machen die Menschen etwas anderes: arbeiten, wohnen oder sich erholen. Wir reisen von innen nach außen.", go:zone(null)},
+      {t:"🏬 City: arbeiten und einkaufen", c:"In der Mitte ist wenig Platz und viel los. Darum baut man in die <b>Höhe</b>.", go:zone("city")},
+      {t:"🏘️ Wohngebiet: hier wohnt man", c:"Nah an der City stehen größere Häuser, weiter draußen Häuser mit <b>Garten</b>. Auch die Schule ist hier.", go:zone("wohn")},
+      {t:"🌳 Naherholung: Pause machen", c:"Park, See und Sportplatz liegen <b>ganz in der Nähe</b>. Daher kommt der Name.", go:zone("erholung")},
+      {t:"🏭 Gewerbegebiet: hier wird hergestellt", c:"Fabriken sind laut und brauchen Platz und Lastwagen. Darum liegen sie am <b>Stadtrand</b> neben der Autobahn.", go:zone("gewerbe")},
+      {t:"🚜 Umland: Dörfer und Felder", c:"Hier ist viel Platz. Auf den Feldern wächst ein Teil von unserem <b>Essen</b>.", go:zone("umland")},
+      {t:"🌅 Morgens in die Stadt", c:"Schau auf die Straßen: Viele Autos fahren <b>hinein</b>, zur Arbeit und zur Schule. Diese Menschen heißen <b>Pendler</b>.", d:7000, go:zone(null)},
+      {t:"🌇 Abends zurück", c:"Jetzt fahren die meisten wieder <b>hinaus</b>, nach Hause. Stadt und Umland brauchen einander.", d:7000, go:zone(null,true)}]}); }
+  return ()=>{ if(tour) tour.dispose(); if(view) view.dispose(); };
 }
 
 /* ---------- 3D-Stadtmodell ---------- */
@@ -1900,7 +1944,7 @@ const GLOBE_CSS = `<style>
 .glb.line{color:#fff;font-size:.72rem;background:rgba(0,0,0,.45);border-radius:6px;padding:1px 6px;text-shadow:none}
 .glb.pin{color:#1f2433;background:#ffd83d;border-radius:8px;padding:3px 8px;font-size:.85rem;transform:translate(-50%,-150%);text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 @media(max-width:560px){.glb.ocean{font-size:.68rem;padding:1px 6px}.glb.cont{font-size:.62rem}.glb.deg{display:none}}
-.ob{display:flex;align-items:center;gap:8px;margin-top:3px}.ob i{display:block;height:10px;border-radius:5px}
+.ob{display:flex;align-items:center;gap:8px;margin-top:3px}.ob i{display:block;flex:0 0 auto;height:10px;border-radius:5px}
 .gn-coord{font-family:var(--head);font-weight:800;font-size:1.25rem}
 </style>`;
 
@@ -2022,7 +2066,7 @@ function createGlobeView(stage, ov, opt={}){
   raf=requestAnimationFrame(frame);
 
   const api={ earth, globe, scene, pos, label, labels, paint, tex,
-    setSpin(on){ spin=on; if(opt.onSpin) opt.onSpin(on); }, getSpin:()=>spin,
+    setSpin(on){ spin=on; if(on) goal=null; if(opt.onSpin) opt.onSpin(on); }, getSpin:()=>spin,
     focus(lat,lon,z){ api.setSpin(false); goal={x:Math.max(-1.3,Math.min(1.3,lat*Math.PI/180)), y:-Math.PI/2-lon*Math.PI/180, z:z||zoom}; },
     reset(){ goal={x:START.x,y:START.y,z:1}; },
     dispose(){ cancelAnimationFrame(raf); raf=0; visible=false; ro.disconnect(); io.disconnect(); renderer.dispose(); tex.dispose();
@@ -2053,10 +2097,10 @@ function ozeaneBox(){ return `${GLOBE_CSS}
 function ozeaneInit(box){
   const stage=$("[data-stage]",box), ov=$("[data-ov]",box), partsEl=$("[data-parts]",box), infoEl=$("[data-info]",box), quizEl=$("[data-quiz]",box),
         spinBtn=$("[data-spin]",box), colBtn=$("[data-color]",box), contBtn=$("[data-cont]",box);
-  let sel=null, mode="learn", quiz=null, view=null, colored=false, showCont=true;
+  let sel=null, mode="learn", quiz=null, view=null, tour=null, colored=false, showCont=true;
   const maxS=OCEANS[0].size;
   function drawList(){ partsEl.innerHTML=OCEANS.map((o,i)=>`<li><button type="button" data-k="${o.k}" class="${sel===o.k?"sel":""}"><span class="n" style="background:${o.col}">${i+1}</span>
-    <span style="flex:1">${o.name}<span class="ob"><i style="width:${Math.max(6,o.size/maxS*100)}%;background:${o.col}"></i><small style="white-space:nowrap">ca. ${o.size} Mio. km²</small></span></span></button></li>`).join(""); }
+    <span style="flex:1">${o.name}<span class="ob"><i style="width:${o.size/maxS*50}%;background:${o.col}"></i><small style="white-space:nowrap">ca. ${o.size} Mio. km²</small></span></span></button></li>`).join(""); }
   function drawInfo(){ if(mode==="quiz"){ infoEl.hidden=true; return; } infoEl.hidden=false; const o=OCEANS.find(x=>x.k===sel);
     infoEl.innerHTML=o?`<h3>${o.em} ${o.name}</h3><p>${o.t}</p><dl><dt>Platz ${OCEANS.indexOf(o)+1} von 5</dt><dd>ca. ${o.size} Millionen km²</dd><dt>💡 Wusstest du?</dt><dd>${o.fact}</dd></dl>`
      :`<h3>🌍 Der blaue Planet</h3><p>Etwa <b>71 %</b> der Erde sind von Wasser bedeckt. Fast das ganze Wasser gehört zu <b>fünf Ozeanen</b>. Sie hängen alle miteinander zusammen – ein Fisch könnte theoretisch um die ganze Welt schwimmen!</p><p>Tippe auf einen Ozean – auf dem Globus oder in der Liste.</p>`; }
@@ -2074,7 +2118,7 @@ function ozeaneInit(box){
       select(o.k,false); drawQuiz(); return; }
     select(o.k,fly); }
   function setMode(m){ mode=m; box.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
-    oLabels.forEach(L=>L.show=m!=="quiz"); if(m==="quiz") startQuiz(); else drawQuiz(); drawInfo(); }
+    oLabels.forEach(L=>L.show=m!=="quiz"); if(m==="quiz"&&tour) tour.close(); if(m==="quiz") startQuiz(); else drawQuiz(); drawInfo(); }
   partsEl.addEventListener("click",e=>{ const b=e.target.closest("button[data-k]"); if(b) pick(OCEANS.find(o=>o.k===b.dataset.k),true); });
   box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
   drawList(); drawInfo();
@@ -2098,12 +2142,22 @@ function ozeaneInit(box){
       if(o.k==="atlantik"){ const L2=view.label(`${o.em} ${o.short}`,-25,-15,"ocean",()=>pick(o,true)); L2.k=o.k; oLabels.push(L2); } });
     const cLabels=CONTINENTS.map(c=>view.label(c[0],c[1],c[2],"cont"));
     spinBtn.onclick=()=>view.setSpin(!view.getSpin());
-    colBtn.onclick=()=>{ colored=!colored; colBtn.classList.toggle("on",colored); colBtn.setAttribute("aria-pressed",colored); view.paint(colored); };
+    const color=on=>{ if(on===colored) return; colored=on; colBtn.classList.toggle("on",on); colBtn.setAttribute("aria-pressed",on); view.paint(on); };
+    colBtn.onclick=()=>color(!colored);
+    const oc=k=>()=>{ color(false); select(k,true); };
+    tour=mTour(stage,{ onStart:()=>{ if(mode==="quiz") setMode("learn"); }, onEnd:()=>{ color(false); select(null); view.reset(); }, steps:[
+      {t:"Fast alles ist Wasser", c:"Stell dir die Erde als Pizza mit 10 Stücken vor: Etwa <b>7 Stücke</b> sind Wasser, nur 3 sind Land.", go:()=>{ color(false); select(null); view.focus(0,-150,1); }},
+      {t:"1. Pazifik, der größte", c:"Er liegt zwischen Amerika und Asien. Alle Kontinente zusammen würden hineinpassen!", go:oc("pazifik")},
+      {t:"2. Atlantik, unser Nachbar", c:"Er liegt zwischen Amerika und Europa mit Afrika. Fliegst du von hier nach New York, fliegst du darüber.", go:oc("atlantik")},
+      {t:"3. Indischer Ozean, der warme", c:"Er liegt zwischen Afrika, Asien und Australien.", go:oc("indik")},
+      {t:"4. Südpolarmeer, einmal rundherum", c:"Es fließt wie ein Ring um die <b>Antarktis</b> am Südpol. Hier leben Pinguine.", go:oc("sued")},
+      {t:"5. Nordpolarmeer, der kleinste", c:"Es liegt um den <b>Nordpol</b>. Ein großer Teil ist mit Eis bedeckt. Hier leben Eisbären.", go:oc("nord")},
+      {t:"Alle hängen zusammen", c:"Fünf Farben, aber ein <b>einziges</b> großes Wasser: Die Ozeane haben keine Mauern dazwischen.", go:()=>{ select(null); color(true); view.focus(5,-30,1); view.setSpin(true); }}]});
     contBtn.onclick=()=>{ showCont=!showCont; contBtn.classList.toggle("on",showCont); contBtn.setAttribute("aria-pressed",showCont); cLabels.forEach(L=>L.show=showCont); };
-    $("[data-reset]",box).onclick=()=>{ select(null); view.reset(); };
+    $("[data-reset]",box).onclick=()=>{ tour.close(); select(null); view.reset(); };
     if(matchMedia("(prefers-reduced-motion:reduce)").matches) view.setSpin(false);
   }catch(err){ console.error(err); stage.innerHTML=`<div style="color:#fff;padding:24px">Der 3D-Globus konnte auf diesem Gerät leider nicht gestartet werden. Die Liste funktioniert trotzdem.</div>`; view=null; }
-  return ()=>{ if(glowTex) glowTex.dispose(); if(view) view.dispose(); };
+  return ()=>{ if(tour) tour.dispose(); if(glowTex) glowTex.dispose(); if(view) view.dispose(); };
 }
 
 /* ---------- Baustein 2: Das Gradnetz ---------- */
@@ -2148,7 +2202,7 @@ function gnDist(a,b,c,d){ const r=Math.PI/180; return Math.acos(Math.min(1,Math.
 function gradnetzInit(box){
   const stage=$("[data-stage]",box), ov=$("[data-ov]",box), partsEl=$("[data-parts]",box), infoEl=$("[data-info]",box), quizEl=$("[data-quiz]",box),
         spinBtn=$("[data-spin]",box), hemiBtn=$("[data-hemi]",box);
-  let sel=null, mode="learn", quiz=null, view=null, pin=null, hemi=0;
+  let sel=null, mode="learn", quiz=null, view=null, tour=null, pin=null, hemi=0;
   const HEMI=["aus","Nord / Süd","West / Ost"];
   function drawList(){ partsEl.innerHTML=GN_PARTS.map(p=>`<li><button type="button" data-k="${p.k}" class="${sel===p.k?"sel":""}"><span class="n">${p.em}</span>${p.name}</button></li>`).join("")
     + `<li style="margin-top:6px;font-weight:700">Städte finden:</li><li class="lp-chips" style="margin:0">${GN_CITIES.map((c,i)=>`<button type="button" data-c="${i}">${c[3]} ${c[0]}</button>`).join("")}</li>`; }
@@ -2159,7 +2213,7 @@ function gradnetzInit(box){
     if(quiz.done){ quizEl.innerHTML=`<div class="quizbox ok">Super, Entdeckerin! 🎉 ${quiz.score} von ${quiz.order.length} beim ersten Versuch gefunden.<div style="margin-top:8px"><button class="btn" data-again>Nochmal</button></div></div>`; $("[data-again]",quizEl).onclick=startQuiz; return; }
     const c=GN_CITIES[quiz.order[quiz.i]]; quizEl.innerHTML=`<div class="quizbox ${quiz.cls||""}">${quiz.msg?quiz.msg+"<br>":""}Rätsel ${quiz.i+1} von ${quiz.order.length}: Welche Stadt liegt bei<br><span class="gn-coord">${gnFmt(c[1],c[2])}</span>?<br><small>Dreh den Globus und tippe auf die Stelle.</small></div>`; }
   function startQuiz(){ const o=GN_CITIES.map((_,i)=>i); for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];} quiz={order:o.slice(0,5),i:0,score:0,miss:false,done:false,msg:"",cls:""}; drawQuiz(); }
-  function setMode(m){ mode=m; box.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m)); if(view) view.showCities(m!=="quiz"); if(m==="quiz") startQuiz(); else drawQuiz(); drawInfo(); }
+  function setMode(m){ mode=m; box.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m)); if(m==="quiz"&&tour) tour.close(); if(view) view.showCities(m!=="quiz"); if(m==="quiz") startQuiz(); else drawQuiz(); drawInfo(); }
   function select(k){ sel=k; drawList(); drawInfo(); if(view) view.highlight(k); }
   function place(lat,lon,fly){
     if(view) view.setPin(lat,lon);
@@ -2220,15 +2274,17 @@ function gradnetzInit(box){
     const head=new THREE.Mesh(new THREE.SphereGeometry(0.035,16,12),new THREE.MeshStandardMaterial({color:"#ff3b3b",roughness:.35})); head.position.y=0.14;
     const needle=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,0.14,8).translate(0,0.07,0),new THREE.MeshStandardMaterial({color:"#dddddd",metalness:.6,roughness:.3}));
     pinG.add(head,needle);
-    const yMat=new THREE.LineBasicMaterial({color:0xffd83d}); let pinLat=null, pinLon=null, pinT=1;
-    const pinLatL=new THREE.Line(new THREE.BufferGeometry().setFromPoints(latPts(0,1.008)),yMat), pinLonL=new THREE.Line(new THREE.BufferGeometry().setFromPoints(lonPts(0,1.008)),yMat);
+    const yMat=new THREE.MeshBasicMaterial({color:0xffd83d}), ring=p=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,false),p.length,0.008,6,false); let pinLat=null, pinLon=null, pinT=1;
+    const pinLatL=new THREE.Mesh(ring(latPts(0,1.008)),yMat), pinLonL=new THREE.Mesh(ring(lonPts(0,1.008)),yMat);
     E.add(pinLatL,pinLonL); pinLatL.visible=pinLonL.visible=false;
     const pinLabel=view.label("",0,0,"pin",null,1.16); pinLabel.show=false;
-    view.setPin=(lat,lon,name)=>{ pinLat=lat; pinLon=lon; pinT=0; pinG.visible=true;
+    view.clearPin=()=>{ pinG.visible=pinLatL.visible=pinLonL.visible=false; pinLabel.show=false; };
+    /* onlyLat: nur den Breitenkreis zeigen (für die Tour) */
+    view.setPin=(lat,lon,name,onlyLat)=>{ pinLat=lat; pinLon=lon; pinT=0; pinG.visible=!onlyLat;
       const n=pos(lat,lon,1); pinG.position.copy(n); pinG.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),n.clone().normalize());
-      pinLatL.geometry.dispose(); pinLatL.geometry=new THREE.BufferGeometry().setFromPoints(latPts(lat,1.008));
-      pinLonL.geometry.dispose(); pinLonL.geometry=new THREE.BufferGeometry().setFromPoints(lonPts(lon,1.008));
-      pinLatL.visible=pinLonL.visible=true; pinLabel.p.copy(pos(lat,lon,1.16)); pinLabel.el.textContent=(name?name+" · ":"")+gnFmt(lat,lon); pinLabel.show=true; };
+      pinLatL.geometry.dispose(); pinLatL.geometry=ring(latPts(lat,1.008));
+      pinLonL.geometry.dispose(); pinLonL.geometry=ring(lonPts(lon,1.008));
+      pinLatL.visible=true; pinLonL.visible=!onlyLat; pinLabel.p.copy(pos(lat,lon,1.16)); pinLabel.el.textContent=(name?name+" · ":"")+gnFmt(lat,lon); pinLabel.show=!onlyLat; };
     // Hervorheben + Animation
     let hl=null, intro=0;
     view.highlight=k=>{ hl=k; };
@@ -2249,10 +2305,19 @@ function gradnetzInit(box){
     view.replay=()=>{ intro=0; };
     spinBtn.onclick=()=>view.setSpin(!view.getSpin());
     $("[data-replay]",box).onclick=()=>view.replay();
-    $("[data-reset]",box).onclick=()=>{ select(null); setHemi(0); view.reset(); };
+    $("[data-reset]",box).onclick=()=>{ tour.close(); select(null); setHemi(0); view.clearPin(); view.reset(); };
+    const net=(k,h,lat,lon,z)=>()=>{ setHemi(h); view.showCities(true); view.clearPin(); select(k); view.focus(lat,lon,z||1); };
+    tour=mTour(stage,{ onStart:()=>{ if(mode==="quiz") setMode("learn"); }, onEnd:()=>{ select(null); setHemi(0); view.showCities(true); view.clearPin(); view.reset(); }, steps:[
+      {t:"Wo genau ist das?", c:"Bei „Schiffe versenken“ findest du jedes Feld mit <b>zwei Angaben</b>, zum Beispiel B 4. Auf der Erde geht das genauso.", go:()=>{ net(null,0,20,10)(); view.replay(); }},
+      {t:"Der Äquator ist die Null", c:"Er liegt genau in der Mitte. Darüber ist <b>Norden</b>, darunter ist <b>Süden</b>.", go:net("aequator",1,8,-20)},
+      {t:"Breitenkreise: wie hoch oder tief?", c:"Sie liegen wie Ringe übereinander. Sie sagen, wie weit ein Ort <b>nördlich oder südlich</b> vom Äquator ist.", go:net("breite",0,25,10)},
+      {t:"Der Nullmeridian ist die zweite Null", c:"Er läuft durch London. Links davon ist <b>Westen</b>, rechts davon ist <b>Osten</b>.", go:net("null",2,15,0)},
+      {t:"Längenkreise: wie weit links oder rechts?", c:"Sie laufen von Pol zu Pol, wie die Spalten einer Orange. Sie sagen, wie weit ein Ort <b>westlich oder östlich</b> liegt.", go:net("laenge",0,30,20)},
+      {t:"Jetzt suchen wir Berlin", c:"Zuerst die Breite: vom Äquator <b>52 Grad nach Norden</b>. Auf diesem gelben Ring muss Berlin liegen. Aber wo?", d:6500, go:()=>{ net("ort",0,35,13,1.15)(); view.showCities(false); view.setPin(52.4,13.4,"Berlin",1); }},
+      {t:"Gefunden!", c:"Dann die Länge: <b>13 Grad nach Osten</b>. Wo sich beide Linien <b>kreuzen</b>, ist Berlin. Man schreibt: 52° N, 13° O.", d:6500, go:()=>{ net("ort",0,48,13,1.4)(); view.setPin(52.4,13.4,"Berlin"); }}]});
     if(matchMedia("(prefers-reduced-motion:reduce)").matches){ view.setSpin(false); intro=1; }
   }catch(err){ console.error(err); stage.innerHTML=`<div style="color:#fff;padding:24px">Der 3D-Globus konnte auf diesem Gerät leider nicht gestartet werden. Die Erklärungen funktionieren trotzdem.</div>`; view=null; }
-  return ()=>{ if(view) view.dispose(); };
+  return ()=>{ if(tour) tour.dispose(); if(view) view.dispose(); };
 }
 
 
@@ -2282,21 +2347,64 @@ function lpBuild(el, html){
      im Bild, q.all("sel") alle. live=true nur beim echten Abspielen.
    ===================================================================== */
 const anReduced = ()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
+/* Tempo und Stimme: gelten für alle Filme und 3D-Touren */
+const anPref = { voice:false, slow:(()=>{ try{ return localStorage.getItem("an-slow")==="1"; }catch(e){ return false; } })() };
+const anCanSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+let anActive = null; /* stop() des Films oder der Tour, die gerade läuft */
+function anTools(voice){
+  return `${voice&&anCanSpeak?`<button type="button" class="an-b an-tg" data-a="voice" aria-pressed="false">🔊 Vorlesen</button>`:""}<button type="button" class="an-b an-tg" data-a="slow" aria-pressed="false">🐢 Langsam</button>`;
+}
+function anToolState(){
+  document.querySelectorAll('[data-a="voice"],[data-a="slow"]').forEach(b=>{ const on=anPref[b.dataset.a]; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+}
+function anToggle(a){ anPref[a]=!anPref[a]; if(a==="slow") try{ localStorage.setItem("an-slow",anPref.slow?"1":"0"); }catch(e){} anToolState(); }
+/* Text zum Vorlesen: ohne Markierungen und Bildchen, Zeichen als Wörter */
+function anPlain(html){
+  const d=document.createElement("div"); d.innerHTML=html.replace(/<br>/g,". ");
+  return d.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D|[✓✗✘]/gu,"").replace(/(\d) (?=\d{3})/g,"$1").replace(/→/g," wird zu ").replace(/↔/g," und ").replace(/≈/g," ist ungefähr ")
+    .replace(/(\d|\)) · (?=\d)/g,"$1 mal ").replace(/(\d) : (?=\d)/g,"$1 geteilt durch ").replace(/(\d[^−]{0,4}) − (?=\d)/g,"$1 minus ").replace(/∥/g," parallel zu ").replace(/ · /g,", ").replace(/cm²/g,"Quadratzentimeter").replace(/\s+/g," ").trim();
+}
+/* Wartet, bis der Text gelesen (oder vorgelesen) ist, und ruft dann next. Gibt eine Funktion zum Abbrechen zurück. */
+function anWait(html, min, voice, next){
+  const txt=anPlain(html); let timer=0, u=null, off=false; const f=anPref.slow?1.6:1;
+  const read=Math.max(min||0, 1500+txt.length*62)*f;
+  const go=ms=>{ clearTimeout(timer); if(next) timer=setTimeout(()=>{ if(!off) next(); }, ms); };
+  if(voice&&anPref.voice&&anCanSpeak){
+    try{ u=new SpeechSynthesisUtterance(txt); u.lang="de-DE"; u.rate=anPref.slow?.75:.92;
+      const de=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang)); if(de) u.voice=de;
+      u.onend=()=>{ if(!off) go(700*f); }; u.onerror=()=>{ if(!off) go(read); };
+      speechSynthesis.cancel(); speechSynthesis.speak(u); go(read*2+4000); /* falls die Stimme sich nicht meldet */
+    }catch(e){ u=null; go(read); }
+  } else go(read);
+  return ()=>{ off=true; clearTimeout(timer); if(u){ u.onend=u.onerror=null; try{ speechSynthesis.cancel(); }catch(e){} } };
+}
+/* Nach dem Film: ein Merksatz und eine kurze Frage. e = {m:"Merksatz", f:[Frage, [richtig, falsch, falsch], Erklärung]} */
+function anEnd(el, e){
+  const opts=lpMix(e.f[1].map((t,i)=>({t,ok:i===0})));
+  el.innerHTML=`<div class="an-merke"><b>⭐ Merke:</b> ${e.m}</div><div class="an-frage"><b>🤔 Kurz nachgedacht:</b> ${e.f[0]}</div>
+   <div class="an-opts">${opts.map((o,i)=>`<button type="button" class="ph-opt" data-q="${i}">${o.t}</button>`).join("")}</div><div class="fb" aria-live="polite"></div>`;
+  el.onclick=ev=>{ const b=ev.target.closest("[data-q]"); if(!b||b.disabled) return; const ok=opts[+b.dataset.q].ok, fb=$(".fb",el);
+    b.classList.add(ok?"ok":"no"); b.disabled=true; fb.className="fb "+(ok?"ok":"no");
+    if(ok){ el.querySelectorAll("[data-q]").forEach(x=>x.disabled=true); fb.innerHTML=`Richtig! ⭐ <span>${e.f[2]}</span>`; }
+    else fb.innerHTML=`Noch nicht. <span>Probier eine andere Antwort oder schau den Film noch einmal an.</span>`; };
+}
 function wAnim(o){
   const n = o.steps.length;
   return wBox(`<div class="an-head"><span class="an-tag">🎬 Erklärfilm</span>${o.title?`<b>${o.title}</b>`:""}</div>
    <div class="an-stage"><svg class="an-svg" viewBox="${o.vb}" role="img" aria-label="${esc(o.label||o.title||"Animation")}">${o.svg}</svg></div>
    <div class="an-cap" aria-live="polite"></div>
+   <div class="an-end" hidden></div>
    <div class="an-bar">
     <button type="button" class="an-b" data-a="prev" aria-label="Schritt zurück">◀</button>
     <button type="button" class="an-b an-play" data-a="play">▶ Abspielen</button>
     <button type="button" class="an-b" data-a="next" aria-label="Schritt weiter">▶</button>
     <span class="an-dots">${o.steps.map((s,i)=>`<button type="button" data-a="dot" data-i="${i}" aria-label="Schritt ${i+1}"></button>`).join("")}</span>
+    <span class="an-extra">${anTools(!o.nv)}<button type="button" class="an-b" data-a="big" aria-pressed="false">⛶ Groß</button></span>
    </div>`, box=>animInit(box,o), "an");
 }
 function animInit(box, o){
   const svg = $("svg",box), cap = $(".an-cap",box), play = $(".an-play",box), dots=[...box.querySelectorAll(".an-dots button")];
-  const S = o.steps, n = S.length; let k = 0, timer = null, playing = false, alive = true; const raf = new Set();
+  const S = o.steps, n = S.length; let k = 0, wait = null, playing = false, alive = true, big = false; const raf = new Set();
   const q = sel => svg.querySelector(sel); q.all = sel => [...svg.querySelectorAll(sel)];
   /* kleine Helfer für die Schritte */
   q.count = (sel, a, b, ms, fmt) => { const el = q(sel); if(!el) return; const t0 = performance.now(), f = fmt||(v=>lpNum(Math.round(v)));
@@ -2314,22 +2422,67 @@ function animInit(box, o){
     for(let j=0;j<=k;j++) if(S[j].go) try{ S[j].go(q, live && j===k, svg); }catch(e){ console.error(e); }
     cap.innerHTML = `<span class="an-n">${k+1}/${n}</span> ${S[k].c}`;
     dots.forEach((d,j)=>{ d.classList.toggle("on", j===k); d.classList.toggle("done", j<k); });
+    if(o.end){ if(k===n-1 && endEl.hidden){ anEnd(endEl,o.end); endEl.hidden=false; } else if(k<n-1) endEl.hidden=true; }
   }
-  function stop(){ playing = false; clearTimeout(timer); play.textContent = k>=n-1 ? "⟲ Nochmal" : "▶ Abspielen"; box.classList.remove("playing"); }
-  function next(){ if(k>=n-1){ stop(); return; } set(k+1, true); timer = setTimeout(next, S[k].d || 3200); }
-  function start(){ if(k>=n-1) set(0, false); playing = true; box.classList.add("playing"); play.textContent = "⏸ Pause"; clearTimeout(timer); timer = setTimeout(next, S[k].d || 3200); }
+  const endEl = $(".an-end",box);
+  const hush = ()=>{ if(wait){ wait(); wait = null; } };
+  const hold = next => { hush(); wait = anWait(S[k].c, S[k].d, !o.nv, next); };
+  function stop(){ playing = false; hush(); if(anActive===stop) anActive = null; play.textContent = k>=n-1 ? "⟲ Nochmal" : "▶ Abspielen"; box.classList.remove("playing"); }
+  function next(){ if(k>=n-1){ stop(); return; } set(k+1, true); if(k>=n-1 && !(anPref.voice && !o.nv)){ stop(); return; } hold(next); }
+  function start(){ if(anActive && anActive!==stop) anActive(); anActive = stop; if(k>=n-1) set(0, false); playing = true; box.classList.add("playing"); play.textContent = "⏸ Pause"; hold(next); }
+  function setBig(v){ big = v; box.classList.toggle("an-big",v); document.body.classList.toggle("an-lock",v); const b=$('[data-a="big"]',box); b.textContent = v ? "✕ Schließen" : "⛶ Groß"; b.setAttribute("aria-pressed",v); }
+  const onKey = e => { if(big && e.key==="Escape") setBig(false); }; document.addEventListener("keydown",onKey);
   box.addEventListener("click", e=>{ const b = e.target.closest("[data-a]"); if(!b) return; const a = b.dataset.a; q.user = true;
     if(a==="play") return playing ? stop() : start();
-    stop(); if(a==="prev") set(k-1, true); if(a==="next") set(k+1, true); if(a==="dot") set(+b.dataset.i, true); stop(); });
-  set(0, false); stop();
+    if(a==="big") return setBig(!big);
+    if(a==="voice"||a==="slow"){ anToggle(a); if(playing) hold(next); else if(a==="voice"){ if(anPref.voice) start(); else hush(); } return; }
+    if(anActive && anActive!==stop) anActive();
+    stop(); if(a==="prev") set(k-1, true); if(a==="next") set(k+1, true); if(a==="dot") set(+b.dataset.i, true); stop(); if(anPref.voice && !o.nv) hold(null); });
+  set(0, false); stop(); anToolState();
   /* startet von allein, sobald der Film ins Bild kommt (einmal) */
   let io = null, seen = false;
   if(!anReduced() && "IntersectionObserver" in window){
-    io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && en.intersectionRatio>.55 && !seen){ seen = true; setTimeout(()=>{ if(alive && !playing && k===0) start(); }, 500); }
-      if(!en.isIntersecting && playing) stop(); }), {threshold:[0,.6]});
+    io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting && en.intersectionRatio>.55 && !seen){ seen = true; setTimeout(()=>{ if(alive && !playing && k===0 && !anActive) start(); }, 500); }
+      if(!en.isIntersecting && playing && !big) stop(); }), {threshold:[0,.6]});
     io.observe(svg);
   }
-  return ()=>{ alive = false; clearTimeout(timer); raf.forEach(cancelAnimationFrame); if(io) io.disconnect(); };
+  return ()=>{ alive = false; stop(); if(big) setBig(false); document.removeEventListener("keydown",onKey); raf.forEach(cancelAnimationFrame); if(io) io.disconnect(); };
+}
+/* =====================================================================
+   GEFÜHRTE TOUR für 3D-Modelle: erklärt das Modell Schritt für Schritt
+   mTour(stage, {steps:[{t:"Titel", c:"Text", d:ms, go:()=>{}}], onStart, onEnd})
+   Setzt sich unter das 3D-Bild. go() dreht oder verändert das Modell.
+   Wer das Modell anfasst, hält die Tour an. Gibt {stop, close} zurück.
+   ===================================================================== */
+function mTour(stage, o){
+  const S=o.steps, n=S.length, box=document.createElement("div"); box.className="mt"; stage.after(box);
+  let k=-1, playing=false, wait=null;
+  box.innerHTML=`<button type="button" class="btn primary mt-start" data-a="open">🎬 Geführte Tour – in ${n} Schritten erklärt</button>
+   <div class="mt-card" hidden><div class="an-cap" aria-live="polite"></div><div class="an-bar">
+    <button type="button" class="an-b" data-a="prev" aria-label="Schritt zurück">◀</button><button type="button" class="an-b an-play" data-a="play">⏸ Pause</button>
+    <button type="button" class="an-b" data-a="next" aria-label="Schritt weiter">▶</button>
+    <span class="an-dots">${S.map((s,i)=>`<button type="button" data-a="dot" data-i="${i}" aria-label="Schritt ${i+1}: ${esc(s.t)}"></button>`).join("")}</span>
+    <span class="an-extra">${anTools(true)}<button type="button" class="an-b" data-a="close">✕ Beenden</button></span></div></div>`;
+  const card=$(".mt-card",box), cap=$(".an-cap",box), play=$(".an-play",box), open=$(".mt-start",box), dots=[...box.querySelectorAll(".an-dots button")];
+  const hush=()=>{ if(wait){ wait(); wait=null; } };
+  const hold=next=>{ hush(); wait=anWait(S[k].t+". "+S[k].c, S[k].d||5000, true, next); };
+  function show(i){ k=Math.max(0,Math.min(n-1,i)); const s=S[k]; if(s.go) try{ s.go(); }catch(e){ console.error(e); }
+    cap.innerHTML=`<b class="mt-t"><span class="an-n">${k+1}/${n}</span> ${s.t}</b>${s.c}`;
+    dots.forEach((d,j)=>{ d.classList.toggle("on",j===k); d.classList.toggle("done",j<k); }); }
+  function stop(){ playing=false; hush(); if(anActive===stop) anActive=null; play.textContent=k>=n-1?"⟲ Nochmal":"▶ Weiter"; }
+  function next(){ if(k>=n-1) return stop(); show(k+1); if(k>=n-1 && !anPref.voice) return stop(); hold(next); }
+  function start(){ if(anActive&&anActive!==stop) anActive(); anActive=stop; if(k<0||k>=n-1) show(0); playing=true; play.textContent="⏸ Pause"; hold(next); }
+  function close(){ if(k<0) return; stop(); k=-1; card.hidden=true; open.hidden=false; if(o.onEnd) o.onEnd(); }
+  box.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a;
+    if(a==="open"){ if(o.onStart) o.onStart(); open.hidden=true; card.hidden=false; k=-1; start(); play.focus({preventScroll:true}); return; }
+    if(a==="close"){ close(); open.focus({preventScroll:true}); return; }
+    if(a==="play") return playing?stop():start();
+    if(a==="voice"||a==="slow"){ anToggle(a); if(playing) hold(next); else if(a==="voice"){ if(anPref.voice) hold(null); else hush(); } return; }
+    if(anActive&&anActive!==stop) anActive();
+    show(a==="prev"?k-1:a==="next"?k+1:+b.dataset.i); stop(); if(anPref.voice) hold(null); });
+  const touch=()=>{ if(playing) stop(); }; stage.addEventListener("pointerdown",touch);
+  anToolState();
+  return { stop:()=>{ if(playing) stop(); }, close, get open(){ return k>=0; }, dispose(){ stop(); stage.removeEventListener("pointerdown",touch); } };
 }
 /* für ältere Seiten ohne lpBuild: wartende Bausteine starten */
 function lpRun(el){
@@ -3272,6 +3425,9 @@ function fotoBox(){ return `<style>
 .fs-formel span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:2px 10px}
 .fs-formel span.out{background:#e3f6e7}
 .fs-formel i{font-style:normal}
+.fs-formel.tour [data-f]{opacity:.25;transition:opacity .4s,background .4s}
+.fs-formel.tour [data-f].seen{opacity:1}
+.fs-formel.tour [data-f].now{opacity:1;background:#ffd83d;border-color:#1f2433;border-radius:10px}
 </style>
 <div class="fs-stage" data-stage role="img" aria-label="3D-Modell der Fotosynthese: Licht, Wasser und Kohlenstoffdioxid gelangen in die Blätter. Dort entstehen Traubenzucker und Sauerstoff.">
   <canvas></canvas><div class="fs-ov" data-ov></div>
@@ -3285,14 +3441,14 @@ function fotoBox(){ return `<style>
 </div>
 <div class="fs-state" data-state aria-live="polite"></div>
 <div class="fs-formel" aria-label="Wasser und Kohlenstoffdioxid werden mit Licht zu Traubenzucker und Sauerstoff">
-  <span>💧 Wasser</span><i>+</i><span>💨 Kohlenstoffdioxid</span><i>—☀️ Licht→</i><span class="out">🍬 Traubenzucker</span><i>+</i><span class="out">🫧 Sauerstoff</span>
+  <span data-f="wasser">💧 Wasser</span><i>+</i><span data-f="co2">💨 Kohlenstoffdioxid</span><i data-f="licht">—☀️ Licht→</i><span class="out" data-f="zucker">🍬 Traubenzucker</span><i>+</i><span class="out" data-f="o2">🫧 Sauerstoff</span>
 </div>
 <div class="ph-panel" data-info aria-live="polite"></div>`; }
 
 function fotoInit(box){
   const stage=$("[data-stage]",box), ov=$("[data-ov]",box), infoEl=$("[data-info]",box), stateEl=$("[data-state]",box),
         lightEl=$("[data-light]",box), spinBtn=$("[data-spin]",box);
-  let sel=null, view=null;
+  let sel=null, view=null, tour=null;
   const labs={};
   function drawInfo(){ const o=sel&&FOTO_INFO[sel];
     infoEl.innerHTML=o?`<h3>${o.em} ${o.name}</h3><p>${o.txt}</p>`
@@ -3311,12 +3467,26 @@ function fotoInit(box){
     view.onSpin=on=>{ spinBtn.classList.toggle("on",on); spinBtn.setAttribute("aria-pressed",on); };
     spinBtn.onclick=()=>view.setSpin(!view.getSpin());
     lightEl.addEventListener("input",()=>{ view.setLight(lightEl.value/100); drawState(); });
-    $("[data-all]",box).onclick=()=>{ sel=null; view.setFocus(-1); lightEl.value=100; view.setLight(1); view.reset(); drawInfo(); drawState(); };
+    const formel=$(".fs-formel",box), ORD=["licht","wasser","co2","zucker","o2"];
+    /* k: dieser Stoff ist dran · seen: so viele Stoffe der Wortgleichung sind schon bekannt */
+    const show=(k,seen,l,z)=>()=>{ sel=k; view.setFocus(k?FOTO_INFO[k].t:seen?-1:9); lightEl.value=l*100; view.setLight(l); drawInfo(); drawState(); view.zoomTo(z||1);
+      formel.classList.add("tour"); ORD.forEach((x,i)=>{ const f=$(`[data-f="${x}"]`,formel); f.classList.toggle("seen",i<seen); f.classList.toggle("now",x===k); }); };
+    tour=mTour(stage,{ onStart:()=>{ view.setSpin(false); view.reset(); }, onEnd:()=>{ show(null,5,1)(); formel.classList.remove("tour"); view.reset(); }, steps:[
+      {t:"Die Pflanze kocht selbst", c:"Tiere müssen fressen. Eine Pflanze macht sich ihr Essen <b>selbst</b>. Ihre Küche sind die grünen Blätter.", go:show(null,0,1)},
+      {t:"Der Herd: Licht ☀️", c:"Zum Kochen braucht man Energie. Die Pflanze bekommt sie von der <b>Sonne</b>.", go:show("licht",1,1)},
+      {t:"Zutat 1: Wasser 💧", c:"Die <b>Wurzeln</b> saugen Wasser aus dem Boden. Es steigt nach oben in die Blätter.", go:show("wasser",2,1)},
+      {t:"Zutat 2: Kohlenstoffdioxid 💨", c:"Das ist ein Gas aus der <b>Luft</b>. Es kommt durch winzige Öffnungen in die Blätter. Auch du atmest es aus.", go:show("co2",3,1)},
+      {t:"Fertig: Traubenzucker 🍬", c:"Daraus kocht das Blatt <b>Zucker</b>. Die Pflanze braucht ihn zum Leben und Wachsen und speichert einen Teil.", go:show("zucker",4,1)},
+      {t:"Bleibt übrig: Sauerstoff 🫧", c:"Er entsteht nebenbei. Die Pflanze gibt ihn an die Luft ab, und <b>wir atmen ihn ein</b>.", go:show("o2",5,1)},
+      {t:"Und nachts? 🌙", c:"Ohne Licht bleibt der Herd aus. Die Fotosynthese macht <b>Pause</b>.", go:show(null,5,0)},
+      {t:"Das ist Fotosynthese", c:"Aus <b>Wasser</b> und <b>Kohlenstoffdioxid</b> werden mit <b>Licht</b> Traubenzucker und Sauerstoff. Lies unten die Wortgleichung mit!", go:show(null,5,1)}]});
+    lightEl.addEventListener("input",()=>tour.stop());
+    $("[data-all]",box).onclick=()=>{ tour.close(); sel=null; view.setFocus(-1); lightEl.value=100; view.setLight(1); view.reset(); drawInfo(); drawState(); };
     box.querySelectorAll("[data-z]").forEach(b=>{ b.addEventListener("pointerdown",e=>e.stopPropagation()); b.onclick=()=>view.zoomBy(+b.dataset.z); });
     if(matchMedia("(prefers-reduced-motion:reduce)").matches){ view.setSpin(false); view.setWind(0); }
   }catch(err){ console.error(err); view=null; stage.outerHTML=FOTO_SVG; const bar=$(".fs-bar",box); if(bar) bar.remove(); stateEl.remove(); }
   drawInfo(); if(view) drawState();
-  return ()=>{ if(view) view.dispose(); };
+  return ()=>{ if(tour) tour.dispose(); if(view) view.dispose(); };
 }
 
 function createFotoView(stage){
@@ -3491,7 +3661,7 @@ function createFotoView(stage){
         float rate=type<0.5?uLight:(type<1.5?0.25+0.75*uLight:uLight);
         float vis=smoothstep(aMisc.w,aMisc.w+0.06,rate*1.06);
         float foc=uFocus<-0.5?1.0:(abs(type-uFocus)<0.5?1.3:0.0);
-        vAl=vis*smoothstep(0.0,0.06,t)*(1.0-smoothstep(0.9,1.0,t))*(uFocus<-0.5?1.0:(foc>0.5?1.0:0.16));
+        vAl=vis*smoothstep(0.0,0.06,t)*(1.0-smoothstep(0.9,1.0,t))*(uFocus<-0.5?1.0:(foc>0.5?1.0:0.06));
         vType=type; vT=t;
         gl_Position=projectionMatrix*viewMatrix*vec4(P,1.0); gl_Position.z-=0.012*gl_Position.w;
         gl_PointSize=max(2.0,aSw.z*uPx*(foc>1.0?1.3:1.0)); }`,
@@ -3547,6 +3717,7 @@ function createFotoView(stage){
     setLight(l){ light=Math.max(0,Math.min(1,l)); },
     setWind(w){ wind=w; },
     setSpin(on){ spin=on; if(api.onSpin) api.onSpin(on); }, getSpin:()=>spin,
+    zoomTo(z){ goalZoom=z; },
     zoomBy(d){ goalZoom=Math.max(0.8,Math.min(2.2,goalZoom*(d>0?1.3:1/1.3))); },
     reset(){ goalYaw=START_YAW; goalZoom=1; },
     dispose(){ cancelAnimationFrame(raf); raf=0; visible=false; ro.disconnect(); io.disconnect();
@@ -3643,7 +3814,7 @@ lpAdd("erdkunde",
   <p class="lead">Manche Menschen wohnen im Hochhaus, andere auf dem Bauernhof. Stadt und Land sind sehr verschieden – und sie brauchen einander.</p>
 
   <h2>1 · Reise durch die Stadt</h2>
-  <p>Eine Stadt besteht aus verschiedenen <b>Vierteln</b>. Flieg über unsere Modellstadt: Dreh sie, zoome hinein und tippe auf ein Viertel. Mit <b>„Reise starten“</b> geht es vom Zentrum bis aufs Land.</p>
+  <p>Eine Stadt besteht aus verschiedenen <b>Vierteln</b>. Flieg über unsere Modellstadt: Dreh sie, zoome hinein und tippe auf ein Viertel. Mit der <b>„Geführten Tour“</b> geht es vom Zentrum bis aufs Land.</p>
   ${wBox(stadt3DBox(), stadt3DInit)}
   <div class="note"><b>Merke:</b> Vom Zentrum zum Rand werden die Häuser <b>niedriger</b> und stehen <b>weiter auseinander</b>.</div>
 
@@ -5449,8 +5620,8 @@ AN.strategien = (()=>{
    ${L(150,110,"Hun")}<g data-o="0" data-fx="pop">${L(150+3*cw,110,"?",'fill="#c22d27"')}</g>
    <g data-s="1" class="fade">${L(150+3*cw,110,"d",'fill="#1c7a39"')}</g><g data-o="1" data-fx="left">${L(150+4*cw,110,"e",'fill="#1c7a39"')}</g>
    ${anT(150+2*cw,160,"Hund oder Hunt?",'text-anchor="middle" font-weight="800" font-size="16" fill="#5d6475"')}
-   <g data-o="1" data-fx="pop"><text x="420" y="110" font-size="40">➕</text>${anT(560,95,"Wort verlängern:")}${anT(560,125,"ein Hund – zwei Hun<tspan fill='#1c7a39'>d</tspan>e")}</g>
-   <g data-s="2" data-fx="pop"><text x="430" y="115" font-size="44">✅</text>${anT(560,108,"Also: Hun<tspan fill='#1c7a39'>d</tspan> mit d!")}</g></g>
+   <g data-o="1" data-fx="pop"><text x="396" y="110" font-size="40">➕</text>${anT(560,95,"Wort verlängern:")}${anT(560,125,"ein Hund – zwei Hun<tspan fill='#1c7a39'>d</tspan>e")}</g>
+   <g data-s="2" data-fx="pop"><text x="404" y="115" font-size="44">✅</text>${anT(560,108,"Also: Hun<tspan fill='#1c7a39'>d</tspan> mit d!")}</g></g>
   <g data-o="3-4">
    ${L(130,110,"H")}<g data-o="3" data-fx="pop">${L(130+cw,110,"??",'fill="#c22d27"')}</g><g data-s="4" class="fade">${L(130+cw,110,"äu",'fill="#1c7a39"')}</g>${L(130+3*cw,110,"ser")}
    ${anT(130+3*cw,160,"äu oder eu?",'text-anchor="middle" font-weight="800" font-size="16" fill="#5d6475"')}
@@ -5482,7 +5653,7 @@ AN.runden = (()=>{
     ${anT((X(4300)+X(4370))/2,272,"70 weit","text-anchor=\"middle\" font-weight=\"800\" font-size=\"15\" fill=\"#c22d27\"")}${anT((X(4370)+X(4400))/2,272,"30 nah","text-anchor=\"middle\" font-weight=\"800\" font-size=\"15\" fill=\"#1c7a39\"")}</g>
    <g class="mv" data-b="1" data-s="1"><circle r="17" fill="#2a6fdb" stroke="#1f2433" stroke-width="2"/><text y="-26" text-anchor="middle" font-weight="800" font-size="17" data-l>4 370</text></g>
    <g class="mv" data-b="2" data-s="4"><circle r="17" fill="#f58220" stroke="#1f2433" stroke-width="2"/><text y="-26" text-anchor="middle" font-weight="800" font-size="17">4 320</text></g>
-   <g data-o="1-3" data-fx="pop">${anT(360,40,"4 3<tspan fill='#c22d27' font-size='30'>7</tspan>0 auf Hunderter runden","text-anchor=\"middle\" font-weight=\"800\" font-size=\"22\"")}</g>
+   <g data-o="1-2" data-fx="pop">${anT(360,40,"4 3<tspan fill='#c22d27' font-size='30'>7</tspan>0 auf Hunderter runden","text-anchor=\"middle\" font-weight=\"800\" font-size=\"22\"")}</g>
    <g data-s="3" data-fx="pop">${anT(600,40,"4 370 ≈ <tspan fill='#1c7a39'>4 400</tspan>","text-anchor=\"middle\" font-weight=\"800\" font-size=\"22\"")}</g>
    <g data-s="5" data-fx="pop">${anT(130,40,"4 320 ≈ <tspan fill='#f58220'>4 300</tspan>","text-anchor=\"middle\" font-weight=\"800\" font-size=\"22\"")}</g>`;
   const at=(b,v)=>q=>{ q(`[data-b="${b}"]`).style.transform=ball(v); };
@@ -5497,11 +5668,11 @@ AN.runden = (()=>{
 
 AN.punkt = (()=>{
   const F='font-weight="800" font-size="40" text-anchor="middle"';
-  const s=`<rect data-o="1-2" x="300" y="40" width="210" height="74" rx="16" fill="#fff1cf" stroke="#f7bd00" stroke-width="4"/>
+  const s=`<rect data-o="1-2" x="316" y="40" width="180" height="74" rx="16" fill="#fff1cf" stroke="#f7bd00" stroke-width="4"/>
    <text x="220" y="92" ${F}>3</text><text x="290" y="92" ${F}>+</text>
    <g data-o="0-1"><text x="350" y="92" ${F}>4</text><text x="405" y="92" ${F}>·</text><text x="460" y="92" ${F}>5</text></g>
-   <g data-s="2" data-fx="pop"><text x="375" y="92" ${F} fill="#c22d27">20</text></g>
-   <g data-s="3" data-fx="left"><text x="490" y="92" ${F}>= <tspan fill="#1c7a39">23</tspan></text></g>
+   <g data-s="2" data-fx="pop"><text x="405" y="92" ${F} fill="#c22d27">20</text></g>
+   <g data-s="3" data-fx="left"><text x="510" y="92" ${F}>= <tspan fill="#1c7a39">23</tspan></text></g>
    <g data-o="1" data-fx="up">${anT(405,140,"Punkt vor Strich!","text-anchor=\"middle\" font-weight=\"800\" font-size=\"18\" fill=\"#8a5a00\"")}</g>
    <g data-s="4" data-fx="up"><rect data-o="4" x="150" y="168" width="240" height="70" rx="16" fill="#e8f0fd" stroke="#2a6fdb" stroke-width="4"/>
     <g data-o="4"><text x="270" y="218" ${F}>(3 + 4)</text></g><g data-s="5" data-fx="pop"><text x="270" y="218" ${F} fill="#2a6fdb">7</text></g>
@@ -5560,18 +5731,16 @@ AN.komma = (()=>{
   const M=160, x0=60; let bars="";
   for(let i=0;i<3;i++) bars+=`<g data-s="1" data-fx="left" style="transition-delay:${i*.3}s"><rect x="${x0+i*M+2}" y="90" width="${M-4}" height="44" rx="6" fill="#ffd24d" stroke="#1f2433" stroke-width="2"/>
     <text x="${x0+i*M+M/2}" y="119" text-anchor="middle" font-weight="800" font-size="18">1 m</text><g data-s="4"><text x="${x0+i*M+M/2}" y="160" text-anchor="middle" font-weight="800" font-size="15" fill="#5d6475">100 cm</text></g></g>`;
-  const s=`<text x="360" y="58" text-anchor="middle" font-weight="800" font-size="40">3<tspan fill="#c22d27">,</tspan><tspan data-cm>45</tspan> m</text>
-   <g data-o="1"><rect x="310" y="20" width="40" height="50" rx="6" fill="none" stroke="#2a6fdb" stroke-width="3"/></g>
-   <g data-o="2"><rect x="355" y="20" width="52" height="50" rx="6" fill="none" stroke="#1c7a39" stroke-width="3"/></g>
+  const s=`<text x="360" y="58" text-anchor="middle" font-weight="800" font-size="40"><tspan class="fade" data-m>3</tspan><tspan fill="#c22d27">,</tspan><tspan class="fade" data-cm>45</tspan> m</text>
    ${bars}<g data-s="2" data-fx="left"><rect x="${x0+3*M+2}" y="90" width="${M*.45-4}" height="44" rx="6" fill="#8fd19e" stroke="#1f2433" stroke-width="2"/>
     <text x="${x0+3*M+M*.225}" y="119" text-anchor="middle" font-weight="800" font-size="15">45 cm</text></g>
    <path d="M${x0} 186 H${x0+3.45*M}" stroke="#1f2433" stroke-width="2"/>${Array.from({length:4},(_,i)=>`<line x1="${x0+i*M}" y1="178" x2="${x0+i*M}" y2="194" stroke="#1f2433" stroke-width="2"/>`).join("")}
    <g data-s="3" data-fx="up">${anT(360,226,"= 3 m 45 cm","text-anchor=\"middle\" font-weight=\"800\" font-size=\"24\"")}</g>
    <g data-s="4" data-fx="up">${anT(360,262,"= 300 cm + 45 cm = <tspan fill='#c22d27' data-sum>345</tspan> cm","text-anchor=\"middle\" font-weight=\"800\" font-size=\"24\"")}</g>`;
   return {title:"Was bedeutet das Komma?", vb:"0 0 720 280", label:"Animation: 3,45 Meter werden als drei Meterstäbe und 45 Zentimeter gezeigt", svg:s, steps:[
-   {c:"<b>3,45 m</b> – was bedeutet das Komma eigentlich?",d:2800},
-   {c:"<b>Vor dem Komma</b> stehen die ganzen Meter: <b>3 m</b>.",d:3400},
-   {c:"<b>Nach dem Komma</b> kommen die Zentimeter: <b>45 cm</b>. (Zwei Stellen, weil 1 m = 100 cm.)",d:3800},
+   {c:"<b>3,45 m</b> – was bedeutet das Komma eigentlich?",d:2800,go:q=>{ q.set("[data-m]","fill","#1f2433"); q.set("[data-cm]","fill","#1f2433"); }},
+   {c:"<b>Vor dem Komma</b> stehen die ganzen Meter: <b style='color:#a86a00'>3 m</b>.",d:3400,go:q=>{ q.set("[data-m]","fill","#a86a00"); q.set("[data-cm]","fill","#1f2433"); }},
+   {c:"<b>Nach dem Komma</b> kommen die Zentimeter: <b style='color:#1c7a39'>45 cm</b>. (Zwei Stellen, weil 1 m = 100 cm.)",d:3800,go:q=>q.set("[data-cm]","fill","#1c7a39")},
    {c:"Zusammen sind das <b>3 m 45 cm</b>.",d:2800},
    {c:"Jeder Meter hat 100 cm. Also: 300 cm + 45 cm = <b>345 cm</b>. Das Komma ist verschwunden!",d:4200,go:(q,l)=>{ if(l) q.count("[data-sum]",0,345,1600); }}]};
 })();
@@ -5606,17 +5775,17 @@ AN.gold = (()=>{
     <text x="320" y="70" text-anchor="middle" font-weight="800" font-size="34">−</text>
     <rect x="370" y="30" width="150" height="56" rx="12" fill="#fff" stroke="#1f2433" stroke-width="3"/><text x="445" y="67" text-anchor="middle" font-weight="800" font-size="24">600 m</text></g>
    <g data-s="2" data-fx="down"><text x="360" y="66" text-anchor="middle" font-weight="800" font-size="26" data-eq>2000 m − 600 m</text></g><g data-o="0" data-fx="pop"><text x="590" y="72" font-size="36">🤔</text></g><g data-o="1" data-fx="pop"><text x="590" y="72" font-size="36">✅</text></g>
-   <g data-s="2" data-fx="left"><rect x="${x0}" y="120" width="${2000*k}" height="48" rx="8" fill="#ffd24d" stroke="#1f2433" stroke-width="2"/>
-    <text x="${x0+1400*k/2}" y="151" text-anchor="middle" font-weight="800" font-size="18">2000 m</text></g>
+   <g data-s="2" data-fx="left"><rect class="fade" data-rest x="${x0+1400*k-10}" y="120" width="${600*k+10}" height="48" rx="8" fill="#ffd24d" stroke="#1f2433" stroke-width="2"/><rect x="${x0}" y="120" width="${1400*k}" height="48" rx="8" fill="#ffd24d" stroke="#1f2433" stroke-width="2"/><rect class="fade" data-rest x="${x0+1400*k-9}" y="121" width="20" height="46" fill="#ffd24d"/>
+    <text x="${x0+1400*k/2}" y="151" text-anchor="middle" font-weight="800" font-size="18" data-len>2000 m</text></g>
    <g data-s="3" data-cut class="mv"><rect x="${x0+1400*k}" y="120" width="${600*k}" height="48" rx="8" fill="#ff8a80" stroke="#c22d27" stroke-width="3" stroke-dasharray="6 4"/>
     <text x="${x0+1700*k}" y="151" text-anchor="middle" font-weight="800" font-size="17">600 m</text></g>
    <g data-s="4" data-fx="up"><path d="M${x0} 186 H${x0+1400*k}" stroke="#1c7a39" stroke-width="4"/><text x="${x0+700*k}" y="214" text-anchor="middle" font-weight="800" font-size="20" fill="#1c7a39">bleiben 1400 m = 1,4 km</text></g>`;
   return {title:"Erst gleiche Einheit, dann rechnen", vb:"0 0 720 235", label:"Animation: 2 km minus 600 m – erst wird 2 km in 2000 m umgerechnet, dann werden 600 m abgezogen", svg:s, steps:[
-   {c:"<b>2 km − 600 m</b> – kann man einfach 2 − 600 rechnen? <b>Nein!</b> Die Einheiten sind verschieden.",d:3600,go:q=>{ q.set("[data-km]","text","2 km"); const c=q("[data-cut]"); c.style.transform="none"; c.style.opacity=""; q.set("[data-eq]","text","2000 m − 600 m"); }},
+   {c:"<b>2 km − 600 m</b> – kann man einfach 2 − 600 rechnen? <b>Nein!</b> Die Einheiten sind verschieden.",d:3600,go:q=>{ q.set("[data-km]","text","2 km"); q.set("[data-rest]","opacity","1"); q.set("[data-len]","text","2000 m"); const c=q("[data-cut]"); c.style.transform="none"; c.style.opacity=""; q.set("[data-eq]","text","2000 m − 600 m"); }},
    {c:"Darum zuerst umrechnen: <b>2 km = 2000 m</b>. Jetzt haben beide die Einheit Meter.",d:3600,go:q=>q.set("[data-km]","text","2000 m")},
    {c:"Hier sind die 2000 m als Strecke.",d:2600},
-   {c:"Davon nehmen wir <b>600 m</b> weg …",d:2600,go:q=>{ const c=q("[data-cut]"); c.style.transform="none"; c.style.opacity=""; q.set("[data-eq]","text","2000 m − 600 m"); }},
-   {c:"2000 m − 600 m = <b>1400 m</b>. Das sind <b>1,4 km</b>.",d:3600,go:q=>{ q("[data-cut]").style.transform="translate(80px,-12px) rotate(8deg)"; q("[data-cut]").style.opacity=".35"; q.set("[data-eq]","text","2000 m − 600 m = 1400 m"); }}]};
+   {c:"Davon nehmen wir <b>600 m</b> weg …",d:2600,go:q=>{ q.set("[data-rest]","opacity","1"); q.set("[data-len]","text","2000 m"); const c=q("[data-cut]"); c.style.transform="none"; c.style.opacity=""; q.set("[data-eq]","text","2000 m − 600 m"); }},
+   {c:"2000 m − 600 m = <b>1400 m</b>. Das sind <b>1,4 km</b>.",d:3600,go:q=>{ q("[data-cut]").style.transform="translate(80px,-12px) rotate(8deg)"; q("[data-cut]").style.opacity=".35"; q.set("[data-rest]","opacity","0"); q.set("[data-len]","text","1400 m"); q.set("[data-eq]","text","2000 m − 600 m = 1400 m"); }}]};
 })();
 /* ===== ENGLISCH ===== */
 AN.hello = (()=>{
@@ -5656,10 +5825,10 @@ AN.plural = (()=>{
 AN.hesheit = (()=>{
   const cw=16.8, F=`${anM} font-size="28"`, row=(y,p,v,o,cls)=>`<g data-s="${o}" data-fx="left"><text x="70" y="${y}" ${F} ${cls||""}>${p}</text><text x="${70+(p.length+1)*cw}" y="${y}" ${F}>${v}</text></g>`;
   const s=row(44,"I","play football.",0)+row(84,"You","play football.",0)+row(124,"We","play football.",0)+
-   `<g data-s="1" data-fx="left"><rect x="56" y="148" width="${4*cw+22}" height="42" rx="10" fill="#f0e9fb" stroke="#7b4bc4" stroke-width="3"/><text x="70" y="178" ${F} fill="#7b4bc4">She</text>
+   `<g data-s="1" data-fx="left"><rect x="56" y="148" width="${3*cw+26}" height="42" rx="10" fill="#f0e9fb" stroke="#7b4bc4" stroke-width="3"/><text x="70" y="178" ${F} fill="#7b4bc4">She</text>
     <text x="${70+4*cw}" y="178" ${F}>play</text><g data-o="1" class="an-blink"><rect x="${70+8*cw+2}" y="152" width="${cw-4}" height="32" rx="3" fill="#ffd83d"/></g>
     <text x="${70+10*cw}" y="178" ${F}>football.</text></g>
-   <g class="mv" data-snake><text x="560" y="182" font-size="44">🐍</text><g data-o="1-2"><text x="535" y="176" ${F} fill="#1c7a39" font-size="34">s</text></g></g>
+   <g class="mv" data-snake><text x="545" y="226" font-size="44">🐍</text><g data-o="1-2"><text x="535" y="176" ${F} fill="#1c7a39" font-size="34">s</text></g></g>
    <g data-s="2" data-fx="pop"><text x="${70+8*cw}" y="178" ${F} fill="#1c7a39">s</text></g>
    <g data-s="3" data-fx="up"><text x="70" y="232" ${F}>He watch<tspan fill="#1c7a39">es</tspan> TV.   It go<tspan fill="#1c7a39">es</tspan>.</text></g>
    <g data-s="4" data-fx="up"><text x="430" y="40" ${F} font-size="22">have → <tspan fill="#c22d27">has</tspan></text><text x="430" y="74" ${F} font-size="22">do   → <tspan fill="#c22d27">does</tspan></text></g>`;
@@ -5689,19 +5858,19 @@ AN.kartei = (()=>{
 
 AN.can = (()=>{
   const cw=18, F=`${anM} font-size="30"`;
-  const s=`<text x="160" y="80" ${F}>She</text><text x="${160+4*cw}" y="80" ${F}>can</text><text x="${160+8*cw}" y="80" ${F}>swim.</text>
+  const s=`<text x="160" y="80" ${F}>She</text><text x="${160+4*cw}" y="80" ${F}>can</text><text x="${160+9*cw}" y="80" ${F}>swim.</text>
    <g class="mv" data-s1><text x="600" y="80" ${F} fill="#1c7a39" font-size="34">s</text></g><g data-o="1-2"><text x="620" y="88" font-size="36">🐍</text></g>
    <g data-o="2" data-fx="pop"><text x="${160+7*cw}" y="40" font-size="30">🚫</text></g>
    <g class="mv" data-s2><text x="600" y="80" ${F} fill="#1c7a39" font-size="34">s</text></g>
-   <g data-o="3" data-fx="pop"><text x="${160+12*cw}" y="40" font-size="30">🚫</text></g>
+   <g data-o="3" data-fx="pop"><text x="${160+13*cw}" y="40" font-size="30">🚫</text></g>
    <g data-s="4" data-fx="up"><rect x="120" y="130" width="480" height="96" rx="14" fill="#e3f6e7" stroke="#2e9e4f" stroke-width="3"/>
-    <text x="360" y="168" text-anchor="middle" ${F} font-size="26">✔ She can swim.</text><text x="360" y="208" text-anchor="middle" ${F} font-size="26">✘ She can't swim.</text></g>`;
+    <text x="360" y="168" text-anchor="middle" ${F} font-size="26">🙂 She can swim.</text><text x="360" y="208" text-anchor="middle" ${F} font-size="26">🙁 She can't swim.</text></g>`;
   const S=(n,v,o)=>q=>{ const e=q(`[data-s${n}]`); e.style.transform=v; e.style.opacity=o; };
   return {title:"can mag kein s", vb:"0 0 720 240", label:"Animation: Das s versucht, an can und an das Verb zu kommen, und fällt ab", svg:s, steps:[
    {c:"<b>She can swim.</b> – Sie kann schwimmen. Bei <b>she</b> kommt doch ein s, oder?",d:3200,go:q=>{ S(1,"none","0")(q); S(2,"none","0")(q); }},
    {c:"Das <b>s</b> versucht, sich an <b>can</b> zu hängen …",d:2600,go:S(1,`translate(${160+7*cw-600}px,0)`,"1")},
    {c:"… und fällt ab! <b>can</b> bleibt bei <b>allen</b> Personen gleich.",d:3200,go:S(1,`translate(${160+7*cw-600}px,120px) rotate(40deg)`,"0")},
-   {c:"Und das Verb nach can? Auch da hält kein s. Nach can kommt immer die <b>Grundform</b>.",d:3600,go:q=>{ S(2,`translate(${160+12*cw-600}px,0)`,"1")(q); setTimeout(()=>S(2,`translate(${160+12*cw-600}px,120px) rotate(-40deg)`,"0")(q),1300); }},
+   {c:"Und das Verb nach can? Auch da hält kein s. Nach can kommt immer die <b>Grundform</b>.",d:3600,go:q=>{ S(2,`translate(${160+13*cw-600}px,0)`,"1")(q); setTimeout(()=>S(2,`translate(${160+13*cw-600}px,120px) rotate(-40deg)`,"0")(q),1300); }},
    {c:"Merke: <b>She can swim.</b> Verneint: <b>She can't swim.</b> Ganz ohne s! 😊",d:3600,go:S(2,"none","0")}]};
 })();
 
@@ -5739,10 +5908,11 @@ AN.bluete = (()=>{
    <g class="mv tb" data-fruit style="opacity:0;transform:scale(.3)"><circle cx="300" cy="190" r="34" fill="#d93a34" stroke="#1f2433" stroke-width="2"/><ellipse cx="288" cy="178" rx="8" ry="5" fill="#fff" opacity=".6"/></g>
    <g class="mv" data-bee><text x="560" y="80" font-size="42">🐝</text><g fill="#ffd83d" stroke="#b08000"><circle cx="572" cy="84" r="4"/><circle cx="586" cy="80" r="4"/></g></g>
    <g data-s="5" data-fx="up"><path d="M520 262 V236" stroke="#2e9e4f" stroke-width="5"/><path d="M520 244 q-22 -4 -28 -20 q20 0 28 14 M520 240 q20 -6 26 -22 q-20 0 -26 14" fill="#58b368"/><ellipse cx="520" cy="270" rx="12" ry="8" fill="#8a5a3c"/>${anT(520,215,"neue Pflanze","text-anchor=\"middle\" font-weight=\"800\" font-size=\"14\"")}</g>
-   <g data-o="0" font-size="13" font-weight="800" fill="#1f2433"><text x="370" y="120">Staubblatt (Pollen)</text><text x="320" y="96">Narbe</text><text x="330" y="200">Fruchtknoten</text><text x="190" y="80">Kronblatt</text></g>`;
+   <g data-o="0" font-size="14" font-weight="800" fill="#1f2433"><path d="M362 146 L396 128 M306 109 L330 74 M316 196 L346 214 M236 100 L222 88" stroke="#1f2433" stroke-width="1.5"/><text x="400" y="130">Staubblatt mit Pollen</text><text x="333" y="72">Narbe (klebrig)</text><text x="350" y="220">Fruchtknoten</text><text x="150" y="84">Kronblatt</text></g>
+   <g data-s="4" data-fx="pop"><circle cx="304" cy="196" r="13" fill="#ffe3c2"/><ellipse cx="304" cy="196" rx="8" ry="10" fill="#8a5a3c"/><path d="M312 200 L346 214" stroke="#1f2433" stroke-width="1.5"/><text x="350" y="219" font-size="14" font-weight="800">Kern mit Samen</text></g>`;
   const st=(bee,pet,fruit,ov)=>q=>{ q("[data-bee]").style.transform=bee; const p=q("[data-pet]"); p.style.transform=pet[0]; p.style.opacity=pet[1];
     q("[data-stam]").style.opacity=pet[1]; const f=q("[data-fruit]"); f.style.transform=fruit[0]; f.style.opacity=fruit[1]; q("[data-ovary]").style.opacity=ov; q("[data-sty]").style.opacity=ov; };
-  return {title:"Von der Blüte zur Kirsche", vb:"0 0 720 300", label:"Eine Biene bestäubt eine Blüte, die Kronblätter fallen ab und aus dem Fruchtknoten wächst eine Kirsche", svg:s, steps:[
+  return {title:"Von der Blüte zur Kirsche", vb:"130 34 510 268", label:"Eine Biene bestäubt eine Blüte, die Kronblätter fallen ab und aus dem Fruchtknoten wächst eine Kirsche", svg:s, steps:[
    {c:"Eine Kirschblüte. In der Mitte steht der <b>Stempel</b> mit Narbe und Fruchtknoten, drumherum die <b>Staubblätter</b> mit Pollen.",d:4200,go:st("none",["none","1"],["scale(.3)","0"],"1")},
    {c:"<b>Bestäubung:</b> Eine Biene kommt von einer anderen Kirschblüte. In ihrem Pelz hängt Pollen. 🐝",d:3800,go:st("translate(-262px,24px)",["none","1"],["scale(.3)","0"],"1")},
    {c:"Pollen bleibt an der klebrigen <b>Narbe</b> hängen. Ein Schlauch wächst hinunter zum Fruchtknoten – die <b>Befruchtung</b>.",d:4200,go:st("translate(140px,-120px)",["none","1"],["scale(.3)","0"],"1")},
@@ -5752,10 +5922,10 @@ AN.bluete = (()=>{
 })();
 /* ===== ERDKUNDE ===== */
 AN.sonne = (()=>{
-  const P=[[95,212],[200,110],[360,52],[520,110],[625,212]];
+  const P=[[95,212],[228,116],[360,81],[492,116],[625,212]];
   const sky=["#ffd7a8","#bfe3ff","#8fd0ff","#bfe3ff","#ffb38a","#1b2448"];
   const s=`<rect class="fade" data-sky x="0" y="0" width="720" height="290" fill="${sky[0]}"/>
-   <path d="M95 222 Q360 -60 625 222" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 8" opacity=".8"/>
+   <path class="fade" data-bogen d="M95 222 Q360 -60 625 222" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 8" opacity=".8"/>
    <g class="mv" data-sun><circle r="26" fill="#ffd83d" stroke="#f5a400" stroke-width="4"/></g>
    <g data-s="5" data-fx="pop"><text x="560" y="70" font-size="38">🌙</text><text x="160" y="60" font-size="18" fill="#fff">✦</text><text x="300" y="40" font-size="14" fill="#fff">✦</text><text x="430" y="90" font-size="16" fill="#fff">✦</text></g>
    <path d="M0 222 Q180 200 360 214 T720 210 V290 H0z" fill="#6fbf73"/><path d="M0 250 Q360 236 720 252 V290 H0z" fill="#58a85c"/>
@@ -5764,7 +5934,7 @@ AN.sonne = (()=>{
    <g data-o="5" data-fx="pop"><text x="360" y="150" text-anchor="middle" font-weight="800" font-size="16" fill="#fff">Norden ist hinter dir – dort steht die Sonne nie.</text></g>
    <text x="700" y="30" text-anchor="end" font-weight="800" font-size="22" data-time>6 Uhr</text>`;
   const at=(i,t)=>q=>{ const p=P[Math.min(i,4)]; q("[data-sun]").style.transform=`translate(${p[0]}px,${p[1]}px)`; q("[data-sun]").style.opacity=i>4?"0":"1";
-    q("[data-sky]").style.fill=sky[i]; q.set("[data-time]","text",t); q("[data-time]").style.fill=i>4?"#fff":"#1f2433"; };
+    q("[data-sky]").style.fill=sky[i]; q("[data-bogen]").style.opacity=i>4?"0":".8"; q.set("[data-time]","text",t); q("[data-time]").style.fill=i>4?"#fff":"#1f2433"; };
   return {title:"Der Weg der Sonne", vb:"0 0 720 290", label:"Die Sonne wandert von Osten über Süden nach Westen; Norden liegt hinter der Person", svg:s, steps:[
    {c:"Lena steht auf der Wiese und schaut nach <b>Süden</b>. Dann ist links <b>Osten</b> und rechts <b>Westen</b>. Morgens: <b>Im Osten geht die Sonne auf</b> …",d:4200,go:at(0,"6 Uhr")},
    {c:"Vormittags steht die Sonne im <b>Südosten</b> und steigt höher.",d:3000,go:at(1,"9 Uhr")},
@@ -5850,7 +6020,7 @@ AN.eva = (()=>{
    <g><rect x="520" y="60" width="180" height="130" rx="14" fill="#e3f6e7" stroke="#1f2433" stroke-width="3"/>${anT(610,48,"🖥️ Ausgabe")}
     <rect x="550" y="88" width="120" height="76" rx="8" fill="#1f2433"/><g data-s="3" data-fx="pop" style="transition-delay:1s"><text x="610" y="144" text-anchor="middle" font-weight="800" font-size="46" fill="#7dff9b">7</text></g></g>
    <path d="M204 125 H262" stroke="#1f2433" stroke-width="3" marker-end="url(#anEva)"/><path d="M454 125 H512" stroke="#1f2433" stroke-width="3" marker-end="url(#anEva)"/>
-   <g class="mv" data-p1 style="opacity:0"><rect x="-26" y="-13" width="52" height="26" rx="13" fill="#2a6fdb"/><text y="6" text-anchor="middle" ${anM} font-size="13" fill="#fff">0111</text></g>
+   <g class="mv" data-p1 style="opacity:0"><rect x="-42" y="-13" width="84" height="26" rx="13" fill="#2a6fdb"/><text y="5" text-anchor="middle" ${anM} font-size="13" fill="#fff">011 + 100</text></g>
    <g class="mv" data-p2 style="opacity:0"><rect x="-26" y="-13" width="52" height="26" rx="13" fill="#1c7a39"/><text y="6" text-anchor="middle" ${anM} font-size="13" fill="#fff">0111</text></g>
    <text x="360" y="232" text-anchor="middle" font-size="15" fill="#5d6475">Computer verstehen nur 0 und 1 – darum wird alles in Bits übersetzt.</text>`;
   const st=(keys,p1,p2)=>q=>{ [0,1,2].forEach(i=>q(`[data-key="${i}"]`).style.fill = keys>i ? "#ffd24d" : "#fff");
@@ -5882,18 +6052,18 @@ AN.wut = (()=>{
 /* ===== KUNST ===== */
 AN.farbkreis = (()=>{
   const C={Y:"#ffd800",O:"#ff8c00",R:"#e3262f",V:"#7b3fb3",B:"#1f63d6",G:"#2e9e4f"}, ang={Y:-90,O:-30,R:30,V:90,B:150,G:210};
-  const P=k=>[360+105*Math.cos(ang[k]*Math.PI/180),145+105*Math.sin(ang[k]*Math.PI/180)];
+  const P=k=>[360+105*Math.cos(ang[k]*Math.PI/180),150+105*Math.sin(ang[k]*Math.PI/180)];
   const dot=(k,cls)=>`<circle cx="${P(k)[0]}" cy="${P(k)[1]}" r="40" fill="${C[k]}" stroke="#1f2433" stroke-width="3" ${cls||""}/>`;
-  const drop=(id,k,to,st)=>{ const a=P(k), b=P(to); return `<g data-o="${st}"><circle class="mv" data-d="${id}" data-to="${b[0]-a[0]},${b[1]-a[1]}" cx="${a[0]}" cy="${a[1]}" r="22" fill="${C[k]}" stroke="#1f2433" stroke-width="2"/></g>`; };
-  const s=`<g data-s="5"><path d="M${P("R")[0]} ${P("R")[1]} L${P("G")[0]} ${P("G")[1]}" stroke="#1f2433" stroke-width="4" stroke-dasharray="8 6"/></g><g data-s="4" data-fx="pop"><circle cx="360" cy="145" r="105" fill="none" stroke="#dfe5f0" stroke-width="10"/></g>
+  const drop=(id,k,to,st)=>{ const a=P(k), b=P(to); return `<g data-o="${st}"><circle class="mv tb" data-d="${id}" data-to="${b[0]-a[0]},${b[1]-a[1]}" cx="${a[0]}" cy="${a[1]}" r="22" fill="${C[k]}" stroke="#1f2433" stroke-width="2"/></g>`; };
+  const s=`<g data-s="5" stroke="#1f2433" stroke-width="4" stroke-dasharray="8 6">${[["R","G"],["B","O"],["Y","V"]].map(([a,b])=>`<path d="M${P(a)[0]} ${P(a)[1]} L${P(b)[0]} ${P(b)[1]}"/>`).join("")}</g><g data-s="4" data-fx="pop"><circle cx="360" cy="150" r="105" fill="none" stroke="#dfe5f0" stroke-width="10"/></g>
    ${dot("Y")}${dot("R")}${dot("B")}
    ${drop("a","Y","O",1)}${drop("b","R","O",1)}${drop("c","R","V",2)}${drop("d","B","V",2)}${drop("e","B","G",3)}${drop("f","Y","G",3)}
    <g data-s="1" data-fx="pop" style="transition-delay:.8s">${dot("O")}</g><g data-s="2" data-fx="pop" style="transition-delay:.8s">${dot("V")}</g><g data-s="3" data-fx="pop" style="transition-delay:.8s">${dot("G")}</g>
    
    <g font-weight="800" font-size="16" text-anchor="middle"><g data-o="0-3"><text x="${P("Y")[0]}" y="${P("Y")[1]+6}">Gelb</text><text x="${P("R")[0]}" y="${P("R")[1]+6}" fill="#fff">Rot</text><text x="${P("B")[0]}" y="${P("B")[1]+6}" fill="#fff">Blau</text></g></g>
    <g data-o="0" data-fx="right"><text x="560" y="60" font-weight="800" font-size="17">Grundfarben</text><text x="560" y="84" font-size="15">kann man nicht</text><text x="560" y="104" font-size="15">mischen</text></g>
-   <g data-o="1-3" data-fx="right"><text x="530" y="150" font-weight="800" font-size="20" data-mix></text></g>
-   <g data-s="5" data-fx="right"><text x="540" y="130" font-weight="800" font-size="17">Komplementär-</text><text x="540" y="152" font-weight="800" font-size="17">farben:</text><text x="540" y="176" font-weight="800" font-size="17">Rot ↔ Grün</text></g>`;
+   <g data-o="1-3" data-fx="right"><text x="512" y="150" font-weight="800" font-size="17" data-mix></text></g>
+   <g data-s="5" data-fx="right"><text x="540" y="130" font-weight="800" font-size="17">Komplementär-</text><text x="540" y="152" font-weight="800" font-size="17">farben:</text><g font-weight="700" font-size="16"><text x="540" y="180">Rot ↔ Grün</text><text x="540" y="203">Blau ↔ Orange</text><text x="540" y="226">Gelb ↔ Violett</text></g></g>`;
   const mix=(ids,t)=>(q,l)=>{ q.all("[data-d]").forEach(d=>d.style.transform="none"); ids.forEach(id=>{ const d=q(`[data-d="${id}"]`), [dx,dy]=d.dataset.to.split(","); d.style.transform=`translate(${dx}px,${dy}px) scale(.5)`; }); if(t!=null) q.set("[data-mix]","text",t); };
   return {title:"Der Farbkreis entsteht", vb:"0 0 720 300", label:"Aus den Grundfarben Gelb, Rot und Blau werden Orange, Violett und Grün gemischt – so entsteht der Farbkreis", svg:s, steps:[
    {c:"Die drei <b>Grundfarben</b>: Gelb, Rot und Blau. Aus ihnen kannst du (fast) alle anderen Farben mischen.",d:3600,go:mix([],"")},
@@ -5907,7 +6077,7 @@ AN.farbkreis = (()=>{
 AN.tiefe = (()=>{
   const tree=`<rect x="-8" y="-60" width="16" height="60" fill="#7a4b2a"/><circle cx="0" cy="-90" r="42" fill="#2e9e4f" data-crown class="fade"/><circle cx="-24" cy="-70" r="26" fill="#2e9e4f" data-crown2 class="fade"/><circle cx="24" cy="-70" r="26" fill="#2e9e4f" data-crown3 class="fade"/>`;
   const s=`<rect x="0" y="0" width="720" height="140" fill="#cfe7ff"/><rect x="0" y="140" width="720" height="160" fill="#a7d99b"/>
-   <path d="M260 300 L352 140 H368 L460 300z" fill="#d9c7a3"/><path data-s="3" data-fx="draw" pathLength="1" d="M360 140 L120 300 M360 140 L600 300" stroke="#c22d27" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+   <path d="M260 300 L360 140 L460 300z" fill="#d9c7a3"/><path data-s="3" data-fx="draw" pathLength="1" d="M360 140 L260 300 M360 140 L460 300" stroke="#c22d27" stroke-width="3" fill="none"/>
    <path d="M0 140 Q120 100 240 140 Q360 110 480 140 Q600 105 720 140" fill="#b9cfe6"/>
    <g class="mvs" data-tree style="transform:translate(150px,290px)">${tree}</g>
    <g data-s="4" data-fx="up"><path d="M500 300 q30 -70 70 -40 q40 -40 70 10 q30 -10 30 30z" fill="#1c7a39" stroke="#145c2a" stroke-width="2"/></g>
@@ -5966,8 +6136,8 @@ AN.vorzeichen = (()=>{
   let s=""; names.forEach((n,i)=>{ s+=`<rect class="fade" data-wk="${i}" x="${x0+i*ww}" y="70" width="${ww}" height="180" rx="6" fill="#fff" stroke="#1f2433" stroke-width="2"/><text x="${x0+i*ww+ww/2}" y="236" text-anchor="middle" font-weight="800" font-size="20">${n}</text>`; });
   blacks.forEach(i=>{ s+=`<rect class="fade" data-bk="${i}" x="${x0+(i+1)*ww-20}" y="70" width="40" height="110" rx="5" fill="#1f2433"/>`; });
   s+=`<g class="mv" data-mk><path d="M0 -14 l-12 -20 h24z" fill="#c22d27"/><text y="-42" text-anchor="middle" font-weight="800" font-size="24" fill="#c22d27" data-n>c</text></g>
-   <g data-o="1" data-fx="pop"><text x="${x0+ww+0}" y="60" text-anchor="middle" font-size="30" font-weight="800">♯ →</text></g>
-   <g data-o="3" data-fx="pop"><text x="${x0+ww+10}" y="60" text-anchor="middle" font-size="30" font-weight="800">← ♭</text></g>`;
+   <g data-o="1" data-fx="pop"><text x="${x0+ww+56}" y="54" text-anchor="middle" font-size="30" font-weight="800">♯ →</text></g>
+   <g data-o="3" data-fx="pop"><text x="${x0+ww-56}" y="54" text-anchor="middle" font-size="30" font-weight="800">← ♭</text></g>`;
   const KX={c:x0+ww/2,cis:x0+ww,d:x0+1.5*ww,h:x0+6.5*ww,b:x0+6*ww};
   const at=(k,lab,f,blk)=>(q,l)=>{ const y=blk?66:66; q("[data-mk]").style.transform=`translate(${KX[k]}px,${y}px)`; q.set("[data-n]","text",lab);
     q.all("[data-wk]").forEach(r=>r.style.fill="#fff"); q.all("[data-bk]").forEach(r=>r.style.fill="#1f2433");
@@ -6003,12 +6173,12 @@ AN.sprung = (()=>{
    <g data-s="4" data-fx="up"><path d="M415 216 H588" stroke="#1f2433" stroke-width="3"/><path d="M415 208 v16 M588 208 v16" stroke="#1f2433" stroke-width="3"/>${anT(446,244,"gemessen: Brett ➜ Abdruck","text-anchor=\"start\" font-weight=\"800\" font-size=\"14\"")}</g>
    <g data-s="3"><ellipse cx="594" cy="200" rx="18" ry="5" fill="#c9a76a"/></g>
    <g class="mv" data-j><g data-flip style="transform:scaleX(-1);transform-box:fill-box;transform-origin:center"><text x="0" y="0" font-size="48" text-anchor="middle" data-e>🏃</text></g></g>
-   <g data-o="0" class="an-blink"><text x="80" y="160" font-size="22">💨</text></g>`;
+   <g data-o="0" class="an-blink"><text x="8" y="186" font-size="22">💨</text></g>`;
   const at=(x,y,r,e)=>q=>{ q("[data-j]").style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`; q.set("[data-e]","text",e); };
   return {title:"Ein Weitsprung in Zeitlupe", vb:"0 0 720 250", label:"Eine Figur läuft an, springt am Brett ab, fliegt und landet in der Sandgrube", svg:s, steps:[
    {c:"<b>1. Anlauf:</b> Du läufst an und wirst <b>immer schneller</b>. Die letzten Schritte sind die schnellsten.",d:3200,go:at(60,196,0,"🏃")},
    {c:"Kurz vor dem Brett bist du am schnellsten …",d:2400,go:at(390,196,0,"🏃")},
-   {c:"<b>2. Absprung:</b> Mit <b>einem</b> Bein kräftig vom Brett abdrücken – nach vorne <b>und</b> nach oben!",d:3400,go:at(470,110,-10,"🏃")},
+   {c:"<b>2. Absprung:</b> Mit <b>einem</b> Bein kräftig vom Brett abdrücken – nach vorne <b>und</b> nach oben!",d:3400,go:at(505,116,-10,"🏃")},
    {c:"<b>3. Flug und 4. Landung:</b> Arme und Beine nach vorn – und mit beiden Füßen in den Sand. Nicht nach hinten fallen!",d:3800,go:at(594,196,0,"🧎")},
    {c:"Gemessen wird vom <b>Brett</b> bis zum <b>Abdruck, der am nächsten am Brett</b> ist. Wer nach hinten greift, verschenkt Weite!",d:4200,go:at(594,196,0,"🧍")}]};
 })();
@@ -6134,14 +6304,14 @@ function renderMaerchenberg(el){
   ${typeof lpPlan==="function" ? lpPlan("Inhaltsfeld Texte – Figuren und Handlung in Erzähltexten: Aufbau von Märchen erkennen und eigene Märchen planen und schreiben.") : ""}`;
 
   const panel=$("#mbPanel",el), stage=$("#mbStage",el), ov=$("#mbOv",el);
-  let mode="learn", view=null;
+  let mode="learn", view=null, tour=null;
   let bspKey="bk"; try{ bspKey=localStorage.getItem("mb-bsp2")||"bk"; }catch(e){} if(!MB_BSP[bspKey]) bspKey="bk";
   let quizKey="bk", quiz=null;
   const LS="mb-plan"; const loadPlan=()=>{ try{ return JSON.parse(localStorage.getItem(LS))||{}; }catch(e){ return {}; } };
   const savePlan=p=>{ try{ localStorage.setItem(LS,JSON.stringify(p)); }catch(e){} };
   const bau=s=>`<span class="mb-bau" style="background:${MB_BAU[s.bau]}">${s.bau}</span>`;
 
-  function setMode(m){ mode=m; el.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  function setMode(m){ mode=m; if(tour) tour.close(); el.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
     if(view){ view.select(null); view.fly(null); }
     if(m==="learn") intro(); else if(m==="quiz") startQuiz(); else plan(); }
   el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
@@ -6153,7 +6323,7 @@ function renderMaerchenberg(el){
     <div class="row" style="margin-top:10px"><button class="btn primary" id="mbGo">Wanderung starten →</button></div>`;
     $("#mbGo",panel).onclick=()=>station(1); }
 
-  function station(n){ const s=MB_ST[n-1]; if(view){ view.select(n); view.fly(n); }
+  function station(n){ if(tour) tour.close(); const s=MB_ST[n-1]; if(view){ view.select(n); view.fly(n); }
     panel.style.setProperty("--mc",s.c);
     panel.innerHTML=`<div class="mb-kick">Station ${n} von 6 · ${s.sub}</div><h3>${s.title}${bau(s)}</h3>
     <div class="mb-steps">${MB_ST.map(x=>`<span style="${x.n<=n?"background:"+x.c:""}"></span>`).join("")}</div>
@@ -6212,9 +6382,19 @@ function renderMaerchenberg(el){
 
   try{ view=createMaerchenbergView(stage, ov, onPick); }
   catch(err){ console.error(err); stage.innerHTML=`<div style="padding:24px">Die 3D-Ansicht konnte auf diesem Gerät leider nicht gestartet werden. Die Stationen rechts funktionieren trotzdem.</div>`; }
-  $("#mbReset",el).onclick=()=>{ if(view) view.fly(null); };
+  $("#mbReset",el).onclick=()=>{ if(tour) tour.close(); if(view) view.fly(null); };
   setMode("learn");
-  return ()=>{ if(view) view.dispose(); };
+  if(view){ const st=n=>()=>{ view.select(n); view.fly(n); };
+    tour=mTour(stage,{ onStart:()=>setMode("learn"), onEnd:()=>{ view.select(null); view.fly(null); }, steps:[
+      {t:"Ein Märchen ist wie eine Wanderung", c:"Unten geht es los, oben wartet das glückliche Ende. Wir wandern mit dem <b>Dummling</b> aus „Die Bienenkönigin“. Er trägt den roten Hut.", go:st(null)},
+      {t:"1 · Anfang: Wem geht es schlecht?", c:"Der Dummling wird von seinen großen Brüdern <b>ausgelacht</b>.", go:st(1)},
+      {t:"2 · Das Problem: Was muss gelöst werden?", c:"Die Brüder kommen in ein <b>verzaubertes Schloss</b>. Wer es erlösen will, muss drei Aufgaben schaffen.", go:st(2)},
+      {t:"3 · Erste Aufgabe", c:"Tausend Perlen im Moos finden. Die <b>Ameisen</b> helfen, weil der Dummling sie beschützt hat.", go:st(3)},
+      {t:"4 · Zweite Aufgabe", c:"Einen Schlüssel aus dem See holen. Die <b>Enten</b> tauchen danach.", go:st(4)},
+      {t:"5 · Dritte Aufgabe: die schwerste", c:"Die richtige Königstochter erkennen. Die <b>Bienenkönigin</b> zeigt sie ihm.", go:st(5)},
+      {t:"6 · Schluss: Alles wird gut", c:"Der Zauber ist vorbei und der Dummling wird <b>König</b>. Das Gute wird belohnt.", go:st(6)},
+      {t:"So sind viele Märchen gebaut", c:"<b>Anfang</b>, dann <b>Hauptteil</b> mit Problem und drei Aufgaben, dann <b>Schluss</b>. Schau den Weg von unten nach oben an!", go:st(null)}]}); }
+  return ()=>{ if(tour) tour.dispose(); if(view) view.dispose(); };
 }
 
 /* ---------- 3D-Modell: ein Berg mit Serpentinenweg vom Anfang bis zum Gipfel ---------- */
@@ -6269,6 +6449,12 @@ function createMaerchenbergView(stage, ov, onPick){
     flags[s.n]=mk(new THREE.BoxGeometry(0.6*big,0.38*big,0.04),m,0.32*big,1.38*big,0);
     const b=mk(new THREE.SphereGeometry(0.28,24,12),m,0,0.05,0); b.scale.y=0.45; });
 
+  // Wanderer: läuft auf dem Weg zur gewählten Station
+  const hero=new THREE.Group(); root.add(hero); let heroT=T[0], heroGoal=T[0]; const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  [[new THREE.ConeGeometry(0.17,0.5,14),"#2a6fdb",0.27],[new THREE.SphereGeometry(0.13,16,12),"#f3c9a5",0.6],[new THREE.ConeGeometry(0.17,0.26,14),"#d93a34",0.8]].forEach(([g,cl,y])=>{
+    const m=new THREE.Mesh(g,std(cl)); m.position.y=y; m.castShadow=true; hero.add(m); disposables.push(g); });
+  hero.scale.setScalar(1.35);
+
   // Haus am Anfang, verwunschenes Schloss, Bäume
   const wand=std("#f2e4bd"), dach=std("#b2362a"), stein=std("#b8b8bd"), baum=std("#2c6b3a"), stamm=std("#5a3a1e");
   const p0=pathAt(0); const hx=p0.x-1.3, hz=p0.z+0.6, hy=ground(hx,hz);
@@ -6307,6 +6493,8 @@ function createMaerchenbergView(stage, ov, onPick){
     if(fly){ fly.t=Math.min(1,fly.t+0.025); const k=fly.t<.5?2*fly.t*fly.t:1-Math.pow(-2*fly.t+2,2)/2;
       tgt.lerpVectors(fly.t0,fly.tgt,k); th=fly.th0+(fly.th-fly.th0)*k; ph=fly.ph0+(fly.ph-fly.ph0)*k; r=fly.r0+(fly.r-fly.r0)*k; if(fly.t>=1) fly=null; }
     placeCam();
+    { const d=heroGoal-heroT, go=Math.abs(d)>0.002; heroT = still||!go ? heroGoal : heroT+Math.sign(d)*Math.min(Math.abs(d),0.0022);
+      const p=pathAt(Math.min(0.985,heroT)); hero.position.set(p.x+0.3,ground(p.x+0.3,p.z+0.3)+0.05+(go&&!still?Math.abs(Math.sin(time*9))*0.12:0),p.z+0.3); }
     for(const n in flags){ flags[n].rotation.y=Math.sin(time*3+ +n)*0.12; groups[n].scale.setScalar(+n===sel?1.25+Math.sin(time*5)*0.05:1); }
     renderer.render(scene,camera);
     const w=stage.clientWidth, h=stage.clientHeight;
@@ -6316,7 +6504,7 @@ function createMaerchenbergView(stage, ov, onPick){
   loop();
   return {
     select(n){ sel=n; for(const k in labels) labels[k].classList.toggle("sel",+k===n); },
-    fly(n){ let to;
+    fly(n){ let to; heroGoal=T[(n||1)-1];
       if(!n) to={tgt:HOME.tgt.clone(),th:HOME.th,ph:HOME.ph,r:HOME.r};
       else { groups[n].getWorldPosition(tmp); to={tgt:tmp.clone().add(new THREE.Vector3(0,0.8,0)),th:Math.atan2(tmp.x,tmp.z)*0.6,ph:1.15,r:9}; }
       fly={t:0,t0:tgt.clone(),th0:th,ph0:ph,r0:r,...to}; },
@@ -8085,7 +8273,7 @@ AN.pfZeitformen = (()=>{
    ${pfAT(190,200,"Vergangenheit",16,"#8a5a00")}${pfAT(400,200,"Gegenwart · jetzt",16,"#1d4ed8")}${pfAT(610,200,"Zukunft",16,"#1c7a39")}
    <g data-s="1"><line x1="400" y1="112" x2="400" y2="160" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="5 4"/></g>
    <g data-s="2"><line x1="160" y1="112" x2="185" y2="160" stroke="#8a5a00" stroke-width="3" stroke-dasharray="5 4"/></g>
-   <g data-s="3"><line x1="190" y1="180" x2="190" y2="226" stroke="#8a5a00" stroke-width="3" stroke-dasharray="5 4"/></g>
+   <g data-s="3"><line x1="190" y1="207" x2="190" y2="226" stroke="#8a5a00" stroke-width="3" stroke-dasharray="5 4"/></g>
    <g data-s="4"><line x1="630" y1="112" x2="612" y2="160" stroke="#1c7a39" stroke-width="3" stroke-dasharray="5 4"/></g>
    ${card(300,40,200,1,"PRÄSENS","#1d4ed8","Lena liest.","1 Teil")}
    ${card(40,40,240,2,"PRÄTERITUM · schriftlich","#8a5a00","Lena las.","1 Teil")}
@@ -10003,7 +10191,7 @@ SY_AN.para=(()=>{ const A=[60,250],B=[260,250], c60=[320,146.08], d60=[120,146.0
    <path data-s="1" data-fx="draw" pathLength="1" d="M60 250H260" stroke="#1f2433" stroke-width="3.5" fill="none"/>
    <g data-s="1" data-fx="up">${syT(160,276,"a = 5 cm",{s:15,f:"#1d4ed8"})}</g>
    <path data-s="2" data-fx="draw" pathLength="1" d="M260 250L320 146.08" stroke="#1f2433" stroke-width="3.5" fill="none"/>
-   <g data-s="2" data-fx="pop">${syT(296,186,"b = 3 cm",{s:15,f:"#7b3fb3",a:"end"})}</g>
+   <g data-s="2" data-fx="pop">${syT(302,206,"b = 3 cm",{s:15,f:"#7b3fb3",a:"start"})}</g>
    <path data-s="3" data-fx="draw" pathLength="1" d="M20 146.08H430" stroke="#2a6fdb" stroke-width="2.2" stroke-dasharray="1" fill="none"/>
    <g data-s="3">${syT(440,150,"∥ AB",{s:14,f:"#2a6fdb",a:"start"})}</g>
    <path data-s="4" data-fx="draw" pathLength="1" d="M35 293.3L140 111.4" stroke="#2a6fdb" stroke-width="2.2" fill="none"/>
@@ -10421,6 +10609,82 @@ lpMore("mathe", [{id:"symmetrie", title:"Symmetrie & besondere Vierecke", em:"�
   desc:"Neues Thema (Buch S. 58–77): achsen- und punktsymmetrische Figuren, spiegeln mit dem Geodreieck, besondere Drei- und Vierecke – mit Erklärfilmen und Laboren.",
   render:pfTrainer({key:"sy", title:"🦋 Symmetrie & besondere Vierecke", lead:"Achsensymmetrie, Punktsymmetrie und besondere Drei- und Vierecke – Schritt für Schritt erklärt, mit Erklärfilmen, Laboren zum Ausprobieren und Übungen, die jedes Mal neu gemischt werden.", chapters:SY_CH})}], true);
 
+
+/* =====================================================================
+   NACH DEM FILM · Merksatz und eine kurze Frage zu jedem Erklärfilm
+   m: Merksatz · f: [Frage, [richtig, falsch, falsch], Erklärung]
+   ===================================================================== */
+const AN_END = {
+  /* Deutsch */
+  satz:{m:"Jedes Wort hat einen Job im Satz: Nomen benennen, Verben sagen, was jemand tut, Adjektive sagen, wie etwas ist.",f:["Welche Wortart ist <b>rennt</b>?",["Verb","Nomen","Adjektiv"],"„rennt“ sagt, was der Hund tut."]},
+  zug:{m:"Was beim Umstellen zusammenbleibt, ist ein Satzglied. Das Prädikat steht im Aussagesatz auf Platz 2.",f:["Welcher Teil bleibt beim Umstellen immer auf Platz 2?",["das Prädikat (liest)","das Subjekt (Lena)","die Zeit (am Abend)"],"Alle anderen Waggons dürfen den Platz tauschen."]},
+  spannung:{m:"Eine Geschichte hat Einleitung, Hauptteil und Schluss. Am Höhepunkt ist sie am spannendsten.",f:["Wo steht der Höhepunkt?",["im Hauptteil","in der Einleitung","ganz am Ende im Schluss"],"Im Hauptteil steigt die Spannung bis zum Höhepunkt, danach löst sie sich."]},
+  strategien:{m:"Unsicher? Mach das Wort länger, such ein verwandtes Wort oder sprich es in Silben.",f:["Wie findest du heraus, ob man <b>Berg</b> mit g oder k schreibt?",["verlängern: Ber-ge","das Wort schneller sprechen","Silben zählen"],"Bei „Berge“ hörst du das g deutlich."]},
+  pfZeitformen:{m:"Präsens = jetzt. Präteritum und Perfekt = vorbei. Futur = kommt noch.",f:["„Lena hat gelesen.“ Welche Zeitform ist das?",["Perfekt","Präteritum","Futur"],"„hat“ und „gelesen“: zwei Teile, und es ist vorbei."]},
+  pfPraet:{m:"Regelmäßige Verben bekommen -te. Unregelmäßige Verben ändern ihren Vokal.",f:["Wie heißt das Präteritum von „ich lache“?",["ich lachte","ich lach","ich habe gelacht"],"Der Stamm „lach“ bleibt, „-te“ kommt dazu."]},
+  pfPerfekt:{m:"Perfekt = haben oder sein + Partizip II.",f:["Was passt: „Tim … nach Hause gelaufen.“",["ist","hat","wird"],"Laufen ist eine Bewegung von einem Ort zum anderen. Da nimmt man „sein“."]},
+  pfFutur:{m:"Futur = eine Form von werden + Grundform am Ende.",f:["Welcher Satz steht im Futur?",["Ich werde morgen lesen.","Ich lese morgen.","Es wird dunkel."],"Nur hier gibt es beide Teile: „werde“ und die Grundform „lesen“."]},
+  pfRede:{m:"Begleitsatz vorne: Doppelpunkt. Hinten: Komma. In der Mitte: zwei Kommas.",f:["Welches Zeichen steht nach dem Begleitsatz, wenn er <b>vorne</b> steht?",["ein Doppelpunkt","ein Komma","ein Punkt"],"Jakob rief: „Was riecht hier so?“"]},
+  /* Mathe */
+  runden:{m:"Schau auf die Ziffer rechts daneben: Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.",f:["Runde <b>2 640</b> auf Hunderter.",["2 600","2 700","2 640"],"Rechts von der Hunderterstelle steht eine 4, also abrunden."]},
+  punkt:{m:"Erst Klammern, dann Mal und Geteilt, zuletzt Plus und Minus.",f:["Was ist <b>2 + 3 · 4</b>?",["14","20","24"],"Zuerst 3 · 4 = 12, dann 2 + 12 = 14."]},
+  falten:{m:"Achsensymmetrisch heißt: Beim Falten an der Achse passen beide Hälften genau aufeinander.",f:["Welcher Buchstabe ist achsensymmetrisch?",["A","F","R"],"Beim A verläuft die Achse senkrecht durch die Mitte."]},
+  umfang:{m:"Der Umfang ist der Weg außen herum. Der Flächeninhalt sagt, wie viele Kästchen hineinpassen.",f:["Du willst einen Zaun um ein Beet bauen. Was brauchst du?",["den Umfang","den Flächeninhalt","beides malgenommen"],"Der Zaun geht außen herum, das ist der Umfang."]},
+  komma:{m:"Bei Metern stehen vor dem Komma die ganzen Meter und dahinter zwei Stellen für die Zentimeter.",f:["Wie viele Zentimeter sind <b>2,05 m</b>?",["205 cm","25 cm","250 cm"],"2 m sind 200 cm, dazu 05, also 5 cm."]},
+  waage:{m:"1 kg = 1000 g. Von einer Gewichtseinheit zur nächsten ist es immer mal oder geteilt durch 1000.",f:["Wie viel Gramm sind <b>3 kg</b>?",["3000 g","300 g","30 g"],"3 · 1000 g = 3000 g."]},
+  gold:{m:"Erst in die gleiche Einheit umrechnen, dann rechnen.",f:["Was machst du bei <b>1 km − 300 m</b> zuerst?",["1 km = 1000 m umrechnen","1 − 300 rechnen","300 m verdoppeln"],"Danach ist es leicht: 1000 m − 300 m = 700 m."]},
+  pfSach:{m:"Sachaufgaben gehen in drei Schritten: verstehen, rechnen, antworten.",f:["Was machst du ganz am Anfang?",["herausfinden, was gesucht und was gegeben ist","sofort alle Zahlen zusammenzählen","den Antwortsatz schreiben"],"Erst wenn du die Aufgabe verstehst, weißt du, was du rechnen musst."]},
+  pfUhr:{m:"Zeitspannen rechnest du in Sprüngen: bis zur vollen Stunde, ganze Stunden, restliche Minuten.",f:["Es ist 8:45 Uhr. Wohin geht der erste Sprung?",["bis 9:00 Uhr (15 min)","bis 8:50 Uhr (5 min)","bis 9:45 Uhr (1 h)"],"Zuerst springst du zur nächsten vollen Stunde."]},
+  pfSek:{m:"60 s = 1 min und 60 min = 1 h. Bei der Zeit wird mit 60 gewechselt.",f:["Wie viel sind <b>75 s</b>?",["1 min 15 s","7 min 5 s","1 min 25 s"],"75 s = 60 s + 15 s."]},
+  pfLot:{m:"Der Abstand ist der kürzeste Weg. Er steht senkrecht auf der Geraden.",f:["Welcher Weg von P zu g ist der kürzeste?",["der senkrechte","ein schräger","alle sind gleich lang"],"Jeder schräge Weg ist länger."]},
+  pfPara:{m:"Parallele Geraden haben überall den gleichen Abstand und treffen sich nie.",f:["Woran erkennst du parallele Geraden?",["Der Abstand ist überall gleich.","Sie sind gleich lang.","Sie kreuzen sich genau einmal."],"Darum schneiden sie sich nie, wie Schienen."]},
+  /* Symmetrie */
+  "sy-falten":{m:"Die Faltlinie heißt Symmetrieachse. Sie halbiert die Strecke von jedem Punkt zu seinem Spiegelpunkt.",f:["P ist 3 cm von der Achse entfernt. Wie weit ist P' entfernt?",["3 cm","6 cm","1,5 cm"],"Punkt und Spiegelpunkt sind immer gleich weit weg."]},
+  "sy-achse":{m:"Spiegeln an einer Achse: senkrecht zur Achse gehen, dahinter gleich weit messen.",f:["Was passiert mit einem Punkt, der <b>auf</b> der Achse liegt?",["Er bleibt, wo er ist.","Er rutscht 1 cm weiter.","Er verschwindet."],"Sein Abstand ist 0, also bleibt er liegen."]},
+  "sy-zentrum":{m:"Punktsymmetrisch heißt: Nach einer halben Drehung sieht die Figur genauso aus.",f:["Welches Viereck aus dem Film ist punktsymmetrisch?",["das Parallelogramm","das Trapez","keins von beiden"],"Beim Parallelogramm halbiert Z beide Strecken."]},
+  "sy-punkt":{m:"Spiegeln an einem Punkt: durch Z hindurch und dahinter gleich weit messen.",f:["A ist 4 cm von Z entfernt. Wo liegt A'?",["4 cm hinter Z auf derselben Geraden","2 cm vor Z","8 cm hinter Z"],"Z liegt genau in der Mitte zwischen A und A'."]},
+  "sy-haus":{m:"Ein Quadrat ist gleichzeitig Rechteck, Raute, Parallelogramm und Trapez.",f:["Was stimmt?",["Jedes Quadrat ist auch ein Rechteck.","Jedes Rechteck ist auch ein Quadrat.","Jedes Trapez ist auch eine Raute."],"Ein Quadrat hat vier rechte Winkel, so wie jedes Rechteck."]},
+  "sy-para":{m:"Beim Parallelogramm sind gegenüberliegende Seiten parallel und gleich lang.",f:["Die Seite AB ist 5 cm lang. Wie lang ist CD?",["5 cm","3 cm","Das kann man nicht wissen."],"CD liegt AB gegenüber."]},
+  "sy-schatz1":{m:"Punkte auf der Spiegelachse bleiben beim Spiegeln liegen.",f:["Warum ist D' = D?",["D liegt auf der Achse g.","D ist der letzte Punkt.","D liegt am Rand."],"Auf der Achse ist der Abstand 0."]},
+  "sy-schatz2":{m:"Beim Spiegeln an Z liegt Z immer genau in der Mitte zwischen Punkt und Bildpunkt.",f:["Z liegt bei (4|4), ein Punkt bei (6|6). Wo ist sein Bildpunkt?",["(2|2)","(8|8)","(4|2)"],"Von (6|6) nach Z sind es 2 nach links und 2 nach unten. Dann das Gleiche noch einmal."]},
+  /* Englisch */
+  hello:{m:"Nach dem Namen fragst du mit <b>What's your name?</b> Du antwortest mit <b>My name is …</b> oder <b>I'm …</b>",f:["Was antwortest du auf „How are you?“",["I'm fine, thanks.","My name is Tom.","Goodbye!"],"„How are you?“ heißt „Wie geht es dir?“."]},
+  plural:{m:"Meistens -s. Nach s, x, sh, ch kommt -es. Aus Mitlaut + y wird -ies.",f:["Wie heißt die Mehrzahl von <b>box</b>?",["boxes","boxs","boxies"],"Nach x kommt -es."]},
+  hesheit:{m:"He, she, it – das s muss mit!",f:["Was ist richtig?",["He plays football.","He play football.","I plays football."],"Bei he, she, it bekommt das Verb ein s."]},
+  can:{m:"Nach can steht das Verb in der Grundform. Nirgends kommt ein s dazu.",f:["Was ist richtig?",["She can sing.","She cans sing.","She can sings."],"can bleibt gleich und sing bleibt die Grundform."]},
+  kartei:{m:"Gewusst: ein Fach weiter. Vergessen: zurück in Fach 1.",f:["Du hast ein Wort aus Fach 3 vergessen. Wohin kommt die Karte?",["in Fach 1","in Fach 4","Sie bleibt in Fach 3."],"So siehst du das Wort bald wieder."]},
+  e1An:{m:"Vor einem Vokal-Laut steht an, sonst a. Es zählt, was du <b>hörst</b>.",f:["Was ist richtig?",["an apple","a apple","an pen"],"apple beginnt mit einem Vokal-Laut."]},
+  e1Have:{m:"I, you, we, they: have got. He, she, it: has got.",f:["Was passt: „Holly … a dog.“",["has got","have got","is got"],"Holly = she, also has got."]},
+  e1Frage:{m:"Frage: have oder has springt nach vorne. Verneinung: haven't got oder hasn't got.",f:["Wie fragst du richtig?",["Has Holly got a dog?","Holly has got a dog?","Got Holly has a dog?"],"has steht ganz vorne, dann kommt die Person."]},
+  e1This:{m:"Nah: this (eins), these (viele). Weit weg: that (eins), those (viele).",f:["Drei Bücher liegen weit weg. Was sagst du?",["those books","these books","that book"],"Viele und weit weg: those."]},
+  e1Imp:{m:"Aufforderung = Grundform. Verbot = Don't + Grundform.",f:["Wie verbietest du das Rennen?",["Don't run!","You don't run!","Don't to run!"],"Ohne you und ohne to."]},
+  /* Biologie */
+  teilung:{m:"Lebewesen wachsen, weil sich ihre Zellen teilen: aus 1 werden 2, dann 4, dann 8.",f:["Was verdoppelt sich, <b>bevor</b> die Zelle sich teilt?",["der Zellkern","die Haut","gar nichts"],"So bekommt jede neue Zelle den ganzen Bauplan."]},
+  bluete:{m:"Erst Bestäubung, dann Befruchtung. Danach wird aus dem Fruchtknoten die Frucht.",f:["Woraus entsteht die Kirsche?",["aus dem Fruchtknoten","aus den Kronblättern","aus der Biene"],"Die Kronblätter fallen ab, der Fruchtknoten wächst."]},
+  /* Erdkunde */
+  sonne:{m:"Im Osten geht die Sonne auf, im Süden nimmt sie ihren Lauf, im Westen will sie untergehn, im Norden ist sie nie zu sehn.",f:["Es ist Mittag. In welcher Richtung steht bei uns die Sonne?",["im Süden","im Norden","im Osten"],"Mittags steht sie im Süden und am höchsten."]},
+  pendeln:{m:"Pendler wohnen an einem Ort und fahren regelmäßig zur Arbeit oder Schule an einen anderen.",f:["Wann ist die Straße <b>in die Stadt</b> besonders voll?",["morgens","mitten in der Nacht","abends"],"Morgens fahren viele zur Arbeit und zur Schule in die Stadt."]},
+  brot:{m:"Vom Feld auf den Teller: herstellen, verarbeiten, transportieren, verkaufen, essen.",f:["Was passiert in der Mühle?",["Aus Körnern wird Mehl.","Aus Mehl wird Brot.","Das Brot wird verkauft."],"Gebacken wird erst danach in der Bäckerei."]},
+  /* Informatik */
+  caesar:{m:"Jeder Buchstabe wird um die gleiche Zahl von Stellen verschoben. Diese Zahl ist der Schlüssel.",f:["Schlüssel 3: Was wird aus <b>B</b>?",["E","C","Y"],"B, dann drei weiter: C, D, E."]},
+  eva:{m:"EVA: Eingabe, Verarbeitung, Ausgabe. So arbeitet jeder Computer.",f:["Du tippst auf der Tastatur. Was ist das?",["Eingabe","Verarbeitung","Ausgabe"],"Du gibst dem Computer etwas ein."]},
+  /* Philosophie */
+  wut:{m:"Stopp, atmen, denken, sagen. Wut ist erlaubt, wehtun nicht.",f:["Was hilft als <b>Erstes</b>, wenn du wütend wirst?",["kurz innehalten","sofort zurückschreien","schubsen"],"Beim Innehalten bekommst du Zeit, um ruhiger zu werden."]},
+  /* Kunst */
+  farbkreis:{m:"Gelb, Rot und Blau sind die Grundfarben. Je zwei davon ergeben Orange, Violett oder Grün.",f:["Wie mischst du Grün?",["Blau + Gelb","Rot + Blau","Gelb + Rot"],"Grün liegt im Farbkreis zwischen Blau und Gelb."]},
+  tiefe:{m:"Was weit weg ist, malst du kleiner, höher im Bild und blasser.",f:["Wie malst du einen Berg, der weit weg ist?",["klein und blass-bläulich","groß und kräftig","ganz unten im Bild"],"Kleiner und blasser wirkt weiter entfernt."]},
+  /* Musik */
+  noten:{m:"1 Ganze = 2 Halbe = 4 Viertel = 8 Achtel.",f:["Wie viele Schläge dauert eine <b>halbe</b> Note?",["2","1","4"],"Eine ganze Note dauert 4 Schläge, die Hälfte davon ist 2."]},
+  welle:{m:"Hohe Welle = laut. Flache Welle = leise. Enge Wellen = hoch. Weite Wellen = tief.",f:["Wie sieht ein <b>hoher</b> Ton aus?",["enge Wellen","weite Wellen","gar keine Welle"],"Bei hohen Tönen schwingt die Luft schnell."]},
+  vorzeichen:{m:"♯ geht einen Halbton nach rechts, ♭ einen Halbton nach links.",f:["Was macht ein <b>Kreuz ♯</b>?",["Es macht den Ton einen Halbton höher.","Es macht den Ton leiser.","Es macht den Ton einen Halbton tiefer."],"Aus c wird cis."]},
+  /* Sport */
+  puls:{m:"Je mehr du dich anstrengst, desto schneller schlägt dein Herz.",f:["Warum schlägt das Herz beim Laufen schneller?",["Die Muskeln brauchen mehr Sauerstoff.","Weil es kalt wird.","Weil du müde bist."],"Das Blut bringt den Sauerstoff zu den Muskeln."]},
+  sprung:{m:"Anlauf, Absprung, Flug, Landung. Abspringen mit einem Bein, landen mit beiden.",f:["Von wo wird gemessen, wenn du dich beim Landen hinten abstützt?",["vom Abdruck, der am nächsten am Brett ist","von den Zehen","von der Nase"],"Darum nicht nach hinten fallen."]}
+};
+for(const k in AN) AN[k].end = AN_END[k];
+for(const k in SY_AN) SY_AN[k].end = AN_END["sy-"+k];
+/* Diese Filme haben eigenen Ton oder englischen Text: keine deutsche Vorlesestimme */
+["hello","plural","hesheit","can","kartei","e1An","e1Have","e1Frage","e1This","e1Imp","noten","welle","vorzeichen"].forEach(k=>{ AN[k].nv = true; });
 
 route();
 </script>
